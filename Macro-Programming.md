@@ -274,7 +274,9 @@ Esercizi
     * `A_FROM_1(buffer, 1) = buffer[0]`
     * `A_FROM_1(buffer, 2) = buffer[1]`
     * `A_FROM_1(buffer, 3) = buffer[2]`
-3. Scrivere la funzione `SWAP(x, y)` che ti permette di swappare il contenuto della variabile `x` con quella della variabile `y`. La macro deve funzionare con **qualsiasi tipo di variabile**. (Esercizio truffaldino! Per risolvere l'esercizio ti serve inserire un parametro aggiuntivo nella macro. Perché? Ragiona sul fatto che per fare lo swapping ti serve una variabile temporanea di un certo tipo...);
+3. Scrivere la funzione `SWAP(x, y)` che ti permette di swappare il contenuto della variabile `x` con quella della variabile `y`. La macro deve funzionare con **qualsiasi tipo di variabile**. (Esercizio truffaldino! Per risolvere l'esercizio ti serve inserire un parametro aggiuntivo nella macro. Perché? Ragiona sul fatto che per fare lo swapping ti serve una variabile temporanea di un certo tipo...). Per esempio:
+    * int x=5; int y=6; SWAP(x, y); //ora x=6 e y=5
+    * double* x=&c; double* y=&d; SWAP(x, y); //ora x=&d e y=&c
 4. Scrivere una macro che effettua la somma di tutti i numeri tra parentesi. Si supponga di avere una funzione `vsum` che, dati n numeri, computi la somma. Per esempio:
     * SUM(5,4,2,5,7) = 23
 5. (solo per *temerari*). Come l'esercizio 4, ma ora assumi di non avere la funzione `vsum` e che l'ultimo valore sia sempre 0 (Suggerimento: usa un array costante).
