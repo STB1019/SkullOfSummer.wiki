@@ -3,7 +3,7 @@ Introduzione
 
 In questa sezione si andranno a ripassare tutti i concetti basilari di C. Il ripasso serve a rispolverare concetti che già dovreste sapere, giusto per essere sicuri di avere delle basi comuni.
 
-main function
+Funzione main
 -------------
 
 La main function è quella funzione da cui il computer parte ad eseguire il programma. In un eseguibile, ci può essere uno ed una sola funzione chiamata `main`. Normalmente `main` ha il seguente *prototipo*:
@@ -117,7 +117,7 @@ Molti potrebbero voler usare `scanf`, ma essa ha una potenziale pericolosità qu
 Puoi provare te stesso: grazie a questo meccanismo inserendo "12 13" tutto funziona perfettamente, mentre cose del tipo "1213" o "qw12 13" vengono identificate subito ed il buffer non viene sporcato!
 
 Tipi
-====
+----
 
 Abbiamo parlato di variabili. Ogni variabile ha un tipo. Un tipo permette al compilatore di capire quali sono i possibili valori che una variabile può avere. Per esempio una variabile `int`  non può essere assegnata a "5.6" (in questo modo si possono intercettare molti più errori!). Una variabile può essere di uno ed un solo tipo. Una informazione **importantissima** che il tipo invia è che dal tipo (e solo dal tipo) è possibile ricavare quanti byte quella variabile occupa in memoria (puoi scoprirlo attraverso `sizeof` oppure l'header `<stdint.h>`): tieni a mente questo fatto per capire meglio i **puntatori**.
 I tipi possono essere **primitivi** o **strutturati**. Per esempio:
@@ -139,9 +139,34 @@ I tipi possono essere **primitivi** o **strutturati**. Per esempio:
 
 Notare che **C99** non specifica la dimensione dei tipi primitivi (non specifica nemmeno il numero di bit in un byte!). L'unica certezza è che `char` è un byte, e che `char <= short <= int <= long`.
 
+I tipi strutturati sono `struct`, `enum` e `union`.
 
+Modificatori di flusso
+----------------------
 
+I modificatori di flusso ti permettono di modificare la sequenza delle istruzioni che il programma esegue.
 
+### If ###
+
+La condizione è un'espressione booleana. Se la condizione è diversa da 0 allora il programma eseguirà solo le istruzioni in *ALPHA*, altrimenti eseguiraà solo le istruzioni in *BETA*. **Ricorda: in C lo 0 è "Falso" mentre ogni altro numero è "Vero"**.
+
+    if (condizione) {
+        //ALPHA: codice da eseguire se la condizione è vera
+    } else {
+        //BETA: codice da eseguire se la condizione è falsa
+    }
+
+Puoi scrivere `elseif` in questo modo:
+
+    if (condizione1) {
+        ...
+    } else if (condizione2) {
+        ...
+    } else if (condizione3) {
+        ...
+    } else {
+        ...
+    }
 
 Riferimenti
 ===========
