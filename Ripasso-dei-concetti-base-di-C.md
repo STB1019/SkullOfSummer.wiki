@@ -168,6 +168,32 @@ Puoi scrivere `elseif` in questo modo:
         ...
     }
 
+### While ###
+
+Il ciclo `while` esegue una lista di istruzioni fino a che la condizione non diventa falsa (quindi 0):
+
+    while (condizione) {
+        ...
+    }
+
+Esiste anche il ciclo `do while` che la stessa identica cosa tranne che è assicurato che il ciclo venga eseguito **almeno una volta**:
+
+    do {
+        ...
+    } while (condizione);
+
+Quando la condizione è falsa (o 0) il computer esce dal ciclo.
+
+### For loop ###
+
+Il `for loop` è sintatticamente definito in questo modo:
+
+    for (statements1; expression1; statements2) {
+        ...
+    }
+
+
+
 Riferimenti
 ===========
 
