@@ -116,11 +116,40 @@ Molti potrebbero voler usare `scanf`, ma essa ha una potenziale pericolosità qu
 
 Puoi provare te stesso: grazie a questo meccanismo inserendo "12 13" tutto funziona perfettamente, mentre cose del tipo "1213" o "qw12 13" vengono identificate subito ed il buffer non viene sporcato!
 
+Tipi
+====
+
+Abbiamo parlato di variabili. Ogni variabile ha un tipo. Un tipo permette al compilatore di capire quali sono i possibili valori che una variabile può avere. Per esempio una variabile `int`  non può essere assegnata a "5.6" (in questo modo si possono intercettare molti più errori!). Una variabile può essere di uno ed un solo tipo. Una informazione **importantissima** che il tipo invia è che dal tipo (e solo dal tipo) è possibile ricavare quanti byte quella variabile occupa in memoria (puoi scoprirlo attraverso `sizeof` oppure l'header `<stdint.h>`): tieni a mente questo fatto per capire meglio i **puntatori**.
+I tipi possono essere **primitivi** o **strutturati**. Per esempio:
+
+| tipo                             |   tipologia   | lunghezza (B)*    |esempio                             |
+|:--------------------------------:|:-------------:|:-----------------:|------------------------------------|
+|char                              | primitivo     | **1**             | char a = 3;                        |
+|short                             | primitivo     | 2                 | short a = 5;                       |
+|int                               | primitivo     | 4                 | int a = 5;                         |
+|long                              | primitivo     | 8                 | long a = 6;                        |
+|unsigned char                     | primitivo     | **1**             | char a = 3;                        |
+|unsigned short                    | primitivo     | 2                 | short a = 5;                       |
+|unsigned int                      | primitivo     | 4                 | int a = 5;                         |
+|unsigned long                     | primitivo     | 8                 | long a = 6;                        |
+|float                             | primitivo     | 4                 | float a = 5.6;                     |
+|double                            | primitivo     | 8                 | double a = 5.6;                    |
+|long double                       | primitivo     | 16                | double a = 5.6;                    |
+|struct Foo{ int a; int b;}        | strutturato   | 4 + 4             | struct Foo foo = {4,5};            |
+
+Notare che **C99** non specifica la dimensione dei tipi primitivi (non specifica nemmeno il numero di bit in un byte!). L'unica certezza è che `char` è un byte, e che `char <= short <= int <= long`.
+
+
+
+
+
 Riferimenti
 ===========
 
 * Cosa è una funzione: https://www.tutorialspoint.com/cprogramming/c_functions.htm;
 * Perché scanf non è sicura: https://stackoverflow.com/questions/2430303/disadvantages-of-scanf#answer-2430978;
+* Dimensioni dei tipi primitivi: https://stackoverflow.com/a/1738591/1887602;
+* Problemi causati da diversi `sizeof` di interi: https://stackoverflow.com/questions/28469893/how-to-know-the-size-of-primitive-types-in-c-in-different-architectures-before-p;
 
 
 
