@@ -160,6 +160,43 @@ diventerà:
 
        command_quit
 
+Variadic macro functions
+------------------------
+
+In C sono definite **variadic functions** quelle funzioni che accettano un numero indefinito di argomenti. Un esempio di variadic function potrebbe essere la funzione `printf`:
+
+    printf("hello world!"); //qui printf ha 1 argomento
+    printf("Hello %s!", "Gigi"); //qui printf ha 2 argomenti
+    printf("Hello % %s!", "Gigi", "Rossi"); //qui printf ha 3 argomenti
+
+Come esistono le variadic functions, esistono anche le **variadic macro functions**. Facciamo il classico esempio:
+
+    #define eprintf(template, ...) fprintf (stderr, template, __VA_ARGS__)
+
+Essa può essere usata come:
+
+    eprintf("Attention! Error number #%d", 5);
+
+Che viene espansa in:
+
+    fprintf(stderr, "Attention! Error number #%d", 5);
+
+Il variadic in realtà è finito qui. L'unica cosa importante da ricordare è che __VA_ARGS__ può anche essere vuoto. In questo caso la precedente macro creerebbe un qualcosa di non compilabile:
+
+    eprintf("Unknown scenario") --> fprintf(stderr, "Unknown scenario"); //virgola di troppo
+
+Per questo C99 prevede un comportamento particolare dell'operatore `##`: quando il primo termine di `##` è una virgola, essa viene automaticamente **eliminata**. Concretamente, se scriviamo la macro come:
+
+   #define eprintf(template, ...) fprintf(stderr, template, ## __VA_ARGS__)
+
+Scrivere poi:
+
+   eprintf("Unknown scenario");
+
+Verrà espanso come:
+
+   fprintf(stderr, "Unknown scenario");
+
 Un esempio completo (e complesso!)
 ----------------------------------
 
@@ -245,4 +282,5 @@ Riferimenti
 1. manuale delle macro gcc. Qui c'è tutto quello che vi serve per capire l'argomento: https://gcc.gnu.org/onlinedocs/cpp/Macros.html;
 2. https://gcc.gnu.org/onlinedocs/cpp/Operator-Precedence-Problems.html#Operator-Precedence-Problems;
 3. pitfall delle macro al MIT: http://web.mit.edu/rhel-doc/3/rhel-cpp-en-3/macro-pitfalls.html;
-4. Uso delle parentesi nelle macro: https://stackoverflow.com/questions/10820340/the-need-for-parentheses-in-macros-in-c
+4. Uso delle parentesi nelle macro: https://stackoverflow.com/questions/10820340/the-need-for-parentheses-in-macros-in-c;
+5. variadic macro functions: https://gcc.gnu.org/onlinedocs/cpp/Variadic-Macros.html#Variadic-Macros
