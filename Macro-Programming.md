@@ -1,7 +1,13 @@
 Introduzione
 ============
 
-In questa sezione si andranno ad imparare i concetti relativi alla macro programming, una sezione non banale del linguaggio C. La macro programming sfrutta il comando del preprocessore `#define` per poter programmare in maniera ancora più flessibile rispetto alla normalità. Con la *macro programming* è possibile evitare di copia-incollare blocchi di codice simili ma non identici, blocchi di codice che normalemente non sarebbe possibile comprimere in una funzione.
+In questa sezione si andranno ad imparare i concetti relativi alla macro programming, una sezione non banale del linguaggio C. La macro programming sfrutta il comando del preprocessore `#define` per poter programmare in maniera ancora più flessibile rispetto alla normalità. Con la *macro programming* è possibile evitare di copia-incollare blocchi di codice simili ma non identici, blocchi di codice che normalemente non sarebbe possibile comprimere in una funzione. Alcuni scenari in cui la macro programming potrebbe esservi utile:
+
+* Avete pezzi di codice simili tra di loro, ma cambiano alcune righe del codice stesso (per esempio c'è una chiamata di una funzione `f` nella prima e `g` nella seconda;
+* Una funzione lunga scrivere viene richiamata spesso. Con la macro programming potreste compattarla scrivendo così meno codice;
+* Volete rendere più leggibile il codice, nascondendone le parti *tecniche* per far risaltare la logica dello stesso;
+
+Un avviso comunque: la macro programming spesso, se usata male o sovrasfruttata, rende il codice immantennibile! Quindi, **da grandi poteri derivano grandi responsabilità!**
 
 Come funziona
 =============
