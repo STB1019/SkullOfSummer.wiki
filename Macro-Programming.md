@@ -127,12 +127,45 @@ Anzi, spesso per evitare lo stesso problema negli input, si mettono parentesi an
 
     #define MAX(a,b) ((a) > (b) ? (a) : (b))
 
-Un esempio
-----------
+Operatori nelle macro
+---------------------
+
+All'interno delle macro, è possibile utilizzare 2 operatori:
+
+1. **# x**: l'operatore `#x` ti permette di ottenere la stringa di x (**double-quotes incluse**!) dove `x` è un parametro di ingresso della funzione macro. Per esempio:
+
+        #define STR(x) #x
+
+        int main() {
+            printf(STR(ciao));
+            printf("\n");
+        }
+
+diventerà:
+
+        int main() {
+            printf("ciao"); //notare che # aggiunge le " automaticamente!
+            printf("\n");
+        }
+
+2. **x ## y**: l'operatore ti permette di contatenare 2 sequenze di caratteri. I 2 operatori non devono essere per forza 2 parametri di ingressi di una macro. Per esempio:
+
+        #define CMD(x) command_ ## x
+
+applicato a:
+
+       #define CMD(quit)
+
+diventerà:
+
+       command_quit
+
+Un esempio completo (e complesso!)
+----------------------------------
 
 la macro `MAX` non è così utile: una banale funzione può benissimo sostituire la macro. Consideriamo un esempio più sensato. 
 
-Supponiamo di avere un buffer di 1000 elementi. Nel nostro programma supponiamo di dover scansionare questo buffer tantissime volte. Scrivere ogni volta un ciclo che lo scansioni è lungo. Quindi vogliamo scrivere una macro che lo "nasconda". Lo possiamo fare per esempio:
+Supponiamo di avere un buffer di 1000 elementi contenente interi. Nel nostro programma supponiamo di dover scansionare questo buffer tantissime volte. Scrivere ogni volta un ciclo che lo scansioni è lungo. Quindi vogliamo scrivere una macro che lo "nasconda". Lo possiamo fare per esempio:
 
     #define ITERATE_BUFFER() \
         for(int i=0; i<1000; i++)
@@ -143,13 +176,68 @@ In questo modo possiamo scansionare il buffer in questo modo:
         printf("buffer value is %d = %d\n", i , buffer[i]);
     }
 
-Ok, carino 
+Ok, carino. Però vorremmo avere anche automaticamente il valore del buffer nella posizione `i` senza dover scrivere `buffer[i]`. Possiamo farlo in questo modo:
+
+    #define ITERATE_BUFFER() \
+	for ( \
+		int i=0, v=buffer[0] \
+		; \
+		i<BUFFER_SIZE \
+		; \
+		i++, v=(i < BUFFER_SIZE ? buffer[i] : v) \
+	)
+
+Ed usarlo in questo modo:
+
+    ITERATE_BUFFER() {
+        printf("buffer value is %d = %d\n", i , v);
+    }
+
+Ok, così abbiamo risparmiato altri tasti. Supponiamo però di voler scrivere:
+
+    ITERATE_BUFFER() {
+        ITERATE_BUFFER() {
+            //Compara i 2 valori
+        }
+    }
+
+Qua abbiamo 2 problemi:
+
+1. entrambi i `ITERATE_BUFFER` definiscono 2 variabili intere `i` e `v`, quindi ci sarà una dichiarazione duplicata che non ci permetterà di compilare;
+2. `i` e `v` si riferiscono a quale ciclo? il primo od il secondo?
+
+Possiamo risolvere il problema aggiungendo il nome della variabile di ciclo come un parametro di ingresso della macro:
+
+    #define ITERATE_BUFFER(index, value) \
+	for ( \
+		int index=0, value=buffer[0] \
+		; \
+		index<BUFFER_SIZE \
+		; \
+		index++, value=(index < BUFFER_SIZE ? buffer[index] : value) \
+	)
+
+E usare la macro in questo modo:
+
+    ITERATE_BUFFER(i,v) {
+        ITERATE_BUFFER(j, w) {
+            if (i < j) {
+                printf("sum is %d\n", v+w);
+            }
+        }
+    }
 
 Esercizi
 --------
 
-1. Scrivi la macro MIN(a,b) che calcola il minimo tra 2 numeri;
-2. Supponi di avere un buffer grande 1000. Scrivi una 
+1. Scrivi la macro `MIN(a,b)` che calcola il minimo tra 2 numeri. Alcuni esempi:
+    * `MIN(4,5) = 4`
+    * `MIN(-1, -5) = -5`
+2. Scrivere la macro `A_FROM_1(array, index)` che ti permette di usare un array i cui indici iniziano da 0 come se fosse un array i cui indici iniziino da 1. Alcuni esempi:
+    * `A_FROM_1(buffer, 1) = buffer[0]`
+    * `A_FROM_1(buffer, 2) = buffer[1]`
+    * `A_FROM_1(buffer, 3) = buffer[2]`
+3. Scrivere la funzione `SWAP(x, y)` che ti permette di swappare il contenuto della variabile `x` con quella della variabile `y`. La macro deve funzionare con **qualsiasi tipo di variabile**. (Esercizio truffaldino! Per risolvere l'esercizio ti serve inserire un parametro aggiuntivo nella macro. Perché? Ragiona sul fatto che per fare lo swapping ti serve una variabile temporanea di un certo tipo...);
 
 Riferimenti
 ===========
