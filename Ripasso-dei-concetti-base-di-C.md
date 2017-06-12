@@ -417,6 +417,10 @@ Questo è un argomento complicato: i puntatori possono essere annidati tra di lo
 
 Questo è un puntatore che punta ad una cella di memoria di tipo `int ****p`, la quale contiene un valore che punta ad un'altra cella di memoria contenente un valore di tipo `int ***p`, che al suo interno contiene un valore di tipo `int **p` il quale punta ad un'altra cella di memoria che contiene un valore di tipo `int *p` la quale punta ad una cella di memoria contenente un valore intero. Spesso non è così complicato, ma almeno nella mia esperienza, mi è capitato di arrivare 3 puntatori innestati insieme (vedi avanti).
 
+### NULL pointer ###
+
+Spesso è necessario dire che un puntatore non punti a nulla. La libreria `stdlib.h` contiene una macro chiamata `NULL` che è un redefinizione del valore 0. Usa sempre suddett amacro quando vuoi che un puntatore non punti ad alcunché. Stai però attento: non è possibile ottenere `*p` quando `p = NULL`: eseguendo suddetta operazione, otterrai il famigerato **segmentation fault**.
+
 Array
 -----
 
@@ -454,15 +458,22 @@ dove ogni cella è uno `short`. Nel mio computer uno `short` è grande 1 byte, p
 
 Un array può essere quindi visto come un puntatore!
 
-### Rapporto tra array e puntatori ###
+### Dualità array e puntatore ###
 
 Un array quindi può essere facilmente convertito in un puntatore. La prova del fatto è che se vogliamo passare un array ad una funzione, possiamo farlo facilmente in questo modo:
 
     void perform analysis(int size, int* a) {
-        for (int i=0;
+        for (int i=0; i<size; i+) {
+            printf("a[%d] = %d\n", i, a[i]); //è un puntatore, ma ci accediamo come se fosse un array
+        }
     }
 
- per esempio un array `int a[5]` può essere vista come una variabile puntatore di tipo `int*`. La prova è il fatto che una person
+    int main(const int argc, const char* args[]) {
+        int array[6] = {0, 1, 2, 3, 4, 5};
+        performAnalysis(6, array); //non dobbiamo mettere "&", perché già l'array è un indirizzo!
+    }
+
+Inoltre, è vero anche il viceversa: possiamo accedere ad un puntatore come se fosse un array: se il puntatore è stato definito come `int* p;` allora l'operazione di `p[5]` darà un valore di tipo `int`.
 
 Riferimenti
 ===========
@@ -473,6 +484,7 @@ Riferimenti
 * Problemi causati da diversi `sizeof` di interi: https://stackoverflow.com/questions/28469893/how-to-know-the-size-of-primitive-types-in-c-in-different-architectures-before-p;
 * Dichiarazione e definizione di un oggetto in C: https://stackoverflow.com/questions/1410563/what-is-the-difference-between-a-definition-and-a-declaration;
 * Piccolo esempio sull'algebra dei puntatori: http://www.dummies.com/programming/c/c-programming-how-to-work-pointer-math-in-an-array/;
+* puntatori e array: c'è differenza? http://c-faq.com/aryptr/aryptr2.html;
 
 
 
