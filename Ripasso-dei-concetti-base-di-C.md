@@ -415,7 +415,7 @@ Questo è un argomento complicato: i puntatori possono essere annidati tra di lo
 
     int *****p;
 
-Questo è un puntatore che punta ad una cella di memoria di tipo `int ****p`, la quale contiene un valore che punta ad un'altra cella di memoria contenente un valore di tipo `int ***p`, che al suo interno contiene un valore di tipo `int **p` il quale punta ad un'altra cella di memoria che contiene un valore di tipo `int *p` la quale punta ad una cella di memoria contenente un valore intero. Spesso non è così complicato, ma almeno nella mia esperienza, mi è capitato di arrivare 3 puntatori innestati insieme (vedi avanti)
+Questo è un puntatore che punta ad una cella di memoria di tipo `int ****p`, la quale contiene un valore che punta ad un'altra cella di memoria contenente un valore di tipo `int ***p`, che al suo interno contiene un valore di tipo `int **p` il quale punta ad un'altra cella di memoria che contiene un valore di tipo `int *p` la quale punta ad una cella di memoria contenente un valore intero. Spesso non è così complicato, ma almeno nella mia esperienza, mi è capitato di arrivare 3 puntatori innestati insieme (vedi avanti).
 
 Array
 -----
@@ -428,7 +428,41 @@ Per esempio il seguente codice allora in memoria un array di 10 elementi chiamat
 
     int a[10];
 
-Materialmente però la variabile "a" è grande 4 byte. Perché? Perché 
+
+Per modificare una cella dell'array basta eseguire il codice:
+
+    a[5] = 3; //il numero contenuto nella cella 5 dell'array ora è 3
+
+Per leggere una cella dell'array invece bisogan eseguire:
+
+    a[5]; //ritorna il numero contenuto nella cella 5
+
+Materialmente però la variabile "a" è grande 4 byte. Perché? Perché in realtà la variabile a contiene soltanto l'**indirizzo in memoria dove si trova la prima cella dell'array**. In altre parole, se si definisce un array:
+
+    short a[4];
+    a[0] = 1;
+    a[1] = 3;
+    a[2] = 5;
+    a[3] = 7;
+
+in memoria si ha:
+
+        | ... |0xFF01|0xFF02|0xFF03|0xFF04| ... |
+        | ... | 0x01 | 0x03 | 0x05 | 0x07 | ... |
+
+dove ogni cella è uno `short`. Nel mio computer uno `short` è grande 1 byte, perciò ogni cell dell'array sarà grande 1 byte. l'array "a" ha 4 celle, quindi ci saranno in totale 4 byte allocati. La variabile "a" conterrà però solo il riferimento alla prima cella, ossia `a[0]`. Infatti stampando `a` si otterrà "0xFF01".
+
+Un array può essere quindi visto come un puntatore!
+
+### Rapporto tra array e puntatori ###
+
+Un array quindi può essere facilmente convertito in un puntatore. La prova del fatto è che se vogliamo passare un array ad una funzione, possiamo farlo facilmente in questo modo:
+
+    void perform analysis(int size, int* a) {
+        for (int i=0;
+    }
+
+ per esempio un array `int a[5]` può essere vista come una variabile puntatore di tipo `int*`. La prova è il fatto che una person
 
 Riferimenti
 ===========
