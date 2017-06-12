@@ -60,7 +60,7 @@ E' possibile chiamare la funzione usando la seguente sintassi:
     int ten = 10;
     int result = sum(five, ten); //result vale 15
 
-Importante: Ogni parametri di input viene passato alla funzione **per valore**. Ciò significa che i valori delle variabili iniettate in "sum" ("five" e "ten") vengono copiate brutalmente nelle variabili temporanee "a" e "b":
+Importante: **Ogni parametri di input viene passato alla funzione per valore**. Ciò significa che i valori delle variabili iniettate in "sum" ("five" e "ten") vengono copiate brutalmente nelle variabili temporanee "a" e "b":
 
 1. viene creata in memoria una variabile di tipo "int" chiamata "a";
 2. viene creata in memoria una variabile di tipo "int" chiamata "b";
@@ -266,7 +266,10 @@ Per prima un puntatore è un **tipo** di variabile. Un puntatore contiene **un i
 * "0x000000"
 * "0x9C5ED2"
 
-Siccome la memoria RAM indirizzabile da un sistema operativo dipende dal numero di bit con il quale opera, un puntatore ha dimensioni diverse a seconda dell'architettura del computer che stai usando.
+Siccome la memoria RAM indirizzabile da un sistema operativo dipende dal numero di bit con il quale opera, un puntatore ha dimensioni diverse a seconda dell'architettura del computer che stai usando. A volte esso è grande:
+
+* 4 byte, perché deve indirzzare fino a 2^32 byte di memoria RAM, ossia 4GB. Questo valore è tipico di architettura a 32 bit;
+* 8 byte, perché deve indirizzare fino a 2^64 byte di meroria RAM, ossia *tantissimo!*. Questo valore è tipico di architetture a 64 bit;
 
 I puntatori materialmente si definiscono nel seguente modo:
 
@@ -301,8 +304,48 @@ In più, tuttavia, i puntatori definiscono 3 operazioni in più:
 
 2. Operatori di dereferenziazione: data un puntatore `p`, `*p` ne ritorna il **valore contenuto nella cella di memoria puntata da p**. Questa operazione ha un'implicazione estremamente sottile: per avere il valore è necessario conoscere il tipo del contenuto nella di memoria. Mi spiego meglio: Consideriamo il seguente stato della memoria:
 
-    | 0x
+        | ... |0xFF01|0xFF02|0xFF03|0xFF04| ... |
+        | ... | 0x41 | 0x42 | 0x43 | 0x00 | ... |
 
+    Cosa succede se noi eseguiamo `*p` quando `p = 0xFF01` ? La risposta dipende. Quando il compilatore vede `*p`, esso esegue 3 azioni:
+
+    1. La prima cosa è andare all'indirizzo in memoria puntato, in questo caso "0xFF01";
+    2. La seconda cosa è selezionare *n* byte partendo dalla cella in memoria precedentemente ottenuta (dove *n* è la grandezza del tipo) e selezionandole dalla sinistra alla destra;
+    3. La terza è interpretare i byte ottenuti.
+
+    Per esempio supponiamo che `p` sia stato definito come `char *p`. In questo caso il programma andrà nella cella di memoria "0xFF01" e considererà 1 byte (perché `sizeof(char)` è 1). Otterrà quindi il byte "0x41" che andrà ad interpretare come un char, ossia come `'A'`.
+
+    Ma cosa succede invece se `p` è stato definito come `short* p`? In questo caso il programma andrà sempre nella cella di memoria "0xFF01" ma stavolta considererà 2 byte (almeno sul mio computer `sizeof(short)` è 2). I byte ottenuti saranno quindi  0x41 0x42, che, convertiti in un numero, sarà 16706 (supponendo un'architettura little endian).
+
+    Facciamo un terzo esempio, anche se ormai pernso che il concetto sia chiaro: supponiamo ora che `p` sia stato definito come `bool_pair *p` dove:
+
+        typedef struct {
+            bool a; //each bool takes 1 byte
+            bool b;
+        } bool_pair;
+
+    In questo caso ancora una volta `*p` darà una struttura di tipo `bool_pair` in cui entrambi i valori sono `true`
+    (questo perché 0 è "falso" mentre ogni altri valore, compreso 0x41 e 0x42 rappresenta il valore di verità "vero").
+
+    I byte coinvolti sono sempre gli stessi, ma la rappresentazione è cambiata poiché il **tipo dato puntato è cambiato**.
+
+3. Operatore di accesso `->`: quando siamo in una `struct*`, possiamo usare questo operatore come shortcut. I 2 codici sono equivalenti:
+
+    typedef struct {
+        int a;
+        int b;
+    } int_pair;
+
+    int_pair *pair;
+
+    //le seguenti operazioni sono identiche: entrambe accedono al valore del campo "a" del puntatore a struttura "pair"
+    (*pair).a;
+    pair->a;
+
+### Utilizzo dei puntatori ###
+
+I precedenti paragrafi hanno descritto più o meno la maggior parte (se non tutta) la conoscenza di base per capire cosa sono i puntatori. Andiamo ora capire quali sono gli utilizzi più tipici
+    
 Array
 -----
 
@@ -324,6 +367,7 @@ Riferimenti
 * Dimensioni dei tipi primitivi: https://stackoverflow.com/a/1738591/1887602;
 * Problemi causati da diversi `sizeof` di interi: https://stackoverflow.com/questions/28469893/how-to-know-the-size-of-primitive-types-in-c-in-different-architectures-before-p;
 * Dichiarazione e definizione di un oggetto in C: https://stackoverflow.com/questions/1410563/what-is-the-difference-between-a-definition-and-a-declaration;
+* Piccolo esempio sull'algebra dei puntatori: http://www.dummies.com/programming/c/c-programming-how-to-work-pointer-math-in-an-array/;
 
 
 
