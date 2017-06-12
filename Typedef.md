@@ -19,4 +19,8 @@ Di fatto `a` e `b` sono del medesimo tipo e non differiscono per alcunché se no
 
 # Leggibilità
 
-Il vantaggio implicito di di `typedef`  
+Il vantaggio implicito di `typedef` è palese utilizzando tipi di dato più complessi:
+
+    typedef struct {
+        char nome[255],cognome[255];
+    }subject;  
