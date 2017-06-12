@@ -3,6 +3,9 @@ Introduzione
 
 In questa sezione si andranno a ripassare tutti i concetti basilari di C. Il ripasso serve a rispolverare concetti che già dovreste sapere, giusto per essere sicuri di avere delle basi comuni.
 
+Elenco dei concetti base
+========================
+
 Funzione main
 -------------
 
@@ -287,6 +290,11 @@ Abbiamo parlato di tipo di un "elemento": ma che cos'è un elemento puntabile? M
 * funzioni;
 
 In generale comunque ogni singola cella in memoria virtuale è potenzialmente puntabile da un puntatore.
+Spesso i puntatori sono rappresentati nel seguente modo:
+
+![pointer_drawing](http://c-faq.com/aryptr/aryptrstring.gif)
+
+In questo esempio, `p` punta ad una stringa.
 
 ### Operatori ###
 
@@ -331,21 +339,84 @@ In più, tuttavia, i puntatori definiscono 3 operazioni in più:
 
 3. Operatore di accesso `->`: quando siamo in una `struct*`, possiamo usare questo operatore come shortcut. I 2 codici sono equivalenti:
 
-    typedef struct {
-        int a;
-        int b;
-    } int_pair;
+        typedef struct {
+            int a;
+            int b;
+        } int_pair;
 
-    int_pair *pair;
+        int_pair *pair;
 
-    //le seguenti operazioni sono identiche: entrambe accedono al valore del campo "a" del puntatore a struttura "pair"
-    (*pair).a;
-    pair->a;
+        //le seguenti operazioni sono identiche: entrambe accedono al valore del campo "a" del puntatore a struttura "pair"
+        (*pair).a;
+        pair->a;
 
 ### Utilizzo dei puntatori ###
 
-I precedenti paragrafi hanno descritto più o meno la maggior parte (se non tutta) la conoscenza di base per capire cosa sono i puntatori. Andiamo ora capire quali sono gli utilizzi più tipici
+I precedenti paragrafi hanno descritto più o meno la maggior parte (se non tutta) la conoscenza di base per capire cosa sono i puntatori. Andiamo ora capire quali sono gli utilizzi più tipici.
+
+##### Passaggio per referenza ####
+
+Uno degli usi dei puntatori è quando si vuole effettuare il **passaggio per referenza** di un parametro di una funzione. All'inizio abbiamo detto che quando una funzione viene eseguita, vengono **copiati** i valori all'interno dei parametri e delle **copie** diventano le variabili all'interno della funzione stessa. Tuttavia cosa succede se volessimo modificare il valore della **vera** variabile iniziale? In altre parole:
+
+    void increaseOf(int _a, int _b) {
+        _a += _b;
+    }
+
+    int main(const int argc, const char* args[]) {
+         int a = 5;
+         increaseOf(a, 10);
+         printf("We have increase the variable a! Now it is %d\n", a);
+    }
+
+La funzione `increaseOf` non incrementa la vera variabile `a`, ma incrementa la copia della stessa (`_a`). Questo perché le funzioni passano i propri parametri **per valore**. Potremmo usare una variabile globale per risolvere questo problema, ma le variabili globali sono in genere da evitare. E' possibile risolvere il problema con un singolo puntatore:
+
+    void increaseOf(int *_a, int _b) {
+        *_a = *_a + _b;
+    }
+
+    int main(const int argc, const char* args[]) {
+         int a = 5;
+         increaseOf(&a, 10);
+         printf("We have increase the variable a! Now it is %d\n", a);
+    }
+
+Perché funziona? Stavolta alla funzione noi non passiamo il valore della variabile `a`, ma passiamo il suo riferimento (il suo indirizzo, per esempio 0XFF54D2). Questo indirizzo viene poi copiato sempre **per valore** e inserito in una nuova variabile di tipo `int*` chiamata `_a`. Il contenuto di suddetta variabile, però, è ancora l'indirizzo di `a`, ossia "0xFF54D2". Riottenendo il valore contenuto in `a` e incrementando suddetto valore di `_b` ci permette di risolvere il problema.
+
+#### parametri di out ####
+
+Cosa succede se una funzione ritorna più di un valore di uscita. Per esempio consideriamo una funzione che, dati 3 numeri, calcola il massimo ed il minimo. Una funzione solitamente può ritornare un solo valore. Tramite i puntatori possiamo fare in modo di ritornare più valori.
+
+    void computeAnalysis(int a, int b, int c, int *min, int *max) {
+        if ((a > b)&&(a > c)) {
+            *max = a;
+            *min = b < c ? b : c;
+        } else if ((b > a)&&(b > c)) {
+            *max = b;
+            *min = a < c ? a : c;
+        } else {
+            *max = c;
+            *min = a < b ? a : b;
+        }
+    }
+
+    int main(const int argc, const char* args[]) {
+        int min;
+        int max;
+
+        computeAnalysis(4, 2, 7, &min, &max);
+        printf("min=%d max=%d\n", min, max);
+    }
     
+Avremmo potuto anche creare una struttura e passare per riferimento la struttura stessa, ma a volte non si vuole creare una nuova struttura solo per gestire l'output di una singola funzione.
+
+#### Layer di puntatori ####
+
+Questo è un argomento complicato: i puntatori possono essere annidati tra di loro. Ossia volendo è possibile scrivere:
+
+    int *****p;
+
+Questo è un puntatore che punta ad una cella di memoria di tipo `int ****p`, la quale contiene un valore che punta ad un'altra cella di memoria contenente un valore di tipo `int ***p`, che al suo interno contiene un valore di tipo `int **p` il quale punta ad un'altra cella di memoria che contiene un valore di tipo `int *p` la quale punta ad una cella di memoria contenente un valore intero. Spesso non è così complicato, ma almeno nella mia esperienza, mi è capitato di arrivare 3 puntatori innestati insieme (vedi avanti)
+
 Array
 -----
 
