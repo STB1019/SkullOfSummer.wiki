@@ -141,6 +141,38 @@ Notare che **C99** non specifica la dimensione dei tipi primitivi (non specifica
 
 I tipi strutturati sono `struct`, `enum` e `union`.
 
+Variabili
+---------
+
+In C è possibile:
+1. **dichiarare**;
+2. **definire**;
+3. **inizializzare**;
+
+una variabile. 
+
+### Dichiarazione ###
+
+**Dichiarare** significa associare ad un nome (aka *identificatore*) un tipo ben preciso. Per esempio `extern int a;` al di fuori di una funzione rappresenta una dichiarazione: il compilatore C adesso sa che esiste una variabile di tipo intero chiamata "a" da qualche parte, ma **non** sa l'indirizzo in memoria di suddetta variabile!
+
+E' possibile dichiarare quante volte si vuoole una variabile. E' inoltre possibile dichiarare anche le funzioni (attraverso i classici prototipi):
+
+    int add(int a, int b);
+
+### Definizione ###
+
+**Definire** una variabile significa associare ad un nome (aka *identificatore*) un tipo ben preciso **ed allocare il congruo numero di byte in memoria per memorizzare la variabile**. Per esempio `int a;` al di fuori di una funzione rappresenta una definizione: il compilatore C adesso sa che esiste una variabile di tipo intero chiamata "a" e ne conosce anche l'indirizzo in memoria, ad esempio "0xFF45FF34".
+
+E' possibile definire una variabile **una ed una sola volta**. E' inoltre possibile definire anche le funzioni (attraverso prototipo + corpo della funzione):
+
+    int add(int a, int b) {
+        return a + b;
+    }
+
+### Inizializzazione ###
+
+Una variabile viene inizializzata quando viene definita e, nel contempo, gliene se assegna un valore ben preciso. Per esempio `int a = 5` è un inizializzazione. Proprio come una definizione, l'inizializzazione di una variabile può essere fatta una volta sola.
+
 Modificatori di flusso
 ----------------------
 
@@ -183,6 +215,7 @@ Esiste anche il ciclo `do while` che la stessa identica cosa tranne che è assic
     } while (condizione);
 
 Quando la condizione è falsa (o 0) il computer esce dal ciclo.
+Il ciclo while **dovrebbe essere quando non si conosce a priori il numero di volte in cui il body del ciclo viene eseguito**.
 
 ### For loop ###
 
@@ -192,7 +225,96 @@ Il `for loop` è sintatticamente definito in questo modo:
         ...
     }
 
+La semantica del `for loop` è la seguente:
 
+    {
+        statements1;
+        while (expression1) {
+            ...
+            statements2;
+        }
+    }
+
+Per esempio il seguente ciclo for:
+
+    for (int i=0; i<10; i++) {
+        printf("i is %d\n", i);
+    }
+
+è equivalente a:
+
+    {
+        int i=0;
+        while (i<10) {
+            printf(i is %d\n", i);
+            i++;
+        }
+    }
+
+Il for loop dovrebbe essere usato per rappresentare cicli in cui **si conosce a priori il numero di volte in cui si deve eseguire il corpo del ciclo**.
+
+Puntatori
+---------
+
+I puntatori possono essere considerati il cuore di C. Essi permettono di raggiungere una flessibilità incredibile. Siccome spesso sono un argoment piuttosto controverso ne diamo una trattazione più aerticolata.
+
+### Definizione ###
+
+Per prima un puntatore è un **tipo** di variabile. Un puntatore contiene **un indirizzo in memoria**. Quindi per esempio valori ammissibili di puntatori possono essere:
+
+* "0xFF345E"
+* "0x000000"
+* "0x9C5ED2"
+
+Siccome la memoria RAM indirizzabile da un sistema operativo dipende dal numero di bit con il quale opera, un puntatore ha dimensioni diverse a seconda dell'architettura del computer che stai usando.
+
+I puntatori materialmente si definiscono nel seguente modo:
+
+    tipo_di_concetto_puntato *nome_variabile_puntatore;
+
+Per esempio:
+
+    int *a;
+
+La precedente istruzione definisce una variabile chiamata "a" che contiene l'indirizzo in memoria di un elemento di tipo intero.
+Abbiamo parlato di tipo di un "elemento": ma che cos'è un elemento puntabile? Materialmente un elemento puntabile potrebbe essere:
+
+* variabili;
+* costanti;
+* funzioni;
+
+In generale comunque ogni singola cella in memoria virtuale è potenzialmente puntabile da un puntatore.
+
+### Operatori ###
+
+Un puntatore è un indirizzo in memoria. Ma gli indirizzi in memoria sono in fin dei conti numeri interi (seppure spesso per convenienza espressi in notazione esadecimale). Quindi in generale tutte le operazioni che possono essere applicate ai numeri intero possono essere applicate ai puntatori.
+In più, tuttavia, i puntatori definiscono 3 operazioni in più:
+
+1. Operatore di referenziazione: dato un elemento `e`, `&e` ne ritorna **l'indirizzo in memoria**. Per esempio:
+    
+        int add(int a, int b) {
+            printf("pointer of a is %p\n", &a);
+            return a + b;
+        }
+
+     Mostrerà a schermo valori come "0xFF34D5" o "0xFFFFF4".
+
+2. Operatori di dereferenziazione: data un puntatore `p`, `*p` ne ritorna il **valore contenuto nella cella di memoria puntata da p**. Questa operazione ha un'implicazione estremamente sottile: per avere il valore è necessario conoscere il tipo del contenuto nella di memoria. Mi spiego meglio: Consideriamo il seguente stato della memoria:
+
+    | 0x
+
+Array
+-----
+
+In C un array si dichiara nel seguente modo:
+
+    tipo variabile[numero di celle nell'array];
+
+Per esempio il seguente codice allora in memoria un array di 10 elementi chiamato "array" in cui ogni cella contiene un tipo "int". Il mio computer alloca 40 byte (4 * 10) per rappresentare l'intera struttura.
+
+    int a[10];
+
+Materialmente però la variabile "a" è grande 4 byte. Perché? Perché 
 
 Riferimenti
 ===========
@@ -201,6 +323,7 @@ Riferimenti
 * Perché scanf non è sicura: https://stackoverflow.com/questions/2430303/disadvantages-of-scanf#answer-2430978;
 * Dimensioni dei tipi primitivi: https://stackoverflow.com/a/1738591/1887602;
 * Problemi causati da diversi `sizeof` di interi: https://stackoverflow.com/questions/28469893/how-to-know-the-size-of-primitive-types-in-c-in-different-architectures-before-p;
+* Dichiarazione e definizione di un oggetto in C: https://stackoverflow.com/questions/1410563/what-is-the-difference-between-a-definition-and-a-declaration;
 
 
 
