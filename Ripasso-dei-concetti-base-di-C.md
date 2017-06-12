@@ -421,6 +421,24 @@ Questo è un puntatore che punta ad una cella di memoria di tipo `int ****p`, la
 
 Spesso è necessario dire che un puntatore non punti a nulla. La libreria `stdlib.h` contiene una macro chiamata `NULL` che è un redefinizione del valore 0. Usa sempre suddett amacro quando vuoi che un puntatore non punti ad alcunché. Stai però attento: non è possibile ottenere `*p` quando `p = NULL`: eseguendo suddetta operazione, otterrai il famigerato **segmentation fault**.
 
+### Puntatore a void ###
+
+Esistono anche i puntatori a void, ossia puntatori definiti così:
+
+    void* p;
+
+Un puntatore a void* è un puntatore che referenzia un qualcosa di non ben precisato. Puoi usarlo come un normalissimo puntatore perché lo spazio occupato in memoria (aka `sizeof(p)`) non è diversa da tutti gli altri puntatori. L'unica particolarità del puntatore a `void` è che per essere **dereferenziato** (`*p`) deve essere prima convertito in un puntatore con un tipo ben preciso: ha senso, dato che nessuna variabile può essere di tipo `void`:
+
+    int a = 5;
+    long b = 1000;
+    void* p = NULL;
+
+    //p può puntare a qualunque tipo
+    p = &a;
+    p = &b;
+    //devo però castare p ad un puntatore di un particolare tipo prima di dereferenziarlo
+    printf("p vale %p ma il contenuto è %l\n", p, *((long*)p));
+
 Array
 -----
 
@@ -475,6 +493,76 @@ Un array quindi può essere facilmente convertito in un puntatore. La prova del 
 
 Inoltre, è vero anche il viceversa: possiamo accedere ad un puntatore come se fosse un array: se il puntatore è stato definito come `int* p;` allora l'operazione di `p[5]` darà un valore di tipo `int`.
 
+Creazione degli oggetti in memoria
+----------------------------------
+
+In C uno sviluppatore ha 2 modi per allocare spazio all'interno della memoria per i suoi usi e consumi.
+
+Il primo è di definire variabili di un certo tipo: ciò consente una allocazione automatica dello spazio che poi verrà automaticamente ripulito una volta che lo *scope* della variabile termina (per esempio se una variabile è locale in una funzione, lo scope della variabile finirà quando la funzione arriverà al comando `return`).
+
+Il secondo è l'allocazione manuale di memoria: questa seconda opzione crea sì spazio che può essere usato dal programmatore, ma la sua gestione viene **completamente** lasciata allo sviluppatore stesso. A volte, però, è necessario utilizzarla.
+
+Consideriamo per esempio il caso in cui vogliamo creare una lista di intero. Non possiamo usare un array perché l'array ha dimensioni fisse e noi non sappiamo quanti numeri l'utente inserirà. Ogni elemento ha 2 componenti: l'intero da memorizzare e un puntatore al prossima cella della lista. Per esempio:
+
+    typedef struct list_cell {
+        int number;
+        struct list_cell *next;
+    } list_cell;
+
+![list_in_memory](http://www.cs.usfca.edu/~srollins/courses/cs112-f07/web/notes/linkedlists/ll2.gif)
+
+
+    int main(const int argc, const char* args[]) {
+        char buffer[100];
+        int n;
+        list_cell list;
+
+        printf("Scrivi un numero\n");
+        if (fgets(buffer, 100, stdin) != NULL) {
+            if (sscanf(buffer,"%d", n) != 1) {
+                //aggiungi "n" alla lista list...
+            }
+        } 
+    }
+
+Dobbiamo per forza di cose creare noi in memoria spazio dove salvare i dati variabili dell'utente. Per allocare in memoria *n* byte, possiamo usare la funzione `malloc`:
+
+    list_cell* newCell = (list_cell*) malloc(sizeof(list_cell));
+    if (newCell == NULL) {
+        fprintf(stderr, "Spazio su RAM esaurito!\n);
+    }
+
+`malloc` alloca *n* byte. Siccome `sizeof` ti permette di ottenere il numero di byte usati da un tipo, `malloc` e `sizeof` vanno spesso a braccietto. `malloc` ritorna un `void*`, che quindi deve essere castato correttamente al tipo di puntatore richiesto. Quantitativamente parlando, `malloc` ritorna un puntatore che punta al primo dei `sizeof(list_cell)` byte che ha allocato in memoria. Se lo spazio in memoria non è sufficiente, `malloc` ritorna `NULL`: controlla quindi sempre che `malloc` ti abbia ritornato un valore ammissibile per evitare **segmentation faults**.
+
+Una particolarità: `malloc` **non da alcuna garanzia sul fatto che i byte che ti ha allocato siano settati tutti a 0**: quindi ricordati di settarli propriamente te!
+
+Una volta utilizzato lo spazio in memoria, devi **esplicitamente** eliminarl otramite la funzione `free`:
+
+    free(newCell);
+
+Il programma capirà automaticamente quanti byte deve eliminare, quindi non lo devi fare te.
+Ricorda, ad ogni `malloc` corrisponde solitamente una `free`: non soddisfare questa condizione genera quasi sempre **memory leaks**.
+
+Oltre a `malloc` e `free`, esiste una terza funzione, `calloc` che fa un lavoro molto simile a `malloc`: Essa alloca sempre *n* byte di spazio, ma:
+
+1. Assicura che siano tutti settati a 0;
+2. lo fa in modalità pseudo-array. Tu gli dici di quanti byte è grande una cella dell'array ed il numero di celle e `calloc` alloca la memoria congrua.
+
+Per esempio:
+
+    //crea un array di 10 elementi
+    int* array = calloc(sizeof(int), 10);
+
+Stack Vs Heap
+-------------
+
+Normalmente C alloca spazio in 2 porzioni distinte di memoria, lo **stack** e l'**heap**.
+
+1. Lo stack è uno spazio di memoria gestito: sullo stack vengono poste tutte le **costanti, le variabili locali di funzioni e le variabili globali** create dal tuo programma. Il compilatore automaticamente genera il codice necessario per liberare correttamente lo spazio occupato da suddette variabili; qui non si deve usare `free`;
+2. L'Heap è uno spazio di memoria **non* gestito: è qui che `malloc` e `calloc` vanno a inserire lo spazi richiesto. In questo spazio è necessario l'uso di `free` per pulire la memoria;
+
+Almeno sul mio computer, un trucco per capire se un indirizzo è un indirizzo di `heap` piuttosto che di `stack` è osservare il suo valore: se ha un valore con molte "F" (per esempio 0xFFFFF) allora è molto probabile che sia un indirizzo sullo stack: chiaramente quest'ultima regola è più una regola euristica che altro.
+
 Riferimenti
 ===========
 
@@ -485,6 +573,7 @@ Riferimenti
 * Dichiarazione e definizione di un oggetto in C: https://stackoverflow.com/questions/1410563/what-is-the-difference-between-a-definition-and-a-declaration;
 * Piccolo esempio sull'algebra dei puntatori: http://www.dummies.com/programming/c/c-programming-how-to-work-pointer-math-in-an-array/;
 * puntatori e array: c'è differenza? http://c-faq.com/aryptr/aryptr2.html;
+* calloc: prototipo: https://linux.die.net/man/3/calloc;
 
 
 
