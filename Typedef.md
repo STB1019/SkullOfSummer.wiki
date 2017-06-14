@@ -23,4 +23,8 @@ Il vantaggio implicito di `typedef` è palese utilizzando tipi di dato più comp
 
     typedef struct {
         char nome[255],cognome[255];
+        //TODO ADD MAGIC NODE
     }subject;  
+    ...
+    subject user_1,user_2;
+    ...
