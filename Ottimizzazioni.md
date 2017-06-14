@@ -22,10 +22,21 @@ Assicurati di attivare queste flag solo quando sei sicuro della correttezza del 
 Variabili register
 -----------------
 
-Se hai una variabile che usi veramente spesso (sia in lettura che in scrittura) e che sia abbastanza piccola, puoi **esplicitamente** dire al compilatore di allocare quella variabile non in RAM, ma direttamente in un registro della CPU: fare ciò consente di leggere e scrivere quella variabile alla massima velocità possibile. Puoi dichiarare una qualunque variabile abbastanza piccola in questo modo
+Se hai una variabile che usi veramente spesso (sia in lettura che in scrittura) e che sia abbastanza piccola, puoi **esplicitamente** dire al compilatore di allocare quella variabile non in RAM, ma direttamente in un registro della CPU: fare ciò consente di leggere e scrivere quella variabile alla massima velocità possibile. Puoi dichiarare una qualunque variabile abbastanza piccola in questo modo. Per esempio:
+
+    void bigAnalysis() {
+        register int i = 0;
+        //the function reads and writes i thousands of times!
+    }
+
+Si usa poco perché *solitamente* il compilatore (almeno il GCC) riesce ad individuare le migliori variabile da posizionare automaticamente nei registri.
+
+Restrict reserved word
+----------------------
 
 Riferimenti
 ===========
 
-* livelli di ottimizzazione: quanti ce ne sono? https://stackoverflow.com/a/1778700
-
+* livelli di ottimizzazione: quanti ce ne sono? https://stackoverflow.com/a/1778700;
+* effetti di register sul codice macchina: https://stackoverflow.com/a/2068959;
+* il contratto di restrict. Perché è usato e cosa fa: http://cellperformance.beyond3d.com/articles/2006/05/demystifying-the-restrict-keyword.html;
