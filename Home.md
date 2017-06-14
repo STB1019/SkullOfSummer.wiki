@@ -3,10 +3,12 @@ Welcome to the SkullOfSummer wiki! This page is intended as main entry point for
 Summary
 =======
 
-1. [01](https://github.com/STB1019/SkullOfSummer/wiki/Il-processo-per-costruire-il-programma);
-2. [02](https://github.com/STB1019/SkullOfSummer/wiki/Macro-Programming);
-3. [03]();
-3. [03]();
-3. [03]();
+1. [Ripasso dei concetti base di C](https://github.com/STB1019/SkullOfSummer/wiki/Ripasso-dei-concetti-base-di-C);
+2. [Processo di compilazione di un programma](https://github.com/STB1019/SkullOfSummer/wiki/Il-processo-per-costruire-il-programma);
+3. [Basi di ottimizzazione del codice](https://github.com/STB1019/SkullOfSummer/wiki/Ottimizzazioni);
+4. [Macro Programming](https://github.com/STB1019/SkullOfSummer/wiki/Macro-Programming);
+5. [Typedef](https://github.com/STB1019/SkullOfSummer/wiki/Typedef);
+6. [06]();
+7. [07]();
 
 
