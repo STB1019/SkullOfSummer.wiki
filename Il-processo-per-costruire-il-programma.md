@@ -166,21 +166,7 @@ Le effettive definizioni delle variabili e delle funzioni verranno poi trovare i
 
 ### Esempio ###
 
-#### student.h ####
-
-
-
-#### student.c ####
-
-#### professor.h ####
-
-#### professor.c ####
-
-#### utils.h ####
-
-#### utils.c ####
-
-#### main.c ####
+Disponibile presso [qui](https://github.com/STB1019/SkullOfSummer/tree/master/Modularity)
 
 Link Utili
 ==========
