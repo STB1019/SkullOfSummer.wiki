@@ -12,9 +12,9 @@ Partire dal codice sorgente scritto in C ed arrivare ad un programma eseguibile 
 2. **Compilazione**: il compilatore analizza il codice sorgente .c generato dal preprocessore e ne controlla errori grammaticali, sintattici e semantici e ne genera il codice assembly;
 3. **Assembly**: durante questa fase viene richiamato l'*assembler*, un programma che legge l'output generato dalla compilazione e produce il codice macchina, o *object code*;
 4. **Linking**: tutte le precedenti fasi riguardano **singoli** file sorgente *.c. Spesso però è molto comodo divide le varie funzioni che si scrivono in diversi file (sia per non avere file da 10000000 righe sia per poter organizzare il proprio codice meglio). Se si scrivono più file succederà sicuramente di voler richiamare una funzione di un file da un altro file: per esempio dopo aver scritto la funzione "get_maximum_of_2_numbers" nel file "utility.c" la si vorrà usare nel proprio programma "my_awesome_program.c". Questo significa che il processo di building deve sapere che l'output dell'assembly del file "my_awesome_program" utilizza una funzione chiamata "get_maximum_of_2_numbers" che però non è definita nel file (ricorda le 3 precedenti fasi vengono effettuate **singolarmente** per ogni file .c che scrivi!). Il processo di *linking* effettua questa associazione: fa in modo di inserire nell'eseguibile finale i vari pezzi di codice assembly richiesti in modo che ogni funzione utilizzata dal programma sia definita. Il processo di linking può associare al tuo eseguibile 3 tipi di file:
- * machine code;
- * static libraries;
- * dynamic libraries;
+     * machine code;
+     * static libraries;
+     * dynamic libraries;
 
 Le fasi dalla 1 alla 3 vanno fatte singolarmente per ogni file sorgente mentre la quarta deve essere fatta una volta sola collegante tutti i tuoi file contenenti *object code*.
 
@@ -64,7 +64,7 @@ Alcune Flag utili
 
 | Flag | Descrizione | Note |
 |:----:|-------------|------|
-| -e   | Esegue solo fino al processo di preprocessing | Usato per controllare se la tua macro programming fa quello che pensi che debba fare |
+| -E   | Esegue solo fino al processo di preprocessing | Usato per controllare se la tua macro programming fa quello che pensi che debba fare |
 | -s   | Esegue solo fino al processo di compilazione  | Usato di rado |
 | -c   | Esegue solo fino al processo di assembly      | Una delle flag più usata per modularizzare il tuo codice |
 | -o   | Definisce il nome che l'output di `gcc` dovrà avere | |
@@ -82,7 +82,7 @@ Esempi di come usare le flag
 
 Per gestire le fasi di compilazione e l'output, esempi possono essere:
 
-    gcc -e my_awesome_program.c
+    gcc -E my_awesome_program.c
     gcc -s my_awesome_program.c
     gcc -c my_awesome_program.c
     gcc -c my_awesome_program.c -o my_awesome_program.o
@@ -116,7 +116,72 @@ Per fare in modo di rimuovere la definizione di una macro, puoi fare:
     #la macro DEBUG non è definita
     
 Di default tutte le macro devono essere definite esplicitamente.
-    
+
+Source e Header files
+---------------------
+
+In C è possibile **dichiarare** e **definire** delle variabili/funzioni/tipi. E' necessario che venga eseguita una e una sola definizione di un oggetto. Supponiamo però di dividere il nostro progetto in tanti file: `A.c`, `B.c` e `C.c`. Per funzionare `C.c` ha bisogno sia di `A.c` che di `B.c`. `A.c`, invece,  ha bisogno di qualcosa in `B.c`, e `B.c` ha bisogno di qualcosa in `A.C`. Ossia:
+
+![CModularity](https://drive.google.com/open?id=0B08qp_l_qfFDcW5ITjhIRlpJV1k)
+
+Un requisito per compilare seguendo la procedura apena citata è che ogni file ".c" sia compilabile separatamente. Tuttavia ciò è impossibile nel caso appena citato (per compilare A serve Be viceversa!). L'idea è quella di creare i cosidetti **header file**.
+
+ * Negli header file si mettono tutte le *dichiarazioni* di variabili/funzioni/tipi, oltre che guardiati;
+ * Nei codici sorgenti invece si mettono tutte le *definizioni* di variabili/funzioni/tipi.
+
+Un esempio di header file corretto è:
+
+    #ifndef FILE_A_ //guardia dell'header file
+    #define FILE_A_
+
+    extern int moduleAVariable; //dichiarazioni di una variabile
+
+    int increment(int a); //dichiarazione di una funzione del modulo
+
+    #endif
+
+Ad ogni file header è accoppiato il codice sorgente "a.c", che lo include:
+
+    //includo A.h, in questo modo ho già tutte le dichiarazioni che il modulo implementa
+    #include "A.h"
+
+    //ora implemento tutte le dichiarazioni
+
+    //inizializzazione della variabile moduleAVariable
+    int moduleAVariable = 0;
+
+    //definizione della funzione increment
+    int increment(int a) {
+        moduleAVariable += a;
+        return moduleAVariable;
+    }
+
+Dividere ogni modulo in questo modo ti permette di essere estremamente flessibile:
+
+ * Se ho bisogno di una funzionalità di un modulo, basta che lo importi nel mio codice sorgente;
+ * Se ho bisogno di una funzionalità di un modulo nel mio header file, basta che lo importi;
+ * Posso importare tutti gli header file che voglio, quante volte voglio: verrà incluso una volta soltanto grazie alle guardie: questo mi consente di eseguire solo una dichiarazione;
+
+Le effettive definizioni delle variabili e delle funzioni verranno poi trovare in fase di linking tra i vari file "a.o", "b.o", "c.o".
+
+### Esempio ###
+
+#### student.h ####
+
+
+
+#### student.c ####
+
+#### professor.h ####
+
+#### professor.c ####
+
+#### utils.h ####
+
+#### utils.c ####
+
+#### main.c ####
+
 Link Utili
 ==========
 
