@@ -34,7 +34,7 @@ Il vantaggio implicito di `typedef` è palese utilizzando tipi di dato più comp
 
 In un secondo momento, posso liberamente modificare la mia struttura, purché definisca quest'ultima con l'identificativo `subject`:
 
-    typedef struct **anagrafe**{
+    typedef struct anagrafe{
        char nome[120],cognome[120];
        char indirizzo[255],citta[255],provincia[255],regione[255],nazione[255];
     }subject;
