@@ -46,6 +46,51 @@ In un secondo momento, posso liberamente modificare la mia struttura, purché de
 
 **Vantaggio:** posso ampliare la struttura, senza modificare alcunché sia stato definito in precedenza per gli attributi preesistenti.
 
+# Compatibilità
+
+In virtù della leggibilità del codice, `typedef` è estremamente comodo con tipologie di dato simili (per non dire identiche).
+
+## Stessa tipologia
+
+Di seguito dichiariamo due sinonimi per la medesima struttura
+
+    typedef struct {int value;} primo;
+    typedef struct {int value;} secondo;
+    ...
+    primo a;
+    secondo b;
+    ...
+    a.value=5;
+    b.value=6;
+    printf("%d",a.value+b.value); //11
+
+La dichiarazione del sinonimo `secondo` può essere scritta riutilizzando `primo`, e non cambierebbe alcunchè all'interno del programma.
+
+## Puntatori
+
+Il `typedef` è estremamente interessante in combinazione ai puntatori.
+
+    typedef struct collection list;
+    typedef *list p_list;
+    ...
+    collection tree,*pointer_tree;
+    p_list pointer=&tree;
+    *pointer_tree=&tree;
+    ...
+
+L'utilizzo di `p_list` anziché di `*pointer_tree` favorisce la leggibilità (banale) ed ancor di più in caso di _cascata di puntatori_.
+
+    typedef struct collection list;
+    typedef *list p_list;
+    ...
+    collection tree,*pointer_tree,**pointer_pointer_tree;
+    p_list pointer=&tree,*p_pointer;
+    *pointer_tree=&tree;
+    ...
+    **pointer_pointer_tree=&pointer_tree;
+    *p_pointer=&pointer;
+    ...
+
 # Dark Side
 
 Alcuni esempi di che cosa sia possibile fare con il `typedef`. Tali frammenti di codice sono puramente dimostrativi.
