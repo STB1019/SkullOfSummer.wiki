@@ -94,3 +94,14 @@ L'utilizzo di `p_list` anziché di `*pointer_tree` favorisce la leggibilità (ba
 # Dark Side
 
 Alcuni esempi di che cosa sia possibile fare con il `typedef`. Tali frammenti di codice sono puramente dimostrativi.
+
+## Funzioni
+Definita una funzione (anche solo la sua firma), tramite `typedef` è possibile definire un sinonimo, al fine di rendere "portabile" le chiamate della funzione all'interno del programma.
+
+    void check(char *,char *,int *);
+    ....
+    typedef void (*g)(char *,char *, int *);
+    g eq=&check;
+    ....
+    eq("string_1","string_2",res);
+    check("string_1","string_2",res);
