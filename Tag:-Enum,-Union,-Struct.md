@@ -12,6 +12,34 @@ Tutte le dichiatazioni di `struct`, `union` e tutti i tipi numerabili (come `enu
 `enum` permette di dichiarare _enumeration_, ovvero un array composto da _enumeratori_, a cui viene assegnato un valore intero specifico. Tale valore può essere assegnato esplicitamente, oppure implicitamente associando il valore numerico successivo al precedente enumeratore.
 > **enum** _nome-enumerations_ **{**_nome-enumeratore-0_**,**_nome-enumeratore-1_**,**_..._**}**
 
+##Dichiarazione implicita, esplicita e mista
+
+È possibile assegnare dei valori specifici ai singoli enumeratori e, successivamente lasciare che sia il compilatore ad associare ai restanti enumeratori, i valori successivi.
+
+_Dichiarazione esplicita del valore degli enumeratori_
+
+    enum numerations_esplicita {a=30,b=11,c=34,d=27,e=4};
+    ...
+    printf("%d %d %d",a,b,c);       //30 11 34
+    ...
+
+_Dichiarazione implicita del valore degli enumeratori_
+
+    enum numerations_implicita {a,b,c,d,e};
+    ...
+    printf("%d %d %d",a,b,c);      //0 1 2
+    ...
+
+_Dichiarazione mista_
+
+    enum numerations_implicita {a,b=14,c,d=-2,e};
+    ...
+    printf("%d %d %d %d %d",a,b,c,d,e);      //0 14 13 -2 -1
+    ...
+
+##Leggibilità
+
+Come visto per i `typedef` ([wiki](https://github.com/STB1019/SkullOfSummer/wiki/Typedef)), l'uso degli enum aumenta notevolmente la leggibilità del codice, ed ancor di più la sua _manutenibilità_.
 
 # Union
 _coming soon_
