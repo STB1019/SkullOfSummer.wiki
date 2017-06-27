@@ -79,5 +79,6 @@ _output differente_
         printf("As integer: %d %08x As unsigned integer: %d %08x As float: %f %08x\n",u.j,u.j, u.i, u.i,u.f,u.f);
     }
 
+_Spiegazione plausibile_ [incipit](https://stackoverflow.com/a/42182558)
 # Struct
 _coming soon_
