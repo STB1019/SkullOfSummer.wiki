@@ -44,5 +44,25 @@ Come visto per i `typedef` ([wiki](https://github.com/STB1019/SkullOfSummer/wiki
 # Union
 _coming soon_
 
+
+## Dark Side
+
+Frammenti di codice estremamente particolari 
+
+### 5 Linee diverse
+    ...
+    union
+    {
+        int j;
+        float f;
+        unsigned int i;
+    } u;
+    
+    u.f = 3.0f;
+    for(int i=0;i<5;i++){
+        printf("As integer: %d %08x As float: %f %08x\n",u.i, u.i,u.f,u.f);
+    }
+    ....
+
 # Struct
 _coming soon_
