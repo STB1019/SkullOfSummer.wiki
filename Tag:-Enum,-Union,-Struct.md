@@ -64,5 +64,19 @@ Frammenti di codice estremamente particolari
     }
     ....
 
+_output differente_
+
+   union
+    {
+        int j;
+        float f;
+        unsigned int i;
+    } u;
+    
+    u.j = 3.0f;
+    for(int i=0;i<5;i++){
+        printf("As integer: %d %08x As unsigned integer: %d %08x As float: %f %08x\n",u.j,u.j, u.i, u.i,u.f,u.f);
+    }
+
 # Struct
 _coming soon_
