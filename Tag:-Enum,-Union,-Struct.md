@@ -37,17 +37,54 @@ _Dichiarazione mista_
     printf("%d %d %d %d %d",a,b,c,d,e);      //0 14 13 -2 -1
     ...
 
-##Leggibilità
+
+## Leggibilità
 
 Come visto per i `typedef` ([wiki](https://github.com/STB1019/SkullOfSummer/wiki/Typedef)), l'uso degli enum aumenta notevolmente la leggibilità del codice, ed ancor di più la sua _manutenibilità_.
 
 # Union
-_coming soon_
 
+`union` permette di definire una struttura dati specifica: è possibile salvare al più il valore di uno solo dei suoi attributi. Una variabile definita definita come `union` è sufficiente per contenere il più grande tra i suoi attributi. 
+Un puntatore ad una variabile `union`, opportunamente convertito, punta a ciascuno dei suoi attributi.
+
+> **union** _nome-union_ {
+>      _dichiarazione variabile a_;
+>      _dichiarazione variabile b_;
+>      _dichiarazione variabile c_;
+> };
+
+## Esempio
+
+    union val{
+       int a[2];
+       float b;
+       char c[2];
+    };
+    ...
+    union val prova;
+    ...
+    prova.a[0]=1;
+    printf("%d %d %f %c=%d %c=%d\n",prova.a[0],prova.a[1],prova.b,prova.c[0],prova.c[0],prova.c[1],prova.c[1]);
+    prova.a[1]=2;
+    printf("%d %d %f %c=%d %c=%d\n",prova.a[0],prova.a[1],prova.b,prova.c[0],prova.c[0],prova.c[1],prova.c[1]);
+    prova.b=0.1234;
+    printf("%d %d %f %c=%d %c=%d\n",prova.a[0],prova.a[1],prova.b,prova.c[0],prova.c[0],prova.c[1],prova.c[1]);
+    prova.c[0]='A';
+    printf("%d %d %f %c=%d %c=%d\n",prova.a[0],prova.a[1],prova.b,prova.c[0],prova.c[0],prova.c[1],prova.c[1]);
+    prova.c[1]='B';
+    printf("%d %d %f %c=%d %c=%d\n",prova.a[0],prova.a[1],prova.b,prova.c[0],prova.c[0],prova.c[1],prova.c[1]);
+
+_Questo è l'output_
+
+    1 0 0.000000 =1 =0
+    1 2 0.000000 =1 =0
+    1039972644 2 0.123400 $=36 \271=185
+    1039972673 2 0.123400 A=65 \271=185
+    1039942209 2 0.123173 A=65 B=66
 
 ## Dark Side
 
-Frammenti di codice estremamente particolari 
+Codice curioso  
 
 ### 5 Linee diverse
     ...
