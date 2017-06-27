@@ -9,6 +9,9 @@ Tutte le dichiatazioni di `struct`, `union` e tutti i tipi numerabili (come `enu
 
 # Enum
 
+`enum` permette di dichiarare _enumeration_, ovvero un array composto da _enumeratori_, a cui viene assegnato un valore intero specifico. Tale valore può essere assegnato esplicitamente, oppure implicitamente associando il valore numerico successivo al precedente enumeratore.
+> **enum** _nome-enumerations_ **{**_nome-enumeratore-0_**,**_nome-enumeratore-1_**,**_..._**}**
+
 
 # Union
 _coming soon_
