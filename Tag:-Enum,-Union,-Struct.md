@@ -66,7 +66,8 @@ Frammenti di codice estremamente particolari
 
 _output differente_
 
-   union
+
+    union
     {
         int j;
         float f;
