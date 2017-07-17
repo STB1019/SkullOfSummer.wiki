@@ -153,4 +153,69 @@ _Spiegazione plausibile_ [ref](https://stackoverflow.com/a/42182558)
 >Indeed, different versions of gcc, and different optimization settings, produce different results for your code. And forcing the compiler to emit x87 FPU instructions produces yet different results, because the hardware operates according to a different logic.
 
 # Struct
-_coming soon_
+
+`struct` permette di definire una tipologia di dato complesso, composto da attributi, ovvero ulteriori tipologie di dato; quest'ultimi possono essere eterogenei tra di loro. È possibile realizzare una struttura autoreferenziata.
+ 
+Ciascuna variabile definita come struct occupa una dimensione pari al totale delle dimensioni di ciascun attributo della struct. In caso di attributi composti da array di dimensione non definita, la dimensione totale varierà in base a questi.
+
+> **struct** _nome-tipo-struttura_ { dichiarazione-variabile-1 dichiarazione-variabile-2 dichiarazione-variabile-3 ...};
+
+## Variabile Struttura
+
+Dichiarazione di una struttura _anagrafica_ :
+
+    struct anagrafica{
+        char nome[100];
+        char cognome[100];
+        int eta;
+    };
+
+Dichiarazione di una variabile struttura di tipo _anagrafica_ :
+
+    struct anagrafica soggetto;
+
+
+Accesso agli attributi di _soggetto_:
+
+Per accedere agli attributi della variabile di struttura si utilizza l'operatore '.' :
+
+    soggetto.eta=45;
+    strcpy(soggetto.cognome,"Rossi");
+    strcpy(soggetto.nome,"Mario");
+
+In caso di inizializzazione della variabile, è possibile definire gli attributi con la forma compatta, rispettando l'ordine in cui questi sono dichiarati:
+
+    anagrafica soggetto_a={"Mario","Rossi",45};
+    anagrafica soggetto_b={"Rossi","Mario",45};
+
+_In questo esempio, soggetto_b ha l'attributo cognome pari a "Mario", mentre il soggetto_a per il medesimo attributo possiede il valore "Rossi"._
+
+Ciascun attributo è allocato in una propria cella di memoria.
+
+## Struttura autoreferenziata
+
+È possibile definire ulteriori `struct` all'interno di una di queste, purchè non si tratti della medesima. Il solo modo per poter autorefenziare una 'struct' è attraverso l'uso dei puntatori.
+
+    struct persona{
+           char CF[100];
+           ...
+           struct persona *next,*prev;
+    };
+
+_Una struttura autoreferente è consigliata per la gestione di liste (o grafi) complesse di dati compositi; ciascun nodo è legato al predecessore ed al successore (ad eccezion fatta per il primo e l'ultimo). Ovviamente, l'agilità di gestione si paga con apposite funzioni per il mantenimento della consistenza della lista stessa._
+
+In caso 
+
+## Puntatore di Struttura
+
+Valgono le medesime regole (ed accorgimenti) per una variabile di una struttura, ad eccezione dell'operatore che non è più '.', ma bensì '->'. Consideriamo la seguente di chiarazione di una variabile ed un puntatore per la medesima struttura (di cui la dichiarazione contempla l'esistenza dei medesimi attributi).
+
+    struct tipo_struttura variabile, *pointer;
+
+L'espressione `pointer->attributo_1` è analoga ad `variabile.attributo_1`, ed entrambi permettono l'accesso a `attributo_1`.
+
+ 
+
+## Struttura con variabili di dimensione non definita
+
+È possibile inserire come attributo
