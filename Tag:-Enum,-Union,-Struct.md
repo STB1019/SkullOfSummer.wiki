@@ -116,6 +116,41 @@ _output differente_
         printf("As integer: %d %08x As unsigned integer: %d %08x As float: %f %08x\n",u.j,u.j, u.i, u.i,u.f,u.f);
     }
 
-_Spiegazione plausibile_ [incipit](https://stackoverflow.com/a/42182558)
+_Spiegazione plausibile_ [ref](https://stackoverflow.com/a/42182558)
+
+> I'm assuming that when you say "my particular hardware", you are referring to an Intel processor using SSE floating point. But in fact, that architecture has a different rule, according to the Intel® 64 and IA-32 Architectures Software Developer's Manual. Here's a summary of Table 4.7 ("Rules for handling NaNs") from Volume 1 of that documentation, which describes the handling of NaNs in arithmetic operations: (QNaN is a quiet NaN; SNaN is a signalling NaN; I've only included information about two-operand instructions)
+> * SNaN and QNaN
+>   * x87 FPU — QNaN source operand.
+>   * SSE — First source operand, converted to a QNaN.
+> * Two SNaNs
+>   * x87 FPU — SNaN source operand with the larger significand, converted to a QNaN
+>   * SSE — First source operand, converted to a QNaN.
+> * Two QNaNs
+>   * x87 FPU — QNaN source operand with the larger significand
+>   * SSE — First source operand
+> * NaN and a floating-point value
+>   * x87/SSE — NaN source operand, converted to a QNaN.
+
+> SSE floating point machine instructions generally have the form op xmm1, xmm2/m32, where the first operand is the destination register and the second operand is either a register or a memory location. The instruction will then do, in effect, xmm1 <- xmm1 (op) xmm2/m32, so the first operand is both the left-hand operand of the operation and the destination. That's the meaningof "first operand" in the above chart. AVX adds three-operand instructions, where the destination might be a different register; it is then the third operand and does not figure in the above chart. The x87 FPU uses a stack-based architecture, where the top of the stack is always one of the operands and the result replaces either the top of the stack or the other operand; in the above chart, it will be noted that the rules do not attempt to decide which operand is "first", relying instead on a simple comparison.
+> Now, suppose we're generating code for an SSE machine, and we have to handle the C statement:
+
+    a = b + c;
+
+> where none of those variables are in a register. That means we might emit code something like this: (I'm not using real instructions here, but the principle is the same)
+
+    LOAD  r1, b  (r1 <- b)
+    ADD   r1, c  (r1 <- r1 + c)
+    STORE r1, a  (a  <- r1)
+
+> But we could also do this, with (almost) the same result:
+
+    LOAD  r1, c  (r1 <- c)
+    ADD   r1, b  (r1 <- r1 + b)
+    STORE r1, a  (a  <- r1)`
+
+> That will have precisely the same effect, except for additions involving NaNs (and only when using SSE). Since arithmetic involving NaNs is unspecified by the C standard, there is no reason why the compiler should care which of these two options it chooses. In particular, if r1 happened to already have the value c in it, the compiler would probably choose the second option, since it saves a load instruction. (And who is going to complain? We all want the compiler to generate code which runs as quickly as possible, no?)
+>So, in short, the order of the operands of the ADD instruction will vary with the intricate details of how the compiler chooses to optimize the code, and the particular state of the registers at the moment in which the addition operator is being emitted. It is possible that this will be effected by the use of a union, but it is equally or more likely that it has to do with the fact that in your code using the union, the values being added are arguments to the function and therefore are already placed in registers.
+>Indeed, different versions of gcc, and different optimization settings, produce different results for your code. And forcing the compiler to emit x87 FPU instructions produces yet different results, because the hardware operates according to a different logic.
+
 # Struct
 _coming soon_
