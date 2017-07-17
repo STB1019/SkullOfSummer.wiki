@@ -12,7 +12,7 @@ Tutte le dichiatazioni di `struct`, `union` e tutti i tipi numerabili (come `enu
 `enum` permette di dichiarare _enumeration_, ovvero un array composto da _enumeratori_, a cui viene assegnato un valore intero specifico. Tale valore può essere assegnato esplicitamente, oppure implicitamente associando il valore numerico successivo al precedente enumeratore.
 > **enum** _nome-enumerations_ **{**_nome-enumeratore-0_**,**_nome-enumeratore-1_**,**_..._**}**
 
-##Dichiarazione implicita, esplicita e mista
+## Dichiarazione implicita, esplicita e mista
 
 È possibile assegnare dei valori specifici ai singoli enumeratori e, successivamente lasciare che sia il compilatore ad associare ai restanti enumeratori, i valori successivi.
 
