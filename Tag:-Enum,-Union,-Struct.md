@@ -204,7 +204,13 @@ Ciascun attributo è allocato in una propria cella di memoria.
 
 _Una struttura autoreferente è consigliata per la gestione di liste (o grafi) complesse di dati compositi; ciascun nodo è legato al predecessore ed al successore (ad eccezion fatta per il primo e l'ultimo). Ovviamente, l'agilità di gestione si paga con apposite funzioni per il mantenimento della consistenza della lista stessa._
 
-In caso 
+Per accedere all'attributo del CF della struttura puntata da `*next` ( o `*prev`), è sufficiente scrivere
+
+    struct persona soggetto,*subject;
+    ...
+    strcpy(soggetto.next->CF,"CGMNME90A01H501T");
+    strcpy(subject->next->CF,"CGMNME90A01H501T");
+    ...
 
 ## Puntatore di Struttura
 
@@ -213,9 +219,22 @@ Valgono le medesime regole (ed accorgimenti) per una variabile di una struttura,
     struct tipo_struttura variabile, *pointer;
 
 L'espressione `pointer->attributo_1` è analoga ad `variabile.attributo_1`, ed entrambi permettono l'accesso a `attributo_1`.
-
  
 
 ## Struttura con variabili di dimensione non definita
 
-È possibile inserire come attributo
+È possibile inserire come attributo vettori la cui dimensione non sia definita:
+
+    struct s { int n; double d[]; };
+
+Prima di poter assegnare un qualsiasi valore all'attributo d, è necessario definire la dimensione come segue
+
+   int m = 5; //qualsiasi valore
+   struct s *p = malloc(sizeof (struct s) + sizeof (double [m]));
+
+Di seguito abbiamo diverse dichiarazioni (alcuni valide ed altre no) usando la medesima dichiarazione di struttura riportata poco sopra:
+
+   struct s t1 = { 0 }; // valida
+   struct s t2 = { 1, { 4.2 }}; // errata 
+   t1.n = 4; // valida
+   t1.d[0] = 4.2; // potrebbe dare errore
