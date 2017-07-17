@@ -234,7 +234,7 @@ Prima di poter assegnare un qualsiasi valore all'attributo d, è necessario defi
 
 Di seguito abbiamo diverse dichiarazioni (alcuni valide ed altre no) usando la medesima dichiarazione di struttura riportata poco sopra:
 
-   struct s t1 = { 0 }; // valida
-   struct s t2 = { 1, { 4.2 }}; // errata 
-   t1.n = 4; // valida
-   t1.d[0] = 4.2; // potrebbe dare errore
+    struct s t1 = { 0 }; // valida
+    struct s t2 = { 1, { 4.2 }}; // errata 
+    t1.n = 4; // valida
+    t1.d[0] = 4.2; // potrebbe dare errore
