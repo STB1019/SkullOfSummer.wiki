@@ -95,6 +95,58 @@ Usare restrict implica che lo sviluppatore stipuli un contratto con il compilato
 
 Cosa succede se noi non rispettiamo il contratto di restrict? **Problematiche veramente complicate da debuggare!**. Ne diamo un esempio [qui](https://github.com/STB1019/SkullOfSummer/blob/master/restrict/restrictAssert.c) (ispirato all'esempio fornito da Fasselt).
 
+Inline reserved word
+--------------------
+
+Uno dei metodi più usati per programmare è quello del dividere task complessi in task via via sempre più piccoli e semplici in modo da gestire la complessità del task iniziale. Questo approccio spesso codifica i sottoproblemi in **funzioni c**. Scrivere funzioni che richiamano altre funzioni per risolvere il problema è ottimo, ma ha uno svantaggio spesso ignorato: *ogni chiamata a funzione ha un costo: vengono posizionati dati sullo stack, si effettuano dei salti di puntatore*. Questo spesso non è rilevante, ma se noi abbiamo codificato una funzione semplicissima (una riga o 2), ma chiamata un sacco di volte, queste operazioni potrebbero incidere sulle prestazioni. `inline` tenta di risolvere questa problematica.
+
+#### Definizione ####
+
+Una funzione è **inline** se, dopo la fase di compilazione, essa non ha più una sezione dedicata nel codice assembly, ma il suo codice è stato inserito all'interno del codice del chiamante direttamente. Il gcc, normalmente, spesso riesce a trovare funzioni papabili per diventare funzioni inline più o meno da solo. Per esempio, dato il codice:
+
+    #include <stdio.h>
+    int fInline(int a, int b) {
+	return a + b;
+    }
+    int main() {
+	int a = 7;
+	int b = 42;
+	int c = fInline(a, b);
+	printf("%d\n", c);
+    }
+
+Proviamo a vedere cosa succede quando compiliamo senza ottimizzazioni e cosa succede quando compiliamo con ottimizzazioni (i file ed i risultati sono disponibili in [https://github.com/STB1019/SkullOfSummer/blob/master/Inline/testInline.c](testInline.c), [compilazione senza ottimizzazioni](https://github.com/STB1019/SkullOfSummer/blob/master/Inline/testInlineO0.s) e [compilazione con ottimizzazioni](https://github.com/STB1019/SkullOfSummer/blob/master/Inline/testInlineO3.s): se proviamo a guarda `testInlineOO.s` ci accorgeremo che nella funzione `main` viene effettivamente chiamata una funzione `fInline`. Tuttavia, in `testInlienO3.s` questa chiamata a funzione non compare: il codice di `fInline` è stato ritenuto dal compilatore degno di essere incorporato all'interno della funzione chiamante, leggasi `main`.
+
+#### La reserved word ####
+
+E' possibile non lasciar fare tutto al compilatore ma dare dei **suggerimenti** allo su quali funzioni, secondo te, meritino di essere incorporate nelle funzioni chiamanti. Chiaramente sono solo dei suggerimenti: il compilatore può, se lo ritiene necessario, ignorarli.
+Questi suggerimenti sono realizzati dalla reserved work `inline`. Per esempio:
+
+    inline int fInline(int a, int b) {
+        return a + b;
+    }
+
+#### Static ed inline ####
+
+Esistono vari casi da discutere quando si usa inline.
+
+Prima di tutto il comportamento di inline è identico quando:
+ 1. lo si usa su una definizione di una funzione statica;
+ 2. lo si usa su una definizione di una funzione che è stata precedentemente dichiarata non "inline".
+
+Per il primo caso:
+
+    static inline int fInline(int a, int b) {
+        return a + b;
+    }
+
+Per il secondo caso:
+
+    int fInline(int a, int b); //dichiarazione
+    inline fInline(int a, int b) { //definizione
+        return a + b;
+    }
+
 Riferimenti
 ===========
 
