@@ -126,13 +126,11 @@ Questi suggerimenti sono realizzati dalla reserved work `inline`. Per esempio:
         return a + b;
     }
 
-#### Static ed inline ####
+#### Quando si usa? ####
 
-Esistono vari casi da discutere quando si usa inline.
-
-Prima di tutto il comportamento di inline è identico quando:
- 1. lo si usa su una definizione di una funzione statica;
- 2. lo si usa su una definizione di una funzione che è stata precedentemente dichiarata non "inline".
+Inline può essere usato:
+ 1. su una definizione di una funzione statica;
+ 2. su una definizione di una funzione che è stata precedentemente dichiarata non "inline".
 
 Per il primo caso:
 
@@ -147,6 +145,8 @@ Per il secondo caso:
         return a + b;
     }
 
+Questo secondo caso è ottimo quando si lavora con le libreria (la dichiarazione è nell'header, mentre la definizione è nel source code).
+
 Riferimenti
 ===========
 
@@ -154,4 +154,5 @@ Riferimenti
 * effetti di register sul codice macchina: https://stackoverflow.com/a/2068959;
 * il contratto di restrict. Perché è usato e cosa fa: http://cellperformance.beyond3d.com/articles/2006/05/demystifying-the-restrict-keyword.html;
 * Motivazioni di restrict: https://lwn.net/Articles/255364/;
-* Restrict e inline: https://wr.informatik.uni-hamburg.de/_media/teaching/wintersemester_2013_2014/epc-1314-fasselt-c-keywords-report.pdf
+* Restrict e inline: https://wr.informatik.uni-hamburg.de/_media/teaching/wintersemester_2013_2014/epc-1314-fasselt-c-keywords-report.pdf;
+* inline nel gcc: https://gcc.gnu.org/onlinedocs/gcc-4.9.2/gcc/Inline.html
