@@ -563,6 +563,28 @@ Normalmente C alloca spazio in 2 porzioni distinte di memoria, lo **stack** e l'
 
 Almeno sul mio computer, un trucco per capire se un indirizzo è un indirizzo di `heap` piuttosto che di `stack` è osservare il suo valore: se ha un valore con molte "F" (per esempio 0xFFFFF) allora è molto probabile che sia un indirizzo sullo stack: chiaramente quest'ultima regola è più una regola euristica che altro.
 
+Curiosità
+=========
+
+Operatore comma
+---------------
+
+In C esiste anche l'operatore ",". La sua definizione è molto semplice:
+
+    (statement1, statement2, statement3, statement4, ... statementN)
+
+Vengono eseguiti tutti gli statement (quindi dall'1 fino all'N). Tuttavia viene ritornato solo il valore dell'ultimo statement (ossia "statementN"). Per esempio (esempio disponibile [qui](https://github.com/STB1019/SkullOfSummer/blob/master/Comma/comma.c)):
+
+    int a = 5;
+    int b = 3; 
+    printf("a=%d b=%d comma operator=%d \n", a, b, (a += 2, b, a + b));
+
+genererà l'output:
+
+    a=7 b=3 comma operator=10
+
+Quando è utile? Quando devi per forza eseguire una singola istruzione che ritorna un particolare valore ma il tuo codice necessita di eseguire 2 funzioni. Invece di creare una funzione ad hoc contenente entrambe le funzioni puoi usare l'operatore ",". E' consigliato, quando lo si utilizza, di inserirlo tra **parentesi tonde** siccome "," già viene usato come separatore di argomenti di funzione e macro.
+
 Riferimenti
 ===========
 
@@ -574,6 +596,7 @@ Riferimenti
 * Piccolo esempio sull'algebra dei puntatori: http://www.dummies.com/programming/c/c-programming-how-to-work-pointer-math-in-an-array/;
 * puntatori e array: c'è differenza? http://c-faq.com/aryptr/aryptr2.html;
 * calloc: prototipo: https://linux.die.net/man/3/calloc;
+* comma operator: https://www.gnu.org/software/gnu-c-manual/gnu-c-manual.html#The-Comma-Operator;
 
 
 
