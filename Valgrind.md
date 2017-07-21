@@ -275,9 +275,139 @@ _Per scrupolo ho scelto di ripetere due volte l'esecuzione del programma: il val
 
 ### Sorgente
 
+    #include <stdio.h>
+
+    int main(){
+        int tmp[10];
+        printf("tmp is %d\n", tmp[11]);
+        return 0;
+    }
 ### Compilazione ed Output
 
+    $:~# gcc -g -fno-stack-protector c_conditional_jump.c -o a.out
+    $:~# ./a.out 
+    tmp is 0
+    $:~# 
+    
 ### Output con Valgrind
+
+	==96== Memcheck, a memory error detector
+	==96== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
+	==96== Using Valgrind-3.13.0 and LibVEX; rerun with -h for copyright info
+	==96== Command: ./a.out
+	==96== 
+	==96== Conditional jump or move depends on uninitialised value(s)
+	==96==    at 0x4E87B83: vfprintf (vfprintf.c:1631)
+	==96==    by 0x4E8F898: printf (printf.c:33)
+	==96==    by 0x400541: main (c_conditional_jump.c:6)
+	==96== 
+	==96== Use of uninitialised value of size 8
+	==96==    at 0x4E8476B: _itoa_word (_itoa.c:179)
+	==96==    by 0x4E8812C: vfprintf (vfprintf.c:1631)
+	==96==    by 0x4E8F898: printf (printf.c:33)
+	==96==    by 0x400541: main (c_conditional_jump.c:6)
+	==96== 
+	==96== Conditional jump or move depends on uninitialised value(s)
+	==96==    at 0x4E84775: _itoa_word (_itoa.c:179)
+	==96==    by 0x4E8812C: vfprintf (vfprintf.c:1631)
+	==96==    by 0x4E8F898: printf (printf.c:33)
+	==96==    by 0x400541: main (c_conditional_jump.c:6)
+	==96== 
+	==96== Conditional jump or move depends on uninitialised value(s)
+	==96==    at 0x4E881AF: vfprintf (vfprintf.c:1631)
+	==96==    by 0x4E8F898: printf (printf.c:33)
+	==96==    by 0x400541: main (c_conditional_jump.c:6)
+	==96== 
+	==96== Conditional jump or move depends on uninitialised value(s)
+	==96==    at 0x4E87C59: vfprintf (vfprintf.c:1631)
+	==96==    by 0x4E8F898: printf (printf.c:33)
+	==96==    by 0x400541: main (c_conditional_jump.c:6)
+	==96== 
+	==96== Conditional jump or move depends on uninitialised value(s)
+	==96==    at 0x4E8841A: vfprintf (vfprintf.c:1631)
+	==96==    by 0x4E8F898: printf (printf.c:33)
+	==96==    by 0x400541: main (c_conditional_jump.c:6)
+	==96== 
+	==96== Conditional jump or move depends on uninitialised value(s)
+	==96==    at 0x4E87CAB: vfprintf (vfprintf.c:1631)
+	==96==    by 0x4E8F898: printf (printf.c:33)
+	==96==    by 0x400541: main (c_conditional_jump.c:6)
+	==96== 
+	==96== Conditional jump or move depends on uninitialised value(s)
+	==96==    at 0x4E87CE2: vfprintf (vfprintf.c:1631)
+	==96==    by 0x4E8F898: printf (printf.c:33)
+	==96==    by 0x400541: main (c_conditional_jump.c:6)
+	==96== 
+	tmp is 0
+	==96== 
+	==96== HEAP SUMMARY:
+	==96==     in use at exit: 0 bytes in 0 blocks
+	==96==   total heap usage: 1 allocs, 1 frees, 1,024 bytes allocated
+	==96== 
+	==96== All heap blocks were freed -- no leaks are possible
+	==96== 
+	==96== For counts of detected and suppressed errors, rerun with: -v
+	==96== Use --track-origins=yes to see where uninitialised values come from
+	==96== ERROR SUMMARY: 8 errors from 8 contexts (suppressed: 0 from 0)==96== Memcheck, a memory error detector
+	==96== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
+	==96== Using Valgrind-3.13.0 and LibVEX; rerun with -h for copyright info
+	==96== Command: ./a.out
+	==96== 
+	==96== Conditional jump or move depends on uninitialised value(s)
+	==96==    at 0x4E87B83: vfprintf (vfprintf.c:1631)
+	==96==    by 0x4E8F898: printf (printf.c:33)
+	==96==    by 0x400541: main (c_conditional_jump.c:6)
+	==96== 
+	==96== Use of uninitialised value of size 8
+	==96==    at 0x4E8476B: _itoa_word (_itoa.c:179)
+	==96==    by 0x4E8812C: vfprintf (vfprintf.c:1631)
+	==96==    by 0x4E8F898: printf (printf.c:33)
+	==96==    by 0x400541: main (c_conditional_jump.c:6)
+	==96== 
+	==96== Conditional jump or move depends on uninitialised value(s)
+	==96==    at 0x4E84775: _itoa_word (_itoa.c:179)
+	==96==    by 0x4E8812C: vfprintf (vfprintf.c:1631)
+	==96==    by 0x4E8F898: printf (printf.c:33)
+	==96==    by 0x400541: main (c_conditional_jump.c:6)
+	==96== 
+	==96== Conditional jump or move depends on uninitialised value(s)
+	==96==    at 0x4E881AF: vfprintf (vfprintf.c:1631)
+	==96==    by 0x4E8F898: printf (printf.c:33)
+	==96==    by 0x400541: main (c_conditional_jump.c:6)
+	==96== 
+	==96== Conditional jump or move depends on uninitialised value(s)
+	==96==    at 0x4E87C59: vfprintf (vfprintf.c:1631)
+	==96==    by 0x4E8F898: printf (printf.c:33)
+	==96==    by 0x400541: main (c_conditional_jump.c:6)
+	==96== 
+	==96== Conditional jump or move depends on uninitialised value(s)
+	==96==    at 0x4E8841A: vfprintf (vfprintf.c:1631)
+	==96==    by 0x4E8F898: printf (printf.c:33)
+	==96==    by 0x400541: main (c_conditional_jump.c:6)
+	==96== 
+	==96== Conditional jump or move depends on uninitialised value(s)
+	==96==    at 0x4E87CAB: vfprintf (vfprintf.c:1631)
+	==96==    by 0x4E8F898: printf (printf.c:33)
+	==96==    by 0x400541: main (c_conditional_jump.c:6)
+	==96== 
+	==96== Conditional jump or move depends on uninitialised value(s)
+	==96==    at 0x4E87CE2: vfprintf (vfprintf.c:1631)
+	==96==    by 0x4E8F898: printf (printf.c:33)
+	==96==    by 0x400541: main (c_conditional_jump.c:6)
+	==96== 
+	tmp is 0
+	==96== 
+	==96== HEAP SUMMARY:
+	==96==     in use at exit: 0 bytes in 0 blocks
+	==96==   total heap usage: 1 allocs, 1 frees, 1,024 bytes allocated
+	==96== 
+	==96== All heap blocks were freed -- no leaks are possible
+	==96== 
+	==96== For counts of detected and suppressed errors, rerun with: -v
+	==96== Use --track-origins=yes to see where uninitialised values come from
+	==96== ERROR SUMMARY: 8 errors from 8 contexts (suppressed: 0 from 0)
+
+* `==96== Conditional jump or move depends on uninitialised value(s)`
 
 ## Memory Leak
 
