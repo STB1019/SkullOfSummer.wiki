@@ -68,6 +68,101 @@ Lanciando il comando `valgrind ./helloworld` otteniamo
 * Senza alcuna specifica, Valgrind ha lanciato il tool **MemCheck** al fine di individuare inconsistenze relative alla memoria, dato che è il tool di default per Valgrind. Al più si può specificarne l'uso con l'opzione `--tool=memcheck`, in caso di combinazioni particolari.
 * È presente l'output del programma (in questo caso non è presente il `PID` del processo)
 
+## Unintialized Value 
+
+Dichiariamo due variabili inizializzando la seconda con la prima, senza che venga assegnato alcun valore a quest'ultima.
+
+### Sorgente
+### Compilazione ed Output
+
+   $:~# gcc a_unintialized_value.c -o a_01.out
+   a_unintialized_value.c: In function 'main':
+   a_unintialized_value.c:12:5: warning: implicit declaration of function 't_1' [-Wimplicit-function-declaration]
+       t_1();
+       ^
+   a_unintialized_value.c: At top level:
+   a_unintialized_value.c:15:6: warning: conflicting types for 't_1'
+    void t_1() {
+         ^
+   a_unintialized_value.c:12:5: note: previous implicit declaration of 't_1' was here
+       t_1();
+       ^
+   $:~# ./a_01.out 
+   b=4195376
+   $:~# ./a_01.out 
+   b=4195376
+
+_Per scrupolo ho scelto di ripetere due volte l'esecuzione del programma: il valore di b non dipende dall'esecuzione._
+
+## Output con Valgrind
+
+==170== Memcheck, a memory error detector
+==170== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
+==170== Using Valgrind-3.13.0 and LibVEX; rerun with -h for copyright info
+==170== Command: ./a_01.out
+==170== 
+==170== Conditional jump or move depends on uninitialised value(s)
+==170==    at 0x4E87B83: vfprintf (vfprintf.c:1631)
+==170==    by 0x4E8F898: printf (printf.c:33)
+==170==    by 0x40055C: t_1 (in /root/a_01.out)
+==170==    by 0x400533: main (in /root/a_01.out)
+==170== 
+==170== Use of uninitialised value of size 8
+==170==    at 0x4E8476B: _itoa_word (_itoa.c:179)
+==170==    by 0x4E8812C: vfprintf (vfprintf.c:1631)
+==170==    by 0x4E8F898: printf (printf.c:33)
+==170==    by 0x40055C: t_1 (in /root/a_01.out)
+==170==    by 0x400533: main (in /root/a_01.out)
+==170== 
+==170== Conditional jump or move depends on uninitialised value(s)
+==170==    at 0x4E84775: _itoa_word (_itoa.c:179)
+==170==    by 0x4E8812C: vfprintf (vfprintf.c:1631)
+==170==    by 0x4E8F898: printf (printf.c:33)
+==170==    by 0x40055C: t_1 (in /root/a_01.out)
+==170==    by 0x400533: main (in /root/a_01.out)
+==170== 
+==170== Conditional jump or move depends on uninitialised value(s)
+==170==    at 0x4E881AF: vfprintf (vfprintf.c:1631)
+==170==    by 0x4E8F898: printf (printf.c:33)
+==170==    by 0x40055C: t_1 (in /root/a_01.out)
+==170==    by 0x400533: main (in /root/a_01.out)
+==170== 
+==170== Conditional jump or move depends on uninitialised value(s)
+==170==    at 0x4E87C59: vfprintf (vfprintf.c:1631)
+==170==    by 0x4E8F898: printf (printf.c:33)
+==170==    by 0x40055C: t_1 (in /root/a_01.out)
+==170==    by 0x400533: main (in /root/a_01.out)
+==170== 
+==170== Conditional jump or move depends on uninitialised value(s)
+==170==    at 0x4E8841A: vfprintf (vfprintf.c:1631)
+==170==    by 0x4E8F898: printf (printf.c:33)
+==170==    by 0x40055C: t_1 (in /root/a_01.out)
+==170==    by 0x400533: main (in /root/a_01.out)
+==170== 
+==170== Conditional jump or move depends on uninitialised value(s)
+==170==    at 0x4E87CAB: vfprintf (vfprintf.c:1631)
+==170==    by 0x4E8F898: printf (printf.c:33)
+==170==    by 0x40055C: t_1 (in /root/a_01.out)
+==170==    by 0x400533: main (in /root/a_01.out)
+==170== 
+==170== Conditional jump or move depends on uninitialised value(s)
+==170==    at 0x4E87CE2: vfprintf (vfprintf.c:1631)
+==170==    by 0x4E8F898: printf (printf.c:33)
+==170==    by 0x40055C: t_1 (in /root/a_01.out)
+==170==    by 0x400533: main (in /root/a_01.out)
+==170== 
+b=4195376
+==170== 
+==170== HEAP SUMMARY:
+==170==     in use at exit: 0 bytes in 0 blocks
+==170==   total heap usage: 1 allocs, 1 frees, 1,024 bytes allocated
+==170== 
+==170== All heap blocks were freed -- no leaks are possible
+==170== 
+==170== For counts of detected and suppressed errors, rerun with: -v
+==170== Use --track-origins=yes to see where uninitialised values come from
+==170== ERROR SUMMARY: 20 errors from 8 contexts (suppressed: 0 from 0)
+
 _coming soon_
 ## Tool Usati
 ### Memcheck
