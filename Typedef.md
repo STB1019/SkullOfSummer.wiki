@@ -1,4 +1,4 @@
-Reference: ISO/IEC 9899 T3
+> **Fonte** : WG14/N1256 Committee Draft — Septermber 7, 2007 ISO/IEC 9899:TC3 (ISO 31−11, ISO/IEC 646, ISO/IEC 2382−1:1993, ISO 4217, ISO 8601, ISO/IEC 10646,  IEC 60559:1989)[Link](http://www.open-std.org/jtc1/sc22/wg14/www/docs/n1256.pdf)
 
 La keyword `typedef` non crea alcun nuovo tipo di variabile, ma ne rinomina uno specifico (creandone un sinonimo) al fine di migliorare la leggibilità del codice  e, alla bisogna, rendere portabile l'algoritmo rispetto alla tipologia di dato trattato.
 
