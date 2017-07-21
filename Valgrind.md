@@ -303,8 +303,8 @@ _Per scrupolo ho scelto di ripetere due volte l'esecuzione del programma: il val
 
 ### Output con Valgrind
 
-_coming soon_
-## Tool Usati
+
+# Tool Usati
 ### Memcheck
 
 > Fonte: [Manuale](http://valgrind.org/docs/manual/mc-manual.html#mc-manual.overview)
