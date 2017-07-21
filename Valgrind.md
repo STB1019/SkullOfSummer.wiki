@@ -168,7 +168,7 @@ _Per scrupolo ho scelto di ripetere due volte l'esecuzione del programma: il val
   * Con questo messaggio, Valgrind indica una probabile causa di malfunzionamento, _ovvero un errore logico_. Memcheck osserva il programma durante le fasi di acquisizione dati (input, ndr), senza interagire con esso o la sua esecuzione. Memcheck agisce solamente quando tenta di utilizzare un dato non inizializzato il cui utilizzo ha ripercussioni sul comportamento del programma (output, ndr).
   * In questo caso, `a` non è inizializzata, e di conseguenza lo è `b`. Memcheck osserva che il valore passato a \_IO\_printf e quindi a \_IO_vfrprintf ma non solleva alcuna osservazione. Di fatti, Memcheck interviene solamente quando in \_IO_Vfprintf si debba esaminare `b` per convertire il suo valore nel corrispondente ASCII, sollevando una osservazione
   * _Prova a lanciare `valgrind gcc file.c` e confronta l'output con `valgrind ./file.o` (prima devi lanciare `gcc file.c -o file.o`). Cosa cambia?_
-
+* `==170== Use of uninitialised value of size 8`     
 
 _coming soon_
 ## Tool Usati
