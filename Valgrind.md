@@ -65,8 +65,26 @@ Lanciando il comando `valgrind ./helloworld` otteniamo
     ==152== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 
 * Il numero ad inizio riga indica il `PID` del processo. Utile in caso rimanesse "appeso" nella nostra macchina (specie se su server).
-* Senza alcuna specifica, Valgrind ha lanciato il tool **MemCheck** al fine di individuare inconsistenze relative alla memoria.
+* Senza alcuna specifica, Valgrind ha lanciato il tool **MemCheck** al fine di individuare inconsistenze relative alla memoria, dato che è il tool di default per Valgrind. Al più si può specificarne l'uso con l'opzione `--tool=memcheck`, in caso di combinazioni particolari.
 * È presente l'output del programma (in questo caso non è presente il `PID` del processo)
 
-
 _coming soon_
+## Tool Usati
+### Memcheck
+
+> Fonte: [Manuale](http://valgrind.org/docs/manual/mc-manual.html#mc-manual.overview)
+
+Memcheck si occupa di individuare gli errori relativi alla memoria, tematica comune per programmi in C e C++.
+* Accessi illeciti ad indirizzi di memoria, causati ad esempio da:
+  * gestendo direttamente un set di blocchi di memoria
+  * sovvrascrivendo aree di memoria non appartenenti al programma 
+  * accesso a memoria precedentemente libera
+* Utilizzo di valori non definiti, ad esempio
+  * variabili che non son state inizializzate
+  * variabili inizializzate da altre contenenti valore indefinito.
+* Liberare non correttamente la memoria, ripetendo l'operazione o liberando aree di memoria appartenenti ad altri programmi, ad esempio : `malloc/new/new[]` e `free/delete/delete[]`
+* Sovvrascrivere i puntatori `src` e `dst` in funzioni come `memcpy`.
+* Fornire un valore equivoco (negativo ad esempio) al valore per dimensionare la funzione di allocazione memoria.
+* Perdite di memoria
+
+Memcheck fornisce anche Il profilo della memoria per l'Execution Trees, aggiungendo l'opzione `--xtree-memory` ed il comando `xtmemory`.
