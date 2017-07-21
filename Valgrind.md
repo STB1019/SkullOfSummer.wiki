@@ -23,6 +23,8 @@ Tutto ciò che serve per usare valgrind è una singola riga di comando struttura
 
 _Non verranno presentate tutte le opzioni disponibili, ma solo alcune: per un elenco completo prova `valgrind --help`_
 
+> **Mantra Valgrind**: Valgrind ha sempre ragione. _cit._
+
 ## HelloWorld
 
 Vediamo insieme un set di risultati dati dalla valutazione di valgrind del **file compilato** del nostro programma.
@@ -263,20 +265,43 @@ _Per scrupolo ho scelto di ripetere due volte l'esecuzione del programma: il val
 	==19984== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 4 from 4)
 	[1]    19984 illegal hardware instruction  valgrind ./b_01.out 
 
-* ` Syscall param msg->desc.port.name points to uninitialised byte(s)` segnalazione dovuta macosx.
+* ` Syscall param msg->desc.port.name points to uninitialised byte(s)` segnalazione dovuta a causa di macosx.
 * `valgrind: Unrecognised instruction at address 0x1002bf4db.` Valgrind non riesce a definire l'istruzione in esame, specie per il contesto in cui opera. Di fatto, Valgrind suggerisce due possibili cause:
+  * _Your program has a bug and erroneously jumped to a non-code location.  If you are running Memcheck and you just saw a warning about a bad jump, it's probably your program's fault._
+  * _The instruction is legitimate but Valgrind doesn't handle it, i.e. it's Valgrind's fault.  If you think this is the case or you are not sure, please let us know and we'll try to fix it._
+  * _Either way, Valgrind will now raise a SIGILL signal which will probably kill your program._
 
-    Your program has a bug and erroneously jumped to a non-code
-    ==19984==    location.  If you are running Memcheck and you just saw a
-    ==19984==    warning about a bad jump, it's probably your program's fault.
-    ==19984== 2. The instruction is legitimate but Valgrind doesn't handle it,
-    ==19984==    i.e. it's Valgrind's fault.  If you think this is the case or
-    ==19984==    you are not sure, please let us know and we'll try to fix it.
-    ==19984== Either way, Valgrind will now raise a SIGILL signal which will
-    ==19984== probably kill your program.
+## Conditional Jump
 
+### Sorgente
 
-> **Mantra Valgrind**: Valgrind ha sempre ragione. _cit._
+### Compilazione ed Output
+
+### Output con Valgrind
+
+## Memory Leak
+
+### Sorgente
+
+### Compilazione ed Output
+
+### Output con Valgrind
+
+## Invalid Free pt.1
+
+### Sorgente
+
+### Compilazione ed Output
+
+### Output con Valgrind
+
+## Invalid Free pt.2
+
+### Sorgente
+
+### Compilazione ed Output
+
+### Output con Valgrind
 
 _coming soon_
 ## Tool Usati
