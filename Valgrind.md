@@ -407,7 +407,7 @@ _Per scrupolo ho scelto di ripetere due volte l'esecuzione del programma: il val
 	==96== Use --track-origins=yes to see where uninitialised values come from
 	==96== ERROR SUMMARY: 8 errors from 8 contexts (suppressed: 0 from 0)
 
-* `==96== Conditional jump or move depends on uninitialised value(s)`
+* `==96== Conditional jump or move depends on uninitialised value(s)` _"Scorrere" un vettore, implica il salto ad indirizzi specifici, non necessariamente adiacenti; questo è l'effetto dell'ottimizzazione del compilatore._ I riferimenti a printf (e vfprintf) sono dovute al medesimo errore già descritto. La causa è l'accesso all'area di memoria non assegnata alla variabile `tmp`; nello specifico, si sta cercando di accedere ai 2 byte successivi alla suddetta area.
 
 ## Memory Leak
 
