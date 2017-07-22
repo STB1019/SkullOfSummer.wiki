@@ -416,7 +416,7 @@ Il software non rilascia la memoria inutilizzata. Per risolvere l'errore, è suf
 ### Sorgente
 
     #include <stdio.h>
-
+    #include <stdlib.h>
     int main(){
        double* pa = malloc(sizeof(double));
        *pa = 5.4;
@@ -466,61 +466,94 @@ Liberare la medesima area di memoria liberata precedentemente.
 
 ### Sorgente
 
-#include <stdio.h>
-
+    #include <stdio.h>
+    #include <stdlib.h>
     int main(){
         double* pb = malloc(sizeof(double));
+        printf("\n%p\n\n",(void*)pb);
         free(pb);
         free(pb);
         return 0;
     }
 
-
-
 ### Compilazione ed Output
 
-	e_invalid_free.c: In function 'main':
-	e_invalid_free.c:4:15: warning: implicit declaration of function 'malloc' [-Wimplicit-function-declaration]
-	  double* pb = malloc(sizeof(double));
-	               ^
-	e_invalid_free.c:4:15: warning: incompatible implicit declaration of built-in function 'malloc'
-	e_invalid_free.c:4:15: note: include '<stdlib.h>' or provide a declaration of 'malloc'
-	e_invalid_free.c:5:2: warning: implicit declaration of function 'free' [-Wimplicit-function-declaration]
-	  free(pb);
-	  ^
-	e_invalid_free.c:5:2: warning: incompatible implicit declaration of built-in function 'free'
-	e_invalid_free.c:5:2: note: include '<stdlib.h>' or provide a declaration of 'free'
+> compilato con `gcc -g -fno-stack-protector`
 
+	0x1c7e010
 
-_Nessun output durante l'esecuzione._
+	*** Error in `./e_01.o': double free or corruption (fasttop): 0x0000000001c7e010 ***
+	======= Backtrace: =========
+	/lib/x86_64-linux-gnu/libc.so.6(+0x777e5)[0x7fe65a6d87e5]
+	/lib/x86_64-linux-gnu/libc.so.6(+0x8037a)[0x7fe65a6e137a]
+	/lib/x86_64-linux-gnu/libc.so.6(cfree+0x4c)[0x7fe65a6e553c]
+	./e_01.o[0x4005fa]
+	/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0xf0)[0x7fe65a681830]
+	./e_01.o[0x4004e9]
+	======= Memory map: ========
+	00400000-00401000 r-xp 00000000 00:21 850                                /root/e_01.o
+	00600000-00601000 r--p 00000000 00:21 850                                /root/e_01.o
+	00601000-00602000 rw-p 00001000 00:21 850                                /root/e_01.o
+	01c7e000-01c9f000 rw-p 00000000 00:00 0                                  [heap]
+	7fe654000000-7fe654021000 rw-p 00000000 00:00 0 
+	7fe654021000-7fe658000000 ---p 00000000 00:00 0 
+	7fe65a44b000-7fe65a461000 r-xp 00000000 00:21 178                        /lib/x86_64-linux-gnu/libgcc_s.so.1
+	7fe65a461000-7fe65a660000 ---p 00016000 00:21 178                        /lib/x86_64-linux-gnu/libgcc_s.so.1
+	7fe65a660000-7fe65a661000 rw-p 00015000 00:21 178                        /lib/x86_64-linux-gnu/libgcc_s.so.1
+	7fe65a661000-7fe65a821000 r-xp 00000000 00:21 33                         /lib/x86_64-linux-gnu/libc-2.23.so
+	7fe65a821000-7fe65aa21000 ---p 001c0000 00:21 33                         /lib/x86_64-linux-gnu/libc-2.23.so
+	7fe65aa21000-7fe65aa25000 r--p 001c0000 00:21 33                         /lib/x86_64-linux-gnu/libc-2.23.so
+	7fe65aa25000-7fe65aa27000 rw-p 001c4000 00:21 33                         /lib/x86_64-linux-gnu/libc-2.23.so
+	7fe65aa27000-7fe65aa2b000 rw-p 00000000 00:00 0 
+	7fe65aa2b000-7fe65aa51000 r-xp 00000000 00:21 26                         /lib/x86_64-linux-gnu/ld-2.23.so
+	7fe65ac47000-7fe65ac4a000 rw-p 00000000 00:00 0 
+	7fe65ac4d000-7fe65ac50000 rw-p 00000000 00:00 0 
+	7fe65ac50000-7fe65ac51000 r--p 00025000 00:21 26                         /lib/x86_64-linux-gnu/ld-2.23.so
+	7fe65ac51000-7fe65ac52000 rw-p 00026000 00:21 26                         /lib/x86_64-linux-gnu/ld-2.23.so
+	7fe65ac52000-7fe65ac53000 rw-p 00000000 00:00 0 
+	7ffd0fdc9000-7ffd0fdea000 rw-p 00000000 00:00 0                          [stack]
+	7ffd0fdf5000-7ffd0fdf7000 r--p 00000000 00:00 0                          [vvar]
+	7ffd0fdf7000-7ffd0fdf9000 r-xp 00000000 00:00 0                          [vdso]
+	ffffffffff600000-ffffffffff601000 r-xp 00000000 00:00 0                  [vsyscall]
+	Aborted
+
+* `0x1c7e010` è l'indirizzo di memoria del puntatore (e non a cui fa riferimento, ndr). Utile per leggere l'output di Valgrind.
 
 ### Output con Valgrind
 
-	==12468== Memcheck, a memory error detector
-	==12468== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
-	==12468== Using Valgrind-3.13.0 and LibVEX; rerun with -h for copyright info
-	==12468== Command: ./e_01.o
-	==12468== 
-	==12468== Invalid free() / delete / delete[] / realloc()
-	==12468==    at 0x4C2ECF0: free (vg_replace_malloc.c:530)
-	==12468==    by 0x400593: main (e_invalid_free.c:6)
-	==12468==  Address 0x5204040 is 0 bytes inside a block of size 8 free'd
-	==12468==    at 0x4C2ECF0: free (vg_replace_malloc.c:530)
-	==12468==    by 0x400587: main (e_invalid_free.c:5)
-	==12468==  Block was alloc'd at
-	==12468==    at 0x4C2DBF6: malloc (vg_replace_malloc.c:299)
-	==12468==    by 0x400577: main (e_invalid_free.c:4)
-	==12468== 
-	==12468== 
-	==12468== HEAP SUMMARY:
-	==12468==     in use at exit: 0 bytes in 0 blocks
-	==12468==   total heap usage: 1 allocs, 2 frees, 8 bytes allocated
-	==12468== 
-	==12468== All heap blocks were freed -- no leaks are possible
-	==12468== 
-	==12468== For counts of detected and suppressed errors, rerun with: -v
-	==12468== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+	==12505== Memcheck, a memory error detector
+	==12505== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
+	==12505== Using Valgrind-3.13.0 and LibVEX; rerun with -h for copyright info
+	==12505== Command: ./e_01.o
+	==12505== 
 
+	0x5204040
+
+	==12505== Invalid free() / delete / delete[] / realloc()
+	==12505==    at 0x4C2ECF0: free (vg_replace_malloc.c:530)
+	==12505==    by 0x4005F9: main (e_invalid_free.c:8)
+	==12505==  Address 0x5204040 is 0 bytes inside a block of size 8 free'd
+	==12505==    at 0x4C2ECF0: free (vg_replace_malloc.c:530)
+	==12505==    by 0x4005ED: main (e_invalid_free.c:7)
+	==12505==  Block was alloc'd at
+	==12505==    at 0x4C2DBF6: malloc (vg_replace_malloc.c:299)
+	==12505==    by 0x4005C7: main (e_invalid_free.c:5)
+	==12505== 
+	==12505== 
+	==12505== HEAP SUMMARY:
+	==12505==     in use at exit: 0 bytes in 0 blocks
+	==12505==   total heap usage: 2 allocs, 3 frees, 1,032 bytes allocated
+	==12505== 
+	==12505== All heap blocks were freed -- no leaks are possible
+	==12505== 
+	==12505== For counts of detected and suppressed errors, rerun with: -v
+	==12505== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+
+* `Invalid free() / delete / delete[] / realloc()` Memcheck ha rilevato l'uso improprio di una di queste funzioni, su un'area di memoria a cui non si ha accesso (o che non è stata assegnata al programma).
+
+* `Address 0x5204040 is 0 bytes inside a block of size 8 free'd` Associato alla precedente osservazione, risulta ancor più utile avendo visualizzato l'indirizzo del puntatore nell'HEAP (visibile nell'output, ndr).
+
+* `All heap blocks were freed -- no leaks are possible` conferma che è stata liberata tutta l'area dell'HEAP assegnata.
 
 ## Invalid Free pt.2
 
