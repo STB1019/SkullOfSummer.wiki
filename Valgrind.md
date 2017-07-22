@@ -407,23 +407,120 @@ _Per scrupolo ho scelto di ripetere due volte l'esecuzione del programma: il val
 	==96== Use --track-origins=yes to see where uninitialised values come from
 	==96== ERROR SUMMARY: 8 errors from 8 contexts (suppressed: 0 from 0)
 
-* `==96== Conditional jump or move depends on uninitialised value(s)` _"Scorrere" un vettore, implica il salto ad indirizzi specifici, non necessariamente adiacenti; questo è l'effetto dell'ottimizzazione del compilatore._ I riferimenti a printf (e vfprintf) sono dovute al medesimo errore già descritto. La causa è l'accesso all'area di memoria non assegnata alla variabile `tmp`; nello specifico, si sta cercando di accedere ai 2 byte successivi alla suddetta area.
+* `==96== Conditional jump or move depends on uninitialised value(s)` _"Scorrere" un vettore, implica il salto ad indirizzi specifici, non necessariamente adiacenti; questo è l'effetto dell'ottimizzazione del compilatore._ I riferimenti a printf (e vfprintf) sono dovute al medesimo errore già descritto. La causa è l'accesso all'area di memoria non assegnata alla variabile `tmp`; nello specifico, si sta cercando di accedere ai 2 byte successivi alla suddetta area. **Per ulteriori dettagli** prova ad aggiungere l'opzione `--track-origins=yes` durante l'esecuzione con Valgrind. Sarà più lento, ma avrai più possibilità di scovare l'errore.
 
 ## Memory Leak
 
+Il software non rilascia la memoria inutilizzata. Per risolvere l'errore, è sufficiente aggiungere `free(pa)` prima del `return 0;`.
+
 ### Sorgente
+
+    #include <stdio.h>
+
+    int main(){
+       double* pa = malloc(sizeof(double));
+       *pa = 5.4;
+       return 0;
+    }
 
 ### Compilazione ed Output
 
+_Nessun output da segnalare._
+
 ### Output con Valgrind
+
+	==12456== Memcheck, a memory error detector
+	==12456== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
+	==12456== Using Valgrind-3.13.0 and LibVEX; rerun with -h for copyright info
+	==12456== Command: ./d_01.o
+	==12456== 
+	==12456== 
+	==12456== HEAP SUMMARY:
+	==12456==     in use at exit: 8 bytes in 1 blocks
+	==12456==   total heap usage: 1 allocs, 0 frees, 8 bytes allocated
+	==12456== 
+	==12456== 8 bytes in 1 blocks are definitely lost in loss record 1 of 1
+	==12456==    at 0x4C2DBF6: malloc (vg_replace_malloc.c:299)
+	==12456==    by 0x400537: main (d_memory_leak.c:4)
+	==12456== 
+	==12456== LEAK SUMMARY:
+	==12456==    definitely lost: 8 bytes in 1 blocks
+	==12456==    indirectly lost: 0 bytes in 0 blocks
+	==12456==      possibly lost: 0 bytes in 0 blocks
+	==12456==    still reachable: 0 bytes in 0 blocks
+	==12456==         suppressed: 0 bytes in 0 blocks
+	==12456== 
+	==12456== For counts of detected and suppressed errors, rerun with: -v
+	==12456== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+
+* `HEAP SUMMARY: in use at exit: 8 bytes in 1 blocks total heap usage: 1 allocs, 0 frees, 8 bytes allocated` alla fine di ogni esecuzione di un qualsiasi programma, l'area di memoria da esso occupata deve sempre essere liberata. In questo riassunto dell'HEAP (memoria assegnata dinamicamente/casualmente, ndr), è facile intuire che si debba rivedere la parte di liberazione della memoria.
+
+* `8 bytes in 1 blocks are definitely lost in loss record 1 of 1` Memcheck non è in grado di indicare la motivazione per cui dei blocchi di memoria non vengano rilasciati adeguatamente (come già visto per `itoa`, le indicazioni portano a dove si è verificato il problema). In generale esistono due tipi di "leak":
+  *  **definitely lost** come in questo caso, è sufficiente ricontrollare la fase di rilascio della memoria, per risolvere pienamente il bug.
+  *  **probably lost** il software continua a non rilasciare correttamente l'area di memoria dell'HEAP, ma Memcheck imputa la causa all'uso di puntatori per raggiungere aree dell'HEAP casualmente (_funny things with pointers*_, ndr).
+  In questo caso conviene ripetere il test aggiungendo l'operazione `--track-origins=yes`.
 
 ## Invalid Free pt.1
 
+Liberare la medesima area di memoria liberata precedentemente.
+
 ### Sorgente
+
+#include <stdio.h>
+
+    int main(){
+        double* pb = malloc(sizeof(double));
+        free(pb);
+        free(pb);
+        return 0;
+    }
+
+
 
 ### Compilazione ed Output
 
+	e_invalid_free.c: In function 'main':
+	e_invalid_free.c:4:15: warning: implicit declaration of function 'malloc' [-Wimplicit-function-declaration]
+	  double* pb = malloc(sizeof(double));
+	               ^
+	e_invalid_free.c:4:15: warning: incompatible implicit declaration of built-in function 'malloc'
+	e_invalid_free.c:4:15: note: include '<stdlib.h>' or provide a declaration of 'malloc'
+	e_invalid_free.c:5:2: warning: implicit declaration of function 'free' [-Wimplicit-function-declaration]
+	  free(pb);
+	  ^
+	e_invalid_free.c:5:2: warning: incompatible implicit declaration of built-in function 'free'
+	e_invalid_free.c:5:2: note: include '<stdlib.h>' or provide a declaration of 'free'
+
+
+_Nessun output durante l'esecuzione._
+
 ### Output con Valgrind
+
+	==12468== Memcheck, a memory error detector
+	==12468== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
+	==12468== Using Valgrind-3.13.0 and LibVEX; rerun with -h for copyright info
+	==12468== Command: ./e_01.o
+	==12468== 
+	==12468== Invalid free() / delete / delete[] / realloc()
+	==12468==    at 0x4C2ECF0: free (vg_replace_malloc.c:530)
+	==12468==    by 0x400593: main (e_invalid_free.c:6)
+	==12468==  Address 0x5204040 is 0 bytes inside a block of size 8 free'd
+	==12468==    at 0x4C2ECF0: free (vg_replace_malloc.c:530)
+	==12468==    by 0x400587: main (e_invalid_free.c:5)
+	==12468==  Block was alloc'd at
+	==12468==    at 0x4C2DBF6: malloc (vg_replace_malloc.c:299)
+	==12468==    by 0x400577: main (e_invalid_free.c:4)
+	==12468== 
+	==12468== 
+	==12468== HEAP SUMMARY:
+	==12468==     in use at exit: 0 bytes in 0 blocks
+	==12468==   total heap usage: 1 allocs, 2 frees, 8 bytes allocated
+	==12468== 
+	==12468== All heap blocks were freed -- no leaks are possible
+	==12468== 
+	==12468== For counts of detected and suppressed errors, rerun with: -v
+	==12468== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+
 
 ## Invalid Free pt.2
 
