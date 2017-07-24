@@ -280,20 +280,20 @@ Il for loop dovrebbe essere usato per rappresentare cicli in cui **si conosce a 
 Puntatori
 ---------
 
-I puntatori possono essere considerati il cuore di C. Essi permettono di raggiungere una flessibilità incredibile. Siccome spesso sono un argoment piuttosto controverso ne diamo una trattazione più aerticolata.
+I puntatori possono essere considerati il cuore di C. Essi permettono di raggiungere una flessibilità incredibile. Siccome spesso sono un argomento piuttosto controverso ne diamo una trattazione più articolata.
 
 ### Definizione ###
 
 Per prima un puntatore è un **tipo** di variabile. Un puntatore contiene **un indirizzo in memoria**. Quindi per esempio valori ammissibili di puntatori possono essere:
 
-* "0xFF345E"
-* "0x000000"
-* "0x9C5ED2"
+* "0xFF345E";
+* "0x000000";
+* "0x9C5ED2";
 
 Siccome la memoria RAM indirizzabile da un sistema operativo dipende dal numero di bit con il quale opera, un puntatore ha dimensioni diverse a seconda dell'architettura del computer che stai usando. A volte esso è grande:
 
 * 4 byte, perché deve indirzzare fino a 2^32 byte di memoria RAM, ossia 4GB. Questo valore è tipico di architettura a 32 bit;
-* 8 byte, perché deve indirizzare fino a 2^64 byte di meroria RAM, ossia *tantissimo!*. Questo valore è tipico di architetture a 64 bit;
+* 8 byte, perché deve indirizzare fino a 2^64 byte di memoria RAM, ossia *tantissimo!*. Questo valore è tipico di architetture a 64 bit;
 
 I puntatori materialmente si definiscono nel seguente modo:
 
@@ -319,7 +319,7 @@ In questo esempio, `p` punta ad una stringa.
 
 ### Operatori ###
 
-Un puntatore è un indirizzo in memoria. Ma gli indirizzi in memoria sono in fin dei conti numeri interi (seppure spesso per convenienza espressi in notazione esadecimale). Quindi in generale tutte le operazioni che possono essere applicate ai numeri intero possono essere applicate ai puntatori.
+Un puntatore è un indirizzo in memoria. Ma gli indirizzi in memoria sono in fin dei conti numeri interi (seppure spesso per convenienza espressi in notazione esadecimale). Quindi in generale tutte le operazioni che possono essere applicate ai numeri interi possono essere applicate ai puntatori.
 In più, tuttavia, i puntatori definiscono 3 operazioni in più:
 
 1. Operatore di referenziazione: dato un elemento `e`, `&e` ne ritorna **l'indirizzo in memoria**. Per esempio:
@@ -377,7 +377,7 @@ I precedenti paragrafi hanno descritto più o meno la maggior parte (se non tutt
 
 ##### Passaggio per referenza ####
 
-Uno degli usi dei puntatori è quando si vuole effettuare il **passaggio per referenza** di un parametro di una funzione. All'inizio abbiamo detto che quando una funzione viene eseguita, vengono **copiati** i valori all'interno dei parametri e delle **copie** diventano le variabili all'interno della funzione stessa. Tuttavia cosa succede se volessimo modificare il valore della **vera** variabile iniziale? In altre parole:
+Uno degli usi più comuni dei puntatori è quello per effettuare il **passaggio per referenza** di un parametro di una funzione. All'inizio abbiamo detto che quando una funzione viene eseguita, vengono **copiati** i valori all'interno dei parametri e delle **copie** diventano le variabili all'interno della funzione stessa. Tuttavia cosa succede se volessimo modificare il valore della **vera** variabile iniziale? In altre parole:
 
     void increaseOf(int _a, int _b) {
         _a += _b;
@@ -405,7 +405,7 @@ Perché funziona? Stavolta alla funzione noi non passiamo il valore della variab
 
 #### parametri di out ####
 
-Cosa succede se una funzione ritorna più di un valore di uscita. Per esempio consideriamo una funzione che, dati 3 numeri, calcola il massimo ed il minimo. Una funzione solitamente può ritornare un solo valore. Tramite i puntatori possiamo fare in modo di ritornare più valori.
+Cosa succede se vogliamo che una funzione ritorni più di un valore di uscita? Per esempio consideriamo una funzione che, dati 3 numeri, calcola il massimo ed il minimo. Una funzione solitamente può ritornare un solo valore. Tramite i puntatori possiamo fare in modo di ritornare più valori.
 
     void computeAnalysis(int a, int b, int c, int *min, int *max) {
         if ((a > b)&&(a > c)) {
@@ -436,11 +436,11 @@ Questo è un argomento complicato: i puntatori possono essere annidati tra di lo
 
     int *****p;
 
-Questo è un puntatore che punta ad una cella di memoria di tipo `int ****p`, la quale contiene un valore che punta ad un'altra cella di memoria contenente un valore di tipo `int ***p`, che al suo interno contiene un valore di tipo `int **p` il quale punta ad un'altra cella di memoria che contiene un valore di tipo `int *p` la quale punta ad una cella di memoria contenente un valore intero. Spesso non è così complicato, ma almeno nella mia esperienza, mi è capitato di arrivare 3 puntatori innestati insieme (vedi avanti).
+Questo è un puntatore che punta ad una cella di memoria di tipo `int ****p`, la quale contiene un valore che punta ad un'altra cella di memoria contenente un valore di tipo `int ***p`, che al suo interno contiene un valore di tipo `int **p` il quale punta ad un'altra cella di memoria che contiene un valore di tipo `int *p` la quale punta ad una cella di memoria contenente un valore intero. Spesso non è così complicato ma, almeno nella mia esperienza, mi è capitato di arrivare 3 puntatori innestati insieme (vedi avanti).
 
 ### NULL pointer ###
 
-Spesso è necessario dire che un puntatore non punti a nulla. La libreria `stdlib.h` contiene una macro chiamata `NULL` che è un redefinizione del valore 0. Usa sempre suddett amacro quando vuoi che un puntatore non punti ad alcunché. Stai però attento: non è possibile ottenere `*p` quando `p = NULL`: eseguendo suddetta operazione, otterrai il famigerato **segmentation fault**.
+Spesso è necessario dire che un puntatore non punti a nulla. La libreria `stdlib.h` contiene una macro chiamata `NULL` che è un redefinizione del valore 0. Usa sempre suddetta macro quando vuoi che un puntatore non punti ad alcunché. Stai però attento: non è possibile ottenere `*p` quando `p = NULL`: eseguendo suddetta operazione, otterrai il famigerato **segmentation fault**.
 
 ### Puntatore a void ###
 
@@ -467,7 +467,7 @@ In C un array si dichiara nel seguente modo:
 
     tipo variabile[numero di celle nell'array];
 
-Per esempio il seguente codice allora in memoria un array di 10 elementi chiamato "array" in cui ogni cella contiene un tipo "int". Il mio computer alloca 40 byte (4 * 10) per rappresentare l'intera struttura.
+Per esempio il seguente codice alloca in memoria un array di 10 elementi chiamato "array" in cui ogni cella contiene un tipo "int". Il mio computer alloca 40 byte (4 * 10) per rappresentare l'intera struttura.
 
     int a[10];
 
@@ -476,11 +476,11 @@ Per modificare una cella dell'array basta eseguire il codice:
 
     a[5] = 3; //il numero contenuto nella cella 5 dell'array ora è 3
 
-Per leggere una cella dell'array invece bisogan eseguire:
+Per leggere una cella dell'array invece bisogna eseguire:
 
     a[5]; //ritorna il numero contenuto nella cella 5
 
-Materialmente però la variabile "a" è grande 4 byte. Perché? Perché in realtà la variabile a contiene soltanto l'**indirizzo in memoria dove si trova la prima cella dell'array**. In altre parole, se si definisce un array:
+Materialmente però la variabile "a" è grande 4 byte. Perché? Perché in realtà la variabile "a" contiene soltanto l'**indirizzo in memoria dove si trova la prima cella dell'array**. In altre parole, se si definisce un array:
 
     short a[4];
     a[0] = 1;
@@ -493,7 +493,7 @@ in memoria si ha:
         | ... |0xFF01|0xFF02|0xFF03|0xFF04| ... |
         | ... | 0x01 | 0x03 | 0x05 | 0x07 | ... |
 
-dove ogni cella è uno `short`. Nel mio computer uno `short` è grande 1 byte, perciò ogni cell dell'array sarà grande 1 byte. l'array "a" ha 4 celle, quindi ci saranno in totale 4 byte allocati. La variabile "a" conterrà però solo il riferimento alla prima cella, ossia `a[0]`. Infatti stampando `a` si otterrà "0xFF01".
+dove ogni cella è uno `short`. Nel mio computer uno `short` è grande 1 byte, perciò ogni cella dell'array sarà grande 1 byte. l'array "a" ha 4 celle, quindi ci saranno in totale 4 byte allocati. La variabile "a" conterrà però solo il riferimento alla prima cella, ossia `a[0]`. Infatti stampando `a` si otterrà "0xFF01".
 
 Un array può essere quindi visto come un puntatore!
 
@@ -523,7 +523,7 @@ Il primo è di definire variabili di un certo tipo: ciò consente una allocazion
 
 Il secondo è l'allocazione manuale di memoria: questa seconda opzione crea sì spazio che può essere usato dal programmatore, ma la sua gestione viene **completamente** lasciata allo sviluppatore stesso. A volte, però, è necessario utilizzarla.
 
-Consideriamo per esempio il caso in cui vogliamo creare una lista di intero. Non possiamo usare un array perché l'array ha dimensioni fisse e noi non sappiamo quanti numeri l'utente inserirà. Ogni elemento ha 2 componenti: l'intero da memorizzare e un puntatore al prossima cella della lista. Per esempio:
+Consideriamo per esempio il caso in cui vogliamo creare una lista di interi. Non possiamo usare un array perché l'array ha dimensioni fisse e noi non sappiamo quanti numeri l'utente inserirà. Ogni elemento ha 2 componenti: l'intero da memorizzare e un puntatore al prossima cella della lista. Per esempio:
 
     typedef struct list_cell {
         int number;
@@ -557,7 +557,7 @@ Dobbiamo per forza di cose creare noi in memoria spazio dove salvare i dati vari
 
 Una particolarità: `malloc` **non da alcuna garanzia sul fatto che i byte che ti ha allocato siano settati tutti a 0**: quindi ricordati di settarli propriamente te!
 
-Una volta utilizzato lo spazio in memoria, devi **esplicitamente** eliminarl otramite la funzione `free`:
+Una volta utilizzato lo spazio in memoria, devi **esplicitamente** eliminarlo tramite la funzione `free`:
 
     free(newCell);
 
@@ -580,7 +580,7 @@ Stack Vs Heap
 Normalmente C alloca spazio in 2 porzioni distinte di memoria, lo **stack** e l'**heap**.
 
 1. Lo stack è uno spazio di memoria gestito: sullo stack vengono poste tutte le **costanti, le variabili locali di funzioni e le variabili globali** create dal tuo programma. Il compilatore automaticamente genera il codice necessario per liberare correttamente lo spazio occupato da suddette variabili; qui non si deve usare `free`;
-2. L'Heap è uno spazio di memoria **non* gestito: è qui che `malloc` e `calloc` vanno a inserire lo spazi richiesto. In questo spazio è necessario l'uso di `free` per pulire la memoria;
+2. L'Heap è uno spazio di memoria **non* gestito: è qui che `malloc` e `calloc` vanno ad inserire le strutture dati che richiedi. In questo spazio è necessario l'uso di `free` per pulire la memoria;
 
 Almeno sul mio computer, un trucco per capire se un indirizzo è un indirizzo di `heap` piuttosto che di `stack` è osservare il suo valore: se ha un valore con molte "F" (per esempio 0xFFFFF) allora è molto probabile che sia un indirizzo sullo stack: chiaramente quest'ultima regola è più una regola euristica che altro.
 
