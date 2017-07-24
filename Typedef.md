@@ -75,7 +75,7 @@ Il `typedef` è estremamente interessante in combinazione ai puntatori.
     typedef struct collection list;
     typedef *list p_list;
     ...
-    collection tree,*pointer_tree;
+    list tree,*pointer_tree;
     p_list pointer=&tree;
     *pointer_tree=&tree;
     ...
@@ -85,7 +85,7 @@ L'utilizzo di `p_list` anziché di `*pointer_tree` favorisce la leggibilità (ba
     typedef struct collection list;
     typedef *list p_list;
     ...
-    collection tree,*pointer_tree,**pointer_pointer_tree;
+    list tree,*pointer_tree,**pointer_pointer_tree;
     p_list pointer=&tree,*p_pointer;
     *pointer_tree=&tree;
     ...
