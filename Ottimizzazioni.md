@@ -11,13 +11,15 @@ Ci sono diversi modi per ottimizzare il proprio codice, sia in modo automatico, 
 Flag di compilazione
 --------------------
 
-Di default è possibile compilare il proprio codice sorgente con vari livelli di ottimizzazione: ad ogni livello il compilatore attiverà o meno alcune ottimizzazioni del codice macchina. Più ottimizzazioni attivi, più tempo il compilatore impiegherà per compilare. Tuttavia quel tempo lo spenderà a ricercare modi per evitare di eseguire istruzioni macchina senza modificare il comportamento del programma. Dato un programma `main.c`, per ottimizzare automaticamente il proprio
+Di default è possibile compilare il proprio codice sorgente con vari livelli di ottimizzazione: ad ogni livello il compilatore attiverà o meno alcune ottimizzazioni del codice macchina. Più ottimizzazioni attivi, più tempo il compilatore impiegherà per compilare. Tuttavia quel tempo lo spenderà a ricercare modi per evitare di eseguire istruzioni macchina. Dato un programma `main.c`, per ottimizzare automaticamente il proprio programma sono disponibile vari livelli di ottimizzazione:
 
     gcc -c -O1 main.c
     gcc -c -O2 main.c
     gcc -c -O3 main.c //massima ottimizzazione possibile
+    gcc -c -Os main.c //ottimizza in modo da ridurre lo spazio occupato dal tuo programma (dimensioni piccole)
 
 Assicurati di attivare queste flag solo quando sei sicuro della correttezza del programma: le flag di ottimizzazione automatica non vanno affatto d'accordo con le flag di debug `-g`, quindi se hai un problema con il codice, non potrai debuggarlo con `gdb` o `valgrind`.
+Nota molto importante è che le ottimizzazioni sono **modifiche che possono alterare il comportamento del tuo programma se non hai programmato correttamente**: quindi occhio!
 
 Variabili register
 -----------------
@@ -29,7 +31,7 @@ Se hai una variabile che usi veramente spesso (sia in lettura che in scrittura) 
         //the function reads and writes i thousands of times!
     }
 
-Si usa poco perché *solitamente* il compilatore (almeno il GCC) riesce ad individuare le migliori variabile da posizionare automaticamente nei registri.
+Si usa poco perché *solitamente* il compilatore (almeno il GCC) riesce ad individuare le migliori variabili da posizionare automaticamente nei registri.
 
 Restrict reserved word
 ----------------------
@@ -50,7 +52,7 @@ Se generiamo il codice assembly della funzione tramite il comando:
 
     gcc -S -O3 -o increase.s increase.c
 
-Quello che otteniamo è una cosa simile a quella specificata in [Assembler output](https://github.com/STB1019/SkullOfSummer/blob/master/restrict/baserestrict.s). Si può notare come il compilatore sia stato forzato ad aggiungere un'istruzione in più all'interno del codice assembly generato perché è possibile che il puntatore `a` ed il puntatore `c` puntino allo stesso valore. Ipotizziamo ora che noi (come **sviluppatori**) vogliamo dire al compilatore che per noi quei 3 puntatori saranno **sempre** 3 puntatori che riferiscono a 3 aree di memoria diverse. Per esempio la funzione `increase` è usata da noi per incrementare `a` e `b`, che sono 2 contatori all'interno di 2 cicli while.
+Quello che otteniamo è una cosa simile a quella specificata in [Assembler output](https://github.com/STB1019/SkullOfSummer/blob/master/restrict/baserestrict.s). Si può notare come il compilatore sia stato forzato ad aggiungere un'istruzione in più all'interno del codice assembly generato perché è possibile che il puntatore `a` ed il puntatore `c` puntino allo stesso valore. Ipotizziamo ora che noi (come **sviluppatori**) vogliamo dire al compilatore che per noi quei 3 puntatori saranno **sempre** 3 puntatori che riferiscono a 3 aree di memoria diverse. Per esempio la funzione `increase` è usata da noi solo per incrementare `a` e `b`, che sono 2 contatori all'interno di 2 cicli while.
 Normalmente non ci sarebbe alcun modo per trasmettere questa informazione al compilatore. Con la reserved word **restrict** possiamo fare ciò: 
 
 non appena il compilatore vede un puntatore qualificato con "restrict", esso assume che l'area di memoria puntata da quel particolare puntatore non sia puntata da nessun altro puntatore nello scope considerato. Per esempio non può avvenire la situazione in figura:
@@ -98,7 +100,7 @@ Cosa succede se noi non rispettiamo il contratto di restrict? **Problematiche ve
 Inline reserved word
 --------------------
 
-Uno dei metodi più usati per programmare è quello del dividere task complessi in task via via sempre più piccoli e semplici in modo da gestire la complessità del task iniziale. Questo approccio spesso codifica i sottoproblemi in **funzioni c**. Scrivere funzioni che richiamano altre funzioni per risolvere il problema è ottimo, ma ha uno svantaggio spesso ignorato: *ogni chiamata a funzione ha un costo: vengono posizionati dati sullo stack, si effettuano dei salti di puntatore*. Questo spesso non è rilevante, ma se noi abbiamo codificato una funzione semplicissima (una riga o 2), ma chiamata un sacco di volte, queste operazioni potrebbero incidere sulle prestazioni. `inline` tenta di risolvere questa problematica.
+Uno dei metodi più usati per programmare è quello del dividere task complessi in task via via sempre più piccoli e semplici in modo da gestire la complessità del task iniziale. Questo approccio spesso codifica i sottoproblemi in **funzioni c**. Scrivere funzioni che richiamano altre funzioni per risolvere il problema è ottimo, ma ha uno svantaggio spesso ignorato: *ogni chiamata a funzione ha un costo*: vengono posizionati dati sullo stack, si effettuano dei salti di puntatore. Questo spesso non è rilevante, ma se noi abbiamo codificato una funzione semplicissima (una riga o 2), ma chiamata un sacco di volte, queste operazioni potrebbero incidere sulle prestazioni. `inline` tenta di risolvere questa problematica.
 
 #### Definizione ####
 
@@ -119,8 +121,8 @@ Proviamo a vedere cosa succede quando compiliamo senza ottimizzazioni e cosa suc
 
 #### La reserved word ####
 
-E' possibile non lasciar fare tutto al compilatore ma dare dei **suggerimenti** allo su quali funzioni, secondo te, meritino di essere incorporate nelle funzioni chiamanti. Chiaramente sono solo dei suggerimenti: il compilatore può, se lo ritiene necessario, ignorarli.
-Questi suggerimenti sono realizzati dalla reserved work `inline`. Per esempio:
+E' possibile non lasciar fare tutto al compilatore ma dargli dei **suggerimenti** su quali funzioni, secondo te, meritino di essere incorporate nelle funzioni chiamanti. Chiaramente sono solo dei suggerimenti: il compilatore può, se lo ritiene necessario, ignorarli.
+Questi suggerimenti sono realizzati dalla reserved word `inline`. Per esempio:
 
     inline int fInline(int a, int b) {
         return a + b;
