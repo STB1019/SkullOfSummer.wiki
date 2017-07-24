@@ -65,7 +65,7 @@ Alcune Flag utili
 | Flag | Descrizione | Note |
 |:----:|-------------|------|
 | -E   | Esegue solo fino al processo di preprocessing | Usato per controllare se la tua macro programming fa quello che pensi che debba fare |
-| -s   | Esegue solo fino al processo di compilazione  | Usato di rado |
+| -S   | Esegue solo fino al processo di compilazione  | Usato di rado |
 | -c   | Esegue solo fino al processo di assembly      | Una delle flag più usata per modularizzare il tuo codice |
 | -o   | Definisce il nome che l'output di `gcc` dovrà avere | |
 | -L   | Cartelle in cui cercare shared libraries addizionali | |
