@@ -9,7 +9,7 @@ Elenco dei concetti base
 Funzione main
 -------------
 
-La main function è quella funzione da cui il computer parte ad eseguire il programma. In un eseguibile, ci può essere uno ed una sola funzione chiamata `main`. Normalmente `main` ha il seguente *prototipo*:
+La "main function" è quella funzione da cui il computer parte ad eseguire il programma. In un eseguibile, ci può essere uno ed una sola funzione chiamata `main`. Normalmente `main` ha il seguente *prototipo*:
 
 `int main(const int argc, const char* args[]);`
 
@@ -55,7 +55,7 @@ Ogni funzione ha un nome; ogni input e l'output possiedono un particolare tipo. 
         return a + b;
     }
 
-la funzione ha come nome "sum", possiede 2 input, uno chiamato "a" di tipo "int" ed uno chiamato "b" di tipo "int". "sum" ritorna un valore di tipo "int".
+la funzione ha come nome "sum", possiede 2 input, uno chiamato "a" di tipo `int` ed uno chiamato "b" di tipo `int`. "sum" ritorna un valore di tipo `int`.
 
 E' possibile chiamare la funzione usando la seguente sintassi:
 
@@ -65,8 +65,8 @@ E' possibile chiamare la funzione usando la seguente sintassi:
 
 Importante: **Ogni parametri di input viene passato alla funzione per valore**. Ciò significa che i valori delle variabili iniettate in "sum" ("five" e "ten") vengono copiate brutalmente nelle variabili temporanee "a" e "b":
 
-1. viene creata in memoria una variabile di tipo "int" chiamata "a";
-2. viene creata in memoria una variabile di tipo "int" chiamata "b";
+1. viene creata in memoria una variabile di tipo `int` chiamata "a";
+2. viene creata in memoria una variabile di tipo `int` chiamata "b";
 3. il contenuto della variabile "five" viene travasato nella variabile "a";
 4. il contenuto della variabile "ten" viene travasato nella variabile "b";
 5. viene eseguita la funzione "sum";
@@ -122,7 +122,7 @@ Puoi provare te stesso: grazie a questo meccanismo inserendo "12 13" tutto funzi
 Tipi
 ----
 
-Abbiamo parlato di variabili. Ogni variabile ha un tipo. Un tipo permette al compilatore di capire quali sono i possibili valori che una variabile può avere. Per esempio una variabile `int`  non può essere assegnata a "5.6" (in questo modo si possono intercettare molti più errori!). Una variabile può essere di uno ed un solo tipo. Una informazione **importantissima** che il tipo invia è che dal tipo (e solo dal tipo) è possibile ricavare quanti byte quella variabile occupa in memoria (puoi scoprirlo attraverso `sizeof` oppure l'header `<stdint.h>`): tieni a mente questo fatto per capire meglio i **puntatori**.
+Abbiamo parlato di variabili. Ogni variabile ha un tipo. Un tipo permette al compilatore di capire quali sono i possibili valori che una variabile può avere. Per esempio una variabile `int` non può essere assegnata a "5.6" (in questo modo si possono intercettare molti più errori!). Una variabile può essere di uno ed un solo tipo. Una informazione **importantissima** che il tipo invia è che dal tipo (e solo dal tipo) è possibile ricavare quanti byte quella variabile occupa in memoria (puoi scoprirlo attraverso `sizeof` oppure l'header `<stdint.h>`): tieni a mente questo fatto per capire meglio i **puntatori**.
 I tipi possono essere **primitivi** o **strutturati**. Per esempio:
 
 | tipo                             |   tipologia   | lunghezza (B)*    |esempio                             |
@@ -158,7 +158,7 @@ una variabile.
 
 **Dichiarare** significa associare ad un nome (aka *identificatore*) un tipo ben preciso. Per esempio `extern int a;` al di fuori di una funzione rappresenta una dichiarazione: il compilatore C adesso sa che esiste una variabile di tipo intero chiamata "a" da qualche parte, ma **non** sa l'indirizzo in memoria di suddetta variabile!
 
-E' possibile dichiarare quante volte si vuoole una variabile. E' inoltre possibile dichiarare anche le funzioni (attraverso i classici prototipi):
+E' possibile dichiarare quante volte si vuole una variabile. E' inoltre possibile dichiarare anche le funzioni (attraverso i classici prototipi):
 
     int add(int a, int b);
 
@@ -174,7 +174,7 @@ E' possibile definire una variabile **una ed una sola volta**. E' inoltre possib
 
 ### Inizializzazione ###
 
-Una variabile viene inizializzata quando viene definita e, nel contempo, gliene se assegna un valore ben preciso. Per esempio `int a = 5` è un inizializzazione. Proprio come una definizione, l'inizializzazione di una variabile può essere fatta una volta sola.
+Una variabile viene inizializzata quando viene definita e, nel contempo, gliene se assegna un valore ben preciso. Per esempio `int a = 5` è un'inizializzazione. Proprio come una definizione, l'inizializzazione di una variabile può essere fatta una volta sola.
 
 Modificatori di flusso
 ----------------------
@@ -183,7 +183,7 @@ I modificatori di flusso ti permettono di modificare la sequenza delle istruzion
 
 ### If ###
 
-La condizione è un'espressione booleana. Se la condizione è diversa da 0 allora il programma eseguirà solo le istruzioni in *ALPHA*, altrimenti eseguiraà solo le istruzioni in *BETA*. **Ricorda: in C lo 0 è "Falso" mentre ogni altro numero è "Vero"**.
+La condizione è un'espressione booleana. Se la condizione è diversa da 0 allora il programma eseguirà solo le istruzioni in *ALPHA*, altrimenti eseguirà solo le istruzioni in *BETA*. **Ricorda: in C lo 0 è "Falso" mentre ogni altro numero è "Vero"**.
 
     if (condizione) {
         //ALPHA: codice da eseguire se la condizione è vera
@@ -202,6 +202,27 @@ Puoi scrivere `elseif` in questo modo:
     } else {
         ...
     }
+
+### Switch case ###
+
+Il `switch ... case` ti permette di effettuare una scelta non tra 2 casistiche (come l'`if`) ma tra più scenari. C'è una variabile che rappresenta un controllo (che deve essere intera o enumerabile) e varie casistiche:
+
+    int a;
+    switch(a) {
+    case 0: {
+        //do something when a == 0
+        break;
+    }
+    case 1: {
+        //do something when a == 1
+        break;
+    }
+    default: {
+        //do something when a is not compliant with anyother scenario (this section is optional)
+    }
+    }
+
+I `case` rappresentano delle "etichette" (come quelle del goto). Perciò è necessario alla fine dei `case` mettere il `break`. Se non lo si fa, il programma passerà al `case` immediatamente sottostante.
 
 ### While ###
 
