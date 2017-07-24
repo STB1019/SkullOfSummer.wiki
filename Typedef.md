@@ -46,8 +46,6 @@ In un secondo momento, posso liberamente modificare la mia struttura, purché de
 
 **Vantaggio:** anziché utilizzare `struct anagrafe` per la dichiarazione di nuove variabili, è più conveniente usare `subject` avendo dichiarato precedentemente `typedef struct {...} subject`.
 
-**Vantaggio:** l'aggiunta di nuovi attributi, non implica la modifica di quelli preesistenti; pertanto è possibile espandere la struttura con maggior facilità, senza compromettere la validità del codice esistente.
-
 # Compatibilità
 
 In virtù della leggibilità del codice, `typedef` è estremamente comodo con tipologie di dato simili (per non dire identiche).
