@@ -1,13 +1,13 @@
 Introduzione
 ============
 
-In questa sezione si andranno ad imparare i concetti relativi alla macro programming, una sezione non banale del linguaggio C. La macro programming sfrutta il comando del preprocessore `#define` per poter programmare in maniera ancora più flessibile rispetto alla normalità. Con la *macro programming* è possibile evitare di copia-incollare blocchi di codice simili ma non identici, blocchi di codice che normalemente non sarebbe possibile comprimere in una funzione. Alcuni scenari in cui la macro programming potrebbe esservi utile:
+In questa sezione si andranno ad imparare i concetti relativi alla macro programming, una sezione non banale del linguaggio C. La macro programming sfrutta il comando del preprocessore `#define` per poter programmare in maniera ancora più flessibile rispetto alla normalità. Con la *macro programming* è possibile evitare di copia-incollare blocchi di codice simili ma non identici, blocchi di codice che normalmente non sarebbe possibile comprimere in una funzione. Alcuni scenari in cui la macro programming potrebbe esservi utile:
 
 * Avete pezzi di codice simili tra di loro, ma cambiano alcune righe del codice stesso (per esempio c'è una chiamata di una funzione `f` nella prima e `g` nella seconda;
-* Una funzione lunga scrivere viene richiamata spesso. Con la macro programming potreste compattarla scrivendo così meno codice;
+* Una funzione lunga da scrivere viene richiamata spesso. Con la macro programming potreste compattarla scrivendo così meno codice;
 * Volete rendere più leggibile il codice, nascondendone le parti *tecniche* per far risaltare la logica dello stesso;
 
-Un avviso comunque: la macro programming spesso, se usata male o sovrasfruttata, rende il codice immantennibile! Quindi, **da grandi poteri derivano grandi responsabilità!**
+Un avviso comunque: la macro programming spesso, se usata male o sovrasfruttata, rende il codice non mantenibile! Quindi, **da grandi poteri derivano grandi responsabilità!**
 
 Come funziona
 =============
@@ -17,7 +17,7 @@ La base della macro programming è il `#define`. Tramite esso è possibile, norm
     #define BUFFER_SIZE 1000
     char buffer[BUFFER_SIZE];
 
-Una macro è una stringa che, in fase di preprocessing, viene sostituita in maniera cieca con il corrispettivo valore. Nell'esempio di prima il preprocessore ogni volta che vede nel codice sorgente la stringa "BUFFER_SIZE" la sostituirà con la stringa "1000". Non esiste il concetto di tipo, né di funzione, né di altro.
+Una macro è una stringa che, in fase di preprocessing, viene sostituita in **maniera cieca** con il corrispettivo valore. Nell'esempio di prima il preprocessore ogni volta che vede nel codice sorgente la stringa "BUFFER_SIZE" la sostituirà con la stringa "1000". Non esiste il concetto di tipo, né di funzione, né di altro.
 
 Le macro vengono sostituite durante la **fase di preprocessing**. Quindi, quando viene evocato il compilatore vero e proprio, le macro sono già state sostituite con il corrispettivo valore. Per esempio il compilatore vedrà solo:
 
@@ -67,7 +67,7 @@ L'ultima riga **non** deve avere `\`.
 Pitfalls
 --------
 
-Una cosa apparentemente semplice come la macro programming nasconde in realtà incredibili insidie nascoste. Ne vediamo le più importanti.
+Una cosa apparentemente semplice come la macro programming nasconde in realtà incredibili insidie. Vediamo le più importanti.
 
 ### Duplication of side effects ###
 
@@ -150,7 +150,7 @@ All'interno delle macro, è possibile utilizzare 2 operatori:
 diventerà:
 
         int main() {
-            printf("ciao"); //notare che # aggiunge le " automaticamente!
+            printf("ciao"); //notare che l'operator # aggiunge le " automaticamente!
             printf("\n");
         }
 
@@ -183,15 +183,15 @@ Essa può essere usata come:
 
     eprintf("Attention! Error number #%d", 5);
 
-Che viene espansa in:
+che viene espansa in:
 
     fprintf(stderr, "Attention! Error number #%d", 5);
 
 Il variadic in realtà è finito qui. L'unica cosa importante da ricordare è che __VA_ARGS__ può anche essere vuoto. In questo caso la precedente macro creerebbe un qualcosa di non compilabile:
 
-    eprintf("Unknown scenario") --> fprintf(stderr, "Unknown scenario"); //virgola di troppo
+    eprintf("Unknown scenario") --> fprintf(stderr, "Unknown scenario", ); //virgola di troppo
 
-Per questo C99 prevede un comportamento particolare dell'operatore `##`: quando il primo termine di `##` è una virgola, essa viene automaticamente **eliminata**. Concretamente, se scriviamo la macro come:
+Per questo il GCC (però è un qualcosa del GCC, non dello standard C99!) prevede un comportamento particolare dell'operatore `##`: quando il primo termine di `##` è una virgola, essa viene automaticamente **eliminata**. Concretamente, se scriviamo la macro come:
 
    #define eprintf(template, ...) fprintf(stderr, template, ## __VA_ARGS__)
 
@@ -246,7 +246,7 @@ Ok, così abbiamo risparmiato altri tasti. Supponiamo però di voler scrivere:
 
 Qua abbiamo 2 problemi:
 
-1. entrambi i `ITERATE_BUFFER` definiscono 2 variabili intere `i` e `v`, quindi ci sarà una dichiarazione duplicata che non ci permetterà di compilare;
+1. entrambi gli `ITERATE_BUFFER` definiscono 2 variabili intere `i` e `v`, quindi ci sarà una dichiarazione duplicata che non ci permetterà di compilare;
 2. `i` e `v` si riferiscono a quale ciclo? il primo od il secondo?
 
 Possiamo risolvere il problema aggiungendo il nome della variabile di ciclo come un parametro di ingresso della macro:
@@ -265,7 +265,7 @@ E usare la macro in questo modo:
     ITERATE_BUFFER(i,v) {
         ITERATE_BUFFER(j, w) {
             if (i < j) {
-                printf("sum is %d\n", v+w);
+                printf("sum is %d\n", v + w);
             }
         }
     }
@@ -285,7 +285,7 @@ Esercizi
     * `double* x=&c; double* y=&d; SWAP(x, y); //ora x=&d e y=&c`
 4. Scrivere una macro che effettua la somma di tutti i numeri tra parentesi. Si supponga di avere una funzione `vsum` che, dati n numeri, computi la somma. Per esempio:
     * `SUM(5,4,2,5,7) = 23`
-5. (solo per *temerari*). Come l'esercizio 4, ma ora assumi di non avere la funzione `vsum` e che l'ultimo valore sia sempre 0 (Suggerimento: usa un array costante).
+5. (solo per *temerari*). Come l'esercizio 4, ma ora assumi di non avere la funzione `vsum` (Suggerimento: usa un array costante).
 
 Riferimenti
 ===========
