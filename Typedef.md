@@ -44,7 +44,7 @@ In un secondo momento, posso liberamente modificare la mia struttura, purché de
     strcpy(user_1.nome,"Gastaldo");
     ...
 
-**Vantaggio:** posso ampliare la struttura, senza modificare alcunché sia stato definito in precedenza per gli attributi preesistenti.
+**Vantaggio:** l'aggiunta di nuovi attributi, non implica la modifica di quelli preesistenti; pertanto è possibile espandere la struttura con maggior facilità, senza compromettere la validità del codice esistente.
 
 # Compatibilità
 
