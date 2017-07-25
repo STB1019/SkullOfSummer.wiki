@@ -89,7 +89,7 @@ Per altre, come le due sopra, é necessaria una adeguata sintassi rintracciabili
 
 Come già visto nelle altre sezioni della wiki è possibile richiamare il proprio compilatore per visionare l'output del preprocessore: nel caso di gcc
 
-   gcc -E mySource.c
+    gcc -E mySource.c
 
 ### Fonti
 
