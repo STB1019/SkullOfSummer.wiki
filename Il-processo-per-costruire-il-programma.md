@@ -1,22 +1,27 @@
 La problematica
 ===============
 
-Partire dal codice sorgente scritto in C ed arrivare ad un programma eseguibile è il processo che viene denominato **il processo di build**. Questo processo, seppur teoricamente lineare, spesso causa problemi durante la compilazione dei programmi. Questo documento ti spiegherà come avviene il **processo di building** e ti spiegherà alcuni comandi del `gcc` che gestiscono quel processo.
+Partire dal codice sorgente scritto in C ed arrivare ad un programma eseguibile è il processo che viene denominato **processo di build**. Questo processo, seppur teoricamente lineare, spesso causa problemi durante la compilazione dei programmi. Questo documento ti spiegherà come avviene il **processo di building** e ti spiegherà alcuni comandi del `gcc` che gestiscono la procedura.
 
 Fasi di compilazione
 ====================
 
 Partire dal codice sorgente scritto in C ed arrivare ad un programma eseguibile è il processo che viene denominato **il processo di build**. Questo processo è suddiviso in varie fase, che elenchiamo:
 
-1. **Preprocessing**: ogni file *.c del codice sorgente viene dato in pasto al *preprocessore* che si occupa di gestire ogni *istruzione del preprocessore* (per esempio #define);
-2. **Compilazione**: il compilatore analizza il codice sorgente .c generato dal preprocessore e ne controlla errori grammaticali, sintattici e semantici e ne genera il codice assembly;
+1. **Preprocessing**: ogni file "*.c" del codice sorgente viene dato in pasto al *preprocessore* che si occupa di gestire ogni *istruzione del preprocessore* (per esempio `#define`);
+2. **Compilazione**: il compilatore analizza il codice sorgente "*.c" generato dal preprocessore e ne controlla errori grammaticali, sintattici e semantici; se va tutto bene genera il codice assembly;
 3. **Assembly**: durante questa fase viene richiamato l'*assembler*, un programma che legge l'output generato dalla compilazione e produce il codice macchina, o *object code*;
-4. **Linking**: tutte le precedenti fasi riguardano **singoli** file sorgente *.c. Spesso però è molto comodo divide le varie funzioni che si scrivono in diversi file (sia per non avere file da 10000000 righe sia per poter organizzare il proprio codice meglio). Se si scrivono più file succederà sicuramente di voler richiamare una funzione di un file da un altro file: per esempio dopo aver scritto la funzione "get_maximum_of_2_numbers" nel file "utility.c" la si vorrà usare nel proprio programma "my_awesome_program.c". Questo significa che il processo di building deve sapere che l'output dell'assembly del file "my_awesome_program" utilizza una funzione chiamata "get_maximum_of_2_numbers" che però non è definita nel file (ricorda le 3 precedenti fasi vengono effettuate **singolarmente** per ogni file .c che scrivi!). Il processo di *linking* effettua questa associazione: fa in modo di inserire nell'eseguibile finale i vari pezzi di codice assembly richiesti in modo che ogni funzione utilizzata dal programma sia definita. Il processo di linking può associare al tuo eseguibile 3 tipi di file:
+4. **Linking**: tutte le precedenti fasi riguardano **singoli** file sorgente *.c. Spesso però è molto comodo divide le varie funzioni che si scrivono in diversi file (sia per non avere file da 10000000 righe sia per poter organizzare il proprio codice meglio). Se si scrivono più file succederà sicuramente di voler richiamare una funzione di un file da un altro file: per esempio dopo aver scritto la funzione "get_maximum_of_2_numbers" nel file "utility.c" la si vorrà usare nel proprio programma "my_awesome_program.c". Questo significa che il processo di building deve sapere che l'output dell'assembly del file "my_awesome_program" utilizza una funzione chiamata "get_maximum_of_2_numbers" che però non è definita nel file (ricorda le 3 precedenti fasi vengono effettuate **singolarmente** per ogni file "*.c" che scrivi!). Il processo di *linking* effettua questa associazione: fa in modo di inserire nell'eseguibile finale i vari pezzi di codice assembly richiesti in modo che ogni funzione utilizzata dal programma sia definita. Il processo di linking può associare al tuo eseguibile 3 tipi di file:
      * machine code;
      * static libraries;
      * dynamic libraries;
 
 Le fasi dalla 1 alla 3 vanno fatte singolarmente per ogni file sorgente mentre la quarta deve essere fatta una volta sola collegante tutti i tuoi file contenenti *object code*.
+
+Translation Unit
+----------------
+
+Una translation unit è il file "*.o" che si ottiene compilando un semplice file "*.c" in cui tutti gli `#include` sono stati preprocessati. Quindi il tuo programma non sarà altro che un'aggregazione di translation unit, tutte unite tra di loro (più librerie dinamiche).
 
 Esempio
 =======
@@ -53,11 +58,66 @@ Ora dobbiamo effettuare il linking:
 
     gcc utility.o my_awesome_program.o -o my_awesome_program
     
-Questo creerà un **eseguibile** chiamato my_awesome_program: fondamentalmente hai richiamato il linker che ha incollato i codici macchina di utility.o e di my_awesome_program.o insieme. In più, implicitamente, ha collegato il tuo codice applicativo con delle *shared libraries* di sistema (la funzione `printf` è definita in una libreria di sistema, la *stdio*) in modo che il tuo eseguibile potesse utilizzare il codice macchina della `printf`. Digitando in linea di comando:
+Questo creerà un **eseguibile** chiamato my_awesome_program: fondamentalmente hai richiamato il linker che ha incollato i codici macchina di "utility.o" e di "my_awesome_program.o" insieme. In più, implicitamente, ha collegato il tuo codice applicativo con delle *shared libraries* di sistema (la funzione `printf` è definita in una libreria di sistema, la *stdio*) in modo che il tuo eseguibile potesse utilizzare il codice macchina della `printf`. Digitando in linea di comando:
 
     ./my_awesome_program
     
 il computer eseguirà il vostro programma, ossia stamperà 4.
+
+Errori subdoli nelle fasi di compilazione
+-----------------------------------------
+
+Una regola **importantissima** è che un elemento (variabile, costante, funzione) può essere dichiarato tutte le volte che vuoi, ma può essere **definito** una volta soltanto. Questo solitamente non crea problemi quando si compila una translation unit, ma genera errori strani quando il compilatore unisce tutte i file "*.o". Per esempio:
+
+     //file utility.h
+     #ifndef UTILITY_H
+     #define UTILITY_H
+     char buffer[300];
+     typedef struct {
+         char* nome;
+         char* cognome;
+         int eta;
+     } foo;
+
+     char* getStringOfFoo(foo f);
+     #endif
+
+    //file utility.c
+    #include "utility.h"
+    #include <string.h>
+    char* getStringOfFoo(foo f) {
+        char* tmp = buffer;
+        strcat(tmp, f.nome);
+        strcat(tmp, " ");
+        strcat(tmp, f.cognome);
+        return tmp;
+    }
+
+    //foo_manager.h
+    #include "utility.h"
+    void handle_foo(foo f);
+
+    //foo_manager.c
+    #include "foo_manager.c"
+    #include <stdio.h>
+    void handle_foo(foo f) {
+         char* fullName = getStringOfFoo(f);
+         FILE* out = fopen(fullName, "w");
+         if (out == NULL) {
+             exit(1);
+         }
+         fprintf(out, "eta di %s è %d\n", fullName, f.eta);
+         fclose(out);
+    }
+
+    //my_awesome_program.c
+    #include "utility.h"
+    #include "foo_manager.h"
+    int main() {
+         foo paolo_rosssi = {"Paolo", "Rossi"};
+         printf("%s\n", getStringOfFoo(paolo_rossi));
+         handle_foo(paolo_rossi);
+    }
 
 Alcune Flag utili
 -----------------
