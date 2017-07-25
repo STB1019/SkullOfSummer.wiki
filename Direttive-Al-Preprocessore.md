@@ -24,7 +24,8 @@ if(MAX(var1,var2)>57)
 
 si incapperebbe in un errore di compilazione.
 
-Come visto le direttive iniziano sempre per "#", inoltre terminano alla prima sequenza "\n" trovata ed è 
+Come visto le direttive iniziano sempre per "#", inoltre terminano alla prima sequenza "\n" trovata anche se è possibile 
+espanderle su più linee mettendo a fine riga un carattere "\"
 
 ### Compilazione condizionale
 
@@ -59,25 +60,39 @@ gli header qui sopra devono essere corretti:
      #define NUMBER 59
     #endif
 
-che è un esempio di quelle che in C sono dette _guardie_
+che è un esempio di quelle che in C sono dette _guardie_, pattern utile per evitare questa condizione di eredità multipla.
 
+# Direttive Pragma
 
+Le direttive #PRAGMA definiscono azioni **specifiche** per il compilatore, come ad esempio
 
-Le direttive #PRAGMA definiscono azioni specifiche per il compilatore, come ad esempio
-startup
-exit
+    #pragma startup __attribute__((constructor)) fun1;
+    #pragma exit __attribute__((constructor)) fun2;
+
+    void fun1();
+    void fun2();
 
 La prima funzione verrà eseguita per prima all'avvio del programma(ad esempio un prompt in caso argv sia null),
 la seconda verrà eseguita prima del termine del programma,ad esempio per assicurare un salvataggio.
 
-la notazione __attribute__((constructor)) è necessaria per compilare con GCC,
+la notazione __attribute__((constructor)) è necessaria per compilare con GCC, ma
 vi sono alcune #PRAGMA supportate su più compilatori(GCC, Clang, Pelles), come
-#PRAGMA once
-che fondamentalmente è una guardia.
-Per altre, come le due sopra, é necessaria una adeguata sintassi.
-Informazioni,uso e sintassi sulle pragma sono rintracciabili nelle documentazioni ufficiali
+    
+    #PRAGMA once
 
-Come già spiegato, il preprocessore opera sul codice sorgente per poi passarlo al compilatore, 
-nel caso di gcc è possibile visualizzare il suo output utilizzando il comando
+che è l'equivalente di una guardia.
+Per altre, come le due sopra, é necessaria una adeguata sintassi rintracciabili nelle documentazioni ufficiali del proprio compilatore.
 
-gcc -E miosorgente.c
+# flag -E
+
+Come già visto nelle altre sezioni della wiki è possibile richiamare il proprio compilatore per visionare l'output del preprocessore: nel caso di gcc
+
+   gcc -E mySource.c
+
+### Fonti
+
+https://www.tutorialspoint.com/cprogramming/c_preprocessors.htm;
+
+https://stackoverflow.com/questions/5904530/how-do-header-and-source-files-in-c-work
+
+https://stackoverflow.com/a/21276389/1887602
