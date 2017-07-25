@@ -138,7 +138,9 @@ Per altre, come le due sopra, é necessaria una adeguata sintassi rintracciabili
 
 Come già visto nelle altre sezioni della wiki è possibile richiamare il proprio compilatore per visionare l'output del preprocessore: nel caso di gcc
 
-    gcc -E mySource.c
+    gcc -E mySource.c >> preprocessorOutput__mySource.c
+
+restituisce il sorgente c che verrà usato in fase di compilazione, con tutte le macro sostituite e gli header inclusi(in dipendenza dagli header aggiunti potrebbe risultare più o meno complicato, si provi a includere <stdio.h>)
 
 ## Fonti
 
