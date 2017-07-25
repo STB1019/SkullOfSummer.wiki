@@ -5,6 +5,31 @@ ausiliario al compilatore che rende la fase di scrittura del codice piu agevole
 ai programmatori. Di fatto si permette di direzionare il compilatore verso il risultato
 desiderato. Sono alla base della macro-programming e si rivelano molto utili, specie
 all'aumentare della complessità, dimensione e dispersione del codice.
+## #include
+Questa è la direttiva fondamentale che permette di includere file header all'interno del vostro sorgente:
+
+    #include <stdio.h>
+    #include <limits.h>
+    #include "myHeader.h"
+
+particolare attenzione ai file header non-predefiniti,magari nella stessa cartella del vostro progetto C.
+I file header sono utilizzati per dichiarare prototipi di funzioni, macro numeriche, logiche o condizionali, 
+allo scopo di rendere più snello il sorgente contenente l'Entry Point, oppure semplicemente per utilizzare
+codice scritto da altri(ad esempio l'enorme libreria libgc).
+Se ogni header file contiene dichiarazioni e prototipi, ad ognuno di essi è associato un sorgente .c che le implementa(e che include il vostro sorgente)
+
+    //file myHeader.h
+    #define Number_Three 3
+    int returnThree();
+
+
+    //file myHeader.c
+    #include "myHeader.h"
+    int returnThree()
+    {
+     return Number_Three;
+    }
+    
 
 ## #define
 
@@ -14,6 +39,10 @@ Sono presenti esempi della direttiva #define nelle altre pagine della wiki, un b
 
 Quando questa direttiva viene richiamata in un sorgente, il preprocessore 
 si occuperà di sostituire il contenuto al nome richiamato.
+Di seguito un esempio di una macro con parametri:
+
+    #define SQUARE(x)((x)*(x))
+
 Di fondamentale importanza l'attenzione all'uso, se si dovesse sostituire
 
     #define MAX(x,y) x>y?x:y;
@@ -29,16 +58,34 @@ si incapperebbe in un errore di compilazione.
 Come visto le direttive iniziano sempre per "#", inoltre terminano alla prima sequenza "\n" trovata anche se è possibile 
 espanderle su più linee mettendo a fine riga un carattere "\"
 
+## #undef
+
+Può presentarsi l'esigenza di eliminare o ridefinire una macro:
+
+    #undef MYMACRO
+    #define MYMACRO 59
+
+Questo esempio autoesplicativo ridefinisce la MYMACRO come 59 
+
 ## Compilazione condizionale
 
 Altri esempi di direttive sono quelle che permettono la compilazione condizionale:
 può infatti presentarsi l'esigenza di compilare il proprio programma sotto determinate condizioni ad esempio la presenza o meno di macro dichiarate o altre dipendenze specifiche.
 #ifndef, #if e le rispettive #else, #elif sono specifiche per questo compito.
 
-ESEMPIO
+    #ifdef(MYMACRO)
+     #undef MYMACRO
+     #define MYMACRO 59
+    #else
+     #define MYMACRO 59
 
 Quando la condizione all'interno della direttiva non si verifica, il preprocessore
 informa il compilatore di saltare il blocco di codice che segue la direttiva fino ad #endif.
+Un'altro esempio per verificare che una macro sia definita usando la direttiva #define è
+
+    #if !defined (MYMACRO)
+     #define MYMACRO "Now I'm Defined!"
+    #endif
 
 ## Guardie
 
