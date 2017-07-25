@@ -29,7 +29,9 @@ Se ogni header file contiene dichiarazioni e prototipi, ad ognuno di essi è ass
     {
      return Number_Three;
     }
-    
+
+Se i concetti di Header e Sorgenti sono diversi agli occhi di un programmatore, non lo sono dal punto di vista del compilatore dato che è una pura convenzione;
+il preprocessore si limita a un copy-paste del contenuto degli header prima della compilazione effettiva.    
 
 ## #define
 
@@ -71,7 +73,7 @@ Questo esempio autoesplicativo ridefinisce la MYMACRO come 59
 
 Altri esempi di direttive sono quelle che permettono la compilazione condizionale:
 può infatti presentarsi l'esigenza di compilare il proprio programma sotto determinate condizioni ad esempio la presenza o meno di macro dichiarate o altre dipendenze specifiche.
-#ifndef, #if e le rispettive #else, #elif sono specifiche per questo compito.
+#ifndef, #if e le rispettive #else, #elif(else if) sono specifiche per questo compito.
 
     #ifdef(MYMACRO)
      #undef MYMACRO
