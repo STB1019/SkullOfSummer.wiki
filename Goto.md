@@ -35,11 +35,25 @@ dipende dal problema implementato).
 
 In generale, come già detto, `se sembra un ciclo while, usa un while...`, tuttavia goto può essere utile anche per implementare costrutti non presenti nativamente in C, come l'esempio sopra oppure il try-catch tanto caro ai programmatori Java. L'esempio sotto mostra la logica di implementazione di un sistema di gestione degli errori nel proprio programma
 
-    if(detectError_X)
-     goto ERROR_X;
-    ...
-    ERROR_X:
-    ...
+    void foo()
+    {
+     if (!doA())
+      goto exit;
+     if (!doB())
+      goto cleanupA;
+     if (!doC())
+      goto cleanupB;
+
+    /* everything has succeeded */
+     return;
+
+     cleanupB:
+      undoB();
+     cleanupA:
+      undoA();
+     exit:
+      return;
+    }
 
 ### Esempi di bad practice
 
