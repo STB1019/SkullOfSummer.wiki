@@ -67,4 +67,16 @@ l'equivalente ciclico dell'esempio sopra è il classico for infinito
 Indipendentemente dalle preferenze del vostro professore(o capo), l'uso di goto o di qualsiasi altra istruzione è strettamente dipendente dai due requisiti fondamentali della programmazione: buon senso e leggibilità a lungo termine.
 Può essere utile scrivere in prima persona programmi di esempio in cui blocchi di codice vengono saltati, oppure ritornano risultati non aspettati, per vedere come effettivamente l'istruzione goto sia più simile a una direttiva al preprocessore che a una "normale" istruzione:
 
+### Fonti
 
+Libro: Kim&King Programmazione C(varie);
+
+Domande da StackOverflow:
+
+https://stackoverflow.com/questions/245742/examples-of-good-gotos-in-c-or-c;  
+
+https://softwareengineering.stackexchange.com/questions/154974/is-this-a-decent-use-case-for-goto-in-c; 
+
+Programmazione Strutturata con goto:
+
+http://sbel.wisc.edu/Courses/ME964/Literature/knuthProgramming1974.pdf;
