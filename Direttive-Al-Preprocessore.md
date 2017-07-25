@@ -32,18 +32,34 @@ Altri esempi di direttive sono quelle che permettono la compilazione condizional
 può infatti presentarsi l'esigenza di compilare il proprio programma sotto determinate condizioni ad esempio la presenza o meno di macro dichiarate o altre dipendenze specifiche.
 #ifndef, #if e le rispettive #else, #elif sono specifiche per questo compito.
 
+ESEMPIO
+
 Quando la condizione all'interno della direttiva non si verifica, il preprocessore
 informa il compilatore di saltare il blocco di codice che segue la direttiva fino ad #endif.
+
 # Guardie
 
-L'esempio qui sotto implementa un concetto detto _guardia_ che permette 
+Un problema di notevole importanza è quello della "eredità multipla":
+Si supponga di definire uno o più header che implementano la stessa macro
 
+    //file myheader.h
+    #define NUMBER 59
 
-sono esempi di guardie.
+    //file anotherHeader.h
+    #define NUMBER 70
 
-Entrambi definiscono la macro NUMBER e la doppia eredità nel sorgente qui sotto genera un
-errore di compilazione. è qui che entrano in gioco le guardie, che verificano (in questo caso
-solo quella) che la macro sia definita univocamente.
+    //file mySource.c
+    #include "myheader.h"
+    #include "anotherHeader.h"
+
+si genera un errore di compilazione dovuto al fatto che la macro NUMBER è stata inclusa due volte.
+gli header qui sopra devono essere corretti:
+
+    #ifndef NUMBER
+     #define NUMBER 59
+    #endif
+
+che è un esempio di quelle che in C sono dette _guardie_
 
 
 
