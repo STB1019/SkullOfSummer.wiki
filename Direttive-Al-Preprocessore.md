@@ -6,6 +6,8 @@ ai programmatori. Di fatto si permette di direzionare il compilatore verso il ri
 desiderato. Sono alla base della macro-programming e si rivelano molto utili, specie
 all'aumentare della complessità, dimensione e dispersione del codice.
 
+# #define
+
 Sono presenti esempi della direttiva #define nelle altre pagine della wiki, un breve ripasso:
 
     #define PROGRAM int main(){ printf("Hello World");}
@@ -14,13 +16,13 @@ Quando questa direttiva viene richiamata in un sorgente, il preprocessore
 si occuperà di sostituire il contenuto al nome richiamato.
 Di fondamentale importanza l'attenzione all'uso, se si dovesse sostituire
 
-#define MAX(x,y) x>y?x:y;
+    #define MAX(x,y) x>y?x:y;
 
 in una condizione if
 
-...
-if(MAX(var1,var2)>57)
-...
+    ...
+    if(MAX(var1,var2)>57)
+    ...
 
 si incapperebbe in un errore di compilazione.
 
