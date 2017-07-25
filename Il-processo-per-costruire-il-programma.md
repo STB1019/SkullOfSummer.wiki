@@ -21,7 +21,7 @@ Le fasi dalla 1 alla 3 vanno fatte singolarmente per ogni file sorgente mentre l
 Translation Unit
 ----------------
 
-Una translation unit è il file "*.o" che si ottiene compilando un semplice file "*.c" in cui tutti gli `#include` sono stati preprocessati. Quindi il tuo programma non sarà altro che un'aggregazione di translation unit, tutte unite tra di loro (più librerie dinamiche).
+Una translation unit è il file "\*.o" che si ottiene compilando un semplice file "\*.c" in cui tutti gli `#include` sono stati preprocessati. Quindi il tuo programma non sarà altro che un'aggregazione di translation unit, tutte unite tra di loro (più librerie dinamiche).
 
 Esempio
 =======
