@@ -67,7 +67,7 @@ il computer eseguirà il vostro programma, ossia stamperà 4.
 Errori subdoli nelle fasi di compilazione
 -----------------------------------------
 
-Una regola **importantissima** è che un elemento (variabile, costante, funzione) può essere dichiarato tutte le volte che vuoi, ma può essere **definito** una volta soltanto. Questo solitamente non crea problemi quando si compila una translation unit, ma genera errori strani quando il compilatore unisce tutte i file "*.o". Per esempio (l'esempio è reperibile [https://github.com/STB1019/SkullOfSummer/tree/master/TranslationUnit](qui) ):
+Una regola **importantissima** è che un elemento (variabile, costante, funzione) può essere dichiarato tutte le volte che vuoi, ma può essere **definito** una volta soltanto. Questo solitamente non crea problemi quando si compila una translation unit, ma genera errori strani quando il compilatore unisce tutte i file "*.o". Per esempio (l'esempio è reperibile [qui](https://github.com/STB1019/SkullOfSummer/tree/master/TranslationUnit) ):
 
      //file utility.h
      #ifndef UTILITY_H
@@ -133,8 +133,8 @@ Alcune Flag utili
 | -c   | Esegue solo fino al processo di assembly      | Una delle flag più usata per modularizzare il tuo codice |
 | -o   | Definisce il nome che l'output di `gcc` dovrà avere | |
 | -L   | Cartelle in cui cercare shared libraries addizionali | |
-| -l   | il *linker name* della shared library che vuoi linkare al tuo codice | Per un comportamento corretto, inserisci questi flag alla fine del comando di compilazione. L'ordine dei comandi è importante |
-| -I   | Cartella in cui sono presenti *header* files addizionali | |
+| -l   | il *linker name* della shared library che vuoi linkare al tuo codice | Per un comportamento corretto, inserisci questi flag alla fine del comando di compilazione. L'**ordine** dei comandi è importante |
+| -I   | Cartella in cui sono presenti *header* files addizionali | Metti qui le cartelle dove si trovano i tuoi header: in questo modo nel codice sorgente non dovrai gestire percorsi relativi negli include! |
 | -D   | Durante il processo di compilazione la costante di preprocessore specificata sarà definita | |
 | -U   | Durante il processo di compilazione la costante di preprocessore specificata non sarà definita | |
 | -g   | Flag usato per gestire il livello di informazioni di debug da aggiungere al tuo *machine code* | |
