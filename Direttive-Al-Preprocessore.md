@@ -12,7 +12,7 @@ Questa è la direttiva fondamentale che permette di includere file header all'in
     #include <limits.h>
     #include "myHeader.h"
 
-particolare attenzione ai file header non-predefiniti,magari nella stessa cartella del vostro progetto C.
+particolare attenzione ai file header non-predefiniti, magari nella stessa cartella del vostro progetto C.
 I file header sono utilizzati per dichiarare prototipi di funzioni, macro numeriche, logiche o condizionali, 
 allo scopo di rendere più snello il sorgente contenente l'Entry Point, oppure semplicemente per utilizzare
 codice scritto da altri(ad esempio l'enorme libreria libgc).
@@ -67,13 +67,13 @@ Può presentarsi l'esigenza di eliminare o ridefinire una macro:
     #undef MYMACRO
     #define MYMACRO 59
 
-Questo esempio autoesplicativo ridefinisce la MYMACRO come 59 
+Questo esempio autoesplicativo ridefinisce la `MYMACRO` come 59 
 
 ## Compilazione condizionale
 
 Altri esempi di direttive sono quelle che permettono la compilazione condizionale:
 può infatti presentarsi l'esigenza di compilare il proprio programma sotto determinate condizioni ad esempio la presenza o meno di macro dichiarate o altre dipendenze specifiche.
-#ifndef, #if e le rispettive #else, #elif(else if) sono specifiche per questo compito.
+`#ifndef`, `#if` e le rispettive `#else`, `#elif` (else if) sono specifiche per questo compito.
 
     #ifdef(MYMACRO)
      #undef MYMACRO
@@ -82,8 +82,8 @@ può infatti presentarsi l'esigenza di compilare il proprio programma sotto dete
      #define MYMACRO 59
 
 Quando la condizione all'interno della direttiva non si verifica, il preprocessore
-informa il compilatore di saltare il blocco di codice che segue la direttiva fino ad #endif.
-Un'altro esempio per verificare che una macro sia definita usando la direttiva #define è
+informa il compilatore di saltare il blocco di codice che segue la direttiva fino ad `#endif`.
+Un'altro esempio per verificare che una macro sia definita usando la direttiva `#define` è
 
     #if !defined (MYMACRO)
      #define MYMACRO "Now I'm Defined!"
