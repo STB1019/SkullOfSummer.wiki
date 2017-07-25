@@ -12,6 +12,7 @@ Cmake è un programma che, dato in ingresso file chiamati "CMakeLists.txt", perm
 Esempio
 =======
 
+Quello che andremo a vedere non è una teoria su come funziona CMake, ma è un piccolissimo esempio che vi permette di poter compilare agilmente programmi C la cui compilazione è abbastanza normale.
 Dato la cartella "MyAwesomeProject", strutturala nel seguente modo:
 
     MyAwesomeProject
@@ -26,6 +27,8 @@ Il "CMakeLists.txt" alpha è il file che devi richiamare con `cmake`. E' essenzi
 
     cd build
     cmake ..
+    make
+    make clean
     make
     sudo make install
 
@@ -102,6 +105,8 @@ Notare che nel procedimento non abbiamo espresso esplicitamente come è stato cr
 1. per ogni file in ${SOURCES}, `gcc -c <singolo_file.c> -o <singolo_file.o> -I<headers in include_directories>`
 2. linking in un unico oggetto finale (libreria o eseguibile): `gcc <tutti i file .o> -L<path dove prendere le librerie> -l<librerie che hai richiesto>`
 
+Un esempio funzionante è disponibile [qui](https://github.com/STB1019/SkullOfSummer/tree/master/CMake).
+Una nota **molto importante**: `cmake` analizza i codici sorgenti presenti in "src/c" e in "src/include" solo quando viene eseguito `cmake ..`, non quando viene eseguito `make`: perciò ogni volta che aggiungete un nuovo file (sia "\*.c" che "\*.h") dovrete rieseguire anche `cmake ..` nella cartella `build`!
 
 Riferimenti
 ===========
