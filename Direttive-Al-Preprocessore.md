@@ -6,7 +6,7 @@ ai programmatori. Di fatto si permette di direzionare il compilatore verso il ri
 desiderato. Sono alla base della macro-programming e si rivelano molto utili, specie
 all'aumentare della complessità, dimensione e dispersione del codice.
 
-# #define
+## #define
 
 Sono presenti esempi della direttiva #define nelle altre pagine della wiki, un breve ripasso:
 
@@ -29,7 +29,7 @@ si incapperebbe in un errore di compilazione.
 Come visto le direttive iniziano sempre per "#", inoltre terminano alla prima sequenza "\n" trovata anche se è possibile 
 espanderle su più linee mettendo a fine riga un carattere "\"
 
-### Compilazione condizionale
+## Compilazione condizionale
 
 Altri esempi di direttive sono quelle che permettono la compilazione condizionale:
 può infatti presentarsi l'esigenza di compilare il proprio programma sotto determinate condizioni ad esempio la presenza o meno di macro dichiarate o altre dipendenze specifiche.
@@ -40,7 +40,7 @@ ESEMPIO
 Quando la condizione all'interno della direttiva non si verifica, il preprocessore
 informa il compilatore di saltare il blocco di codice che segue la direttiva fino ad #endif.
 
-# Guardie
+## Guardie
 
 Un problema di notevole importanza è quello della "eredità multipla":
 Si supponga di definire uno o più header che implementano la stessa macro
@@ -64,7 +64,7 @@ gli header qui sopra devono essere corretti:
 
 che è un esempio di quelle che in C sono dette _guardie_, pattern utile per evitare questa condizione di eredità multipla.
 
-# Direttive Pragma
+## Direttive Pragma
 
 Le direttive #PRAGMA definiscono azioni **specifiche** per il compilatore, come ad esempio
 
@@ -85,13 +85,13 @@ vi sono alcune #PRAGMA supportate su più compilatori(GCC, Clang, Pelles), come
 che è l'equivalente di una guardia.
 Per altre, come le due sopra, é necessaria una adeguata sintassi rintracciabili nelle documentazioni ufficiali del proprio compilatore.
 
-# flag -E
+## flag -E
 
 Come già visto nelle altre sezioni della wiki è possibile richiamare il proprio compilatore per visionare l'output del preprocessore: nel caso di gcc
 
     gcc -E mySource.c
 
-### Fonti
+## Fonti
 
 https://www.tutorialspoint.com/cprogramming/c_preprocessors.htm;
 
