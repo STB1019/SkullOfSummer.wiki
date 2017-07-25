@@ -188,7 +188,7 @@ In C è possibile **dichiarare** e **definire** delle variabili/funzioni/tipi. E
 
 ![CModularity](https://drive.google.com/open?id=0B08qp_l_qfFDcW5ITjhIRlpJV1k)
 
-Un requisito per compilare seguendo la procedura apena citata è che ogni file ".c" sia compilabile separatamente. Tuttavia ciò è impossibile nel caso appena citato (per compilare A serve Be viceversa!). L'idea è quella di creare i cosidetti **header file**.
+Un requisito per compilare seguendo la procedura appena citata è che ogni file ".c" sia compilabile separatamente. Tuttavia ciò è impossibile nel caso appena citato (per compilare A serve B e viceversa!). L'idea è quella di creare i cosidetti **header file**.
 
  * Negli header file si mettono tutte le *dichiarazioni* di variabili/funzioni/tipi, oltre che guardiati;
  * Nei codici sorgenti invece si mettono tutte le *definizioni* di variabili/funzioni/tipi.
@@ -222,15 +222,15 @@ Ad ogni file header è accoppiato il codice sorgente "a.c", che lo include:
 
 Dividere ogni modulo in questo modo ti permette di essere estremamente flessibile:
 
- * Se ho bisogno di una funzionalità di un modulo, basta che lo importi nel mio codice sorgente;
- * Se ho bisogno di una funzionalità di un modulo nel mio header file, basta che lo importi;
+ * Se ho bisogno di una funzionalità di un modulo in un file sorgente, basta che importi il suo header;;
+ * Se ho bisogno di una funzionalità di un modulo in un header file, basta che importi il suo header;
  * Posso importare tutti gli header file che voglio, quante volte voglio: verrà incluso una volta soltanto grazie alle guardie: questo mi consente di eseguire solo una dichiarazione;
 
 Le effettive definizioni delle variabili e delle funzioni verranno poi trovare in fase di linking tra i vari file "a.o", "b.o", "c.o".
 
 ### Esempio ###
 
-Disponibile presso [qui](https://github.com/STB1019/SkullOfSummer/tree/master/Modularity)
+Disponibile [qui](https://github.com/STB1019/SkullOfSummer/tree/master/Modularity)
 
 Link Utili
 ==========
