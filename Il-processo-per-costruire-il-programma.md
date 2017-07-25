@@ -8,10 +8,10 @@ Fasi di compilazione
 
 Partire dal codice sorgente scritto in C ed arrivare ad un programma eseguibile è il processo che viene denominato **il processo di build**. Questo processo è suddiviso in varie fase, che elenchiamo:
 
-1. **Preprocessing**: ogni file "*.c" del codice sorgente viene dato in pasto al *preprocessore* che si occupa di gestire ogni *istruzione del preprocessore* (per esempio `#define`);
-2. **Compilazione**: il compilatore analizza il codice sorgente "*.c" generato dal preprocessore e ne controlla errori grammaticali, sintattici e semantici; se va tutto bene genera il codice assembly;
+1. **Preprocessing**: ogni file "\*.c" del codice sorgente viene dato in pasto al *preprocessore* che si occupa di gestire ogni *istruzione del preprocessore* (per esempio `#define`);
+2. **Compilazione**: il compilatore analizza il codice sorgente "\*.c" generato dal preprocessore e ne controlla errori grammaticali, sintattici e semantici; se va tutto bene genera il codice assembly;
 3. **Assembly**: durante questa fase viene richiamato l'*assembler*, un programma che legge l'output generato dalla compilazione e produce il codice macchina, o *object code*;
-4. **Linking**: tutte le precedenti fasi riguardano **singoli** file sorgente "\*.c". Spesso però è molto comodo divide le varie funzioni che si scrivono in diversi file (sia per non avere file da 10000000 righe sia per poter organizzare il proprio codice meglio). Se si scrivono più file succederà sicuramente di voler richiamare una funzione di un file da un altro file: per esempio dopo aver scritto la funzione "get_maximum_of_2_numbers" nel file "utility.c" la si vorrà usare nel proprio programma "my_awesome_program.c". Questo significa che il processo di building deve sapere che l'output dell'assembly del file "my_awesome_program" utilizza una funzione chiamata "get_maximum_of_2_numbers" che però non è definita nel file (ricorda le 3 precedenti fasi vengono effettuate **singolarmente** per ogni file "*.c" che scrivi!). Il processo di *linking* effettua questa associazione: fa in modo di inserire nell'eseguibile finale i vari pezzi di codice assembly richiesti in modo che ogni funzione utilizzata dal programma sia definita. Il processo di linking può associare al tuo eseguibile 3 tipi di file:
+4. **Linking**: tutte le precedenti fasi riguardano **singoli** file sorgente "\*.c". Spesso però è molto comodo divide le varie funzioni che si scrivono in diversi file (sia per non avere file da 10000000 righe sia per poter organizzare il proprio codice meglio). Se si scrivono più file succederà sicuramente di voler richiamare una funzione di un file da un altro file: per esempio dopo aver scritto la funzione "get_maximum_of_2_numbers" nel file "utility.c" la si vorrà usare nel proprio programma "my_awesome_program.c". Questo significa che il processo di building deve sapere che l'output dell'assembly del file "my_awesome_program" utilizza una funzione chiamata "get_maximum_of_2_numbers" che però non è definita nel file (ricorda le 3 precedenti fasi vengono effettuate **singolarmente** per ogni file "\*.c" che scrivi!). Il processo di *linking* effettua questa associazione: fa in modo di inserire nell'eseguibile finale i vari pezzi di codice assembly richiesti in modo che ogni funzione utilizzata dal programma sia definita. Il processo di linking può associare al tuo eseguibile 3 tipi di file:
      * machine code;
      * static libraries;
      * dynamic libraries;
@@ -50,7 +50,7 @@ Ora, eseguiamo le prime 3 fasi per il file "utility.c". Da linea di comando:
     gcc -c utility.c
     #il compilatore ha creato il file utility.o
     
-I file contenenti *object code* hanno solitamente estensione "*.o". Facciamo la stessa cosa con "my_awesome_program.c":
+I file contenenti *object code* hanno solitamente estensione "\*.o". Facciamo la stessa cosa con "my_awesome_program.c":
 
     gcc -c my_awesome_program.c
 
@@ -67,7 +67,7 @@ il computer eseguirà il vostro programma, ossia stamperà 4.
 Errori subdoli nelle fasi di compilazione
 -----------------------------------------
 
-Una regola **importantissima** è che un elemento (variabile, costante, funzione) può essere dichiarato tutte le volte che vuoi, ma può essere **definito** una volta soltanto. Questo solitamente non crea problemi quando si compila una translation unit, ma genera errori strani quando il compilatore unisce tutte i file "*.o". Per esempio (l'esempio è reperibile [qui](https://github.com/STB1019/SkullOfSummer/tree/master/TranslationUnit) ):
+Una regola **importantissima** è che un elemento (variabile, costante, funzione) può essere dichiarato tutte le volte che vuoi, ma può essere **definito** una volta soltanto. Questo solitamente non crea problemi quando si compila una translation unit, ma genera errori strani quando il compilatore unisce tutte i file "\*.o". Per esempio (l'esempio è reperibile [qui](https://github.com/STB1019/SkullOfSummer/tree/master/TranslationUnit) ):
 
      //file utility.h
      #ifndef UTILITY_H
@@ -119,8 +119,8 @@ Una regola **importantissima** è che un elemento (variabile, costante, funzione
          handle_foo(paolo_rossi);
     }
 
-non compilerà affatto! Perché? Sembra che sia tutto fatto bene, ma quando si mettono insieme tutte le translation unit (ovvero i "*.c") il compilatore si lamenterà che la variabile `buffer` è definita più volte. 
-La motivazione è che l'header `utility.h` è stato copia-incollato in tutti i file "*.c": ognuno di essi quindi avrà definito una sua propria variabile `buffer`. Tutto va bene finché le translation unit stanno da sole, ma non appena vengono unite insieme il compilatore si trova ad avere 3 variabili chiamate `buffer` allocate in memoria diverse!
+non compilerà affatto! Perché? Sembra che sia tutto fatto bene, ma quando si mettono insieme tutte le translation unit (ovvero i "\*.c") il compilatore si lamenterà che la variabile `buffer` è definita più volte. 
+La motivazione è che l'header `utility.h` è stato copia-incollato in tutti i file "\*.c": ognuno di essi quindi avrà definito una sua propria variabile `buffer`. Tutto va bene finché le translation unit stanno da sole, ma non appena vengono unite insieme il compilatore si trova ad avere 3 variabili chiamate `buffer` allocate in memoria diverse!
 Da questo puoi capire un'importante regola: **tutte le definizioni vanno messe nei .c mentre tutte le dichiarazione negli header**: tanto puoi dichiarare tutte le volte che vuoi!
 
 Alcune Flag utili
