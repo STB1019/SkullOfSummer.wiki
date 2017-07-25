@@ -67,7 +67,7 @@ il computer eseguirà il vostro programma, ossia stamperà 4.
 Errori subdoli nelle fasi di compilazione
 -----------------------------------------
 
-Una regola **importantissima** è che un elemento (variabile, costante, funzione) può essere dichiarato tutte le volte che vuoi, ma può essere **definito** una volta soltanto. Questo solitamente non crea problemi quando si compila una translation unit, ma genera errori strani quando il compilatore unisce tutte i file "*.o". Per esempio:
+Una regola **importantissima** è che un elemento (variabile, costante, funzione) può essere dichiarato tutte le volte che vuoi, ma può essere **definito** una volta soltanto. Questo solitamente non crea problemi quando si compila una translation unit, ma genera errori strani quando il compilatore unisce tutte i file "*.o". Per esempio (l'esempio è reperibile [https://github.com/STB1019/SkullOfSummer/tree/master/TranslationUnit](qui) ):
 
      //file utility.h
      #ifndef UTILITY_H
@@ -118,6 +118,10 @@ Una regola **importantissima** è che un elemento (variabile, costante, funzione
          printf("%s\n", getStringOfFoo(paolo_rossi));
          handle_foo(paolo_rossi);
     }
+
+non compilerà affatto! Perché? Sembra che sia tutto fatto bene, ma quando si mettono insieme tutte le translation unit (ovvero i "*.c") il compilatore si lamenterà che la variabile `buffer` è definita più volte. 
+La motivazione è che l'header `utility.h` è stato copia-incollato in tutti i file "*.c": ognuno di essi quindi avrà definito una sua propria variabile `buffer`. Tutto va bene finché le translation unit stanno da sole, ma non appena vengono unite insieme il compilatore si trova ad avere 3 variabili chiamate `buffer` allocate in memoria diverse!
+Da questo puoi capire un'importante regola: **tutte le definizioni vanno messe nei .c mentre tutte le dichiarazione negli header**: tanto puoi dichiarare tutte le volte che vuoi!
 
 Alcune Flag utili
 -----------------
