@@ -49,6 +49,15 @@ endif(NOT CMAKE_BUILD_TYPE)
 
 add_definitions(-Wfatal-errors) #per aggiungere delle flag di compilazione
 
+# aggiunta del comando per disinstallare
+add_custom_target(uninstall
+    COMMAND xargs rm < install_manifest.txt
+    WORKING_DIRECTORY "${CMAKE_BINARY_DIR}" 
+    DEPENDS "${CMAKE_BINARY_DIR}/install_manifest.txt"
+    COMMENT "Removes everything installed by sudo make install"
+    VERBATIM
+)
+
 add_subdirectory(src/c) #per creare il Makefile serve andare a vedere il file CMakeLists.txt contenuto nella cartella src/c
 ```
 
@@ -61,14 +70,16 @@ file(GLOB SOURCES "*.c")
 #faccio la stessa cosa con gli header
 file(GLOB HEADERS "../include/*.h")
 
-#elenco delle librerie da linkare per poter completare la fase di linking correttamente
-target_link_libraries(${PROJECT_NAME} "m" "my_awesome_lib" "libgc")
+
 
 #ne devi attivare o una o l'altra! ${SOURCES} è la variabile creata poco fa
 #questa funzione dice che il make deve creare una shared library (*.so)
 add_library(${PROJECT_NAME} SHARED ${SOURCES})
 #se attiva questa funzione dice che il make deve creare un'eseguibile
 #add_executable(${PROJECT_NAME} ${SOURCES})
+
+#elenco delle librerie da linkare per poter completare la fase di linking correttamente
+target_link_libraries(${PROJECT_NAME} "m" "my_awesome_lib" "libgc")
 
 #settiamo qualche informazione su come vogliamo creare il nostro oggetto (o la shared library o l'eseguibile)
 set_target_properties(${PROJECT_NAME}
@@ -96,4 +107,5 @@ Riferimenti
 ===========
 
 * tutorial base di CMake: http://derekmolloy.ie/hello-world-introductions-to-cmake/;
+* uninstall in CMake: https://stackoverflow.com/a/41471920/1887602;
 * documentazione relativa a ARCHIVE_OUTPUT_DIRECTORY: https://cmake.org/cmake/help/v3.0/prop_tgt/ARCHIVE_OUTPUT_DIRECTORY.html
