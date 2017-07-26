@@ -23,8 +23,6 @@ Tutto ciò che serve per usare valgrind è una singola riga di comando struttura
 
 _Non verranno presentate tutte le opzioni disponibili, ma solo alcune: per un elenco completo prova `valgrind --help`_
 
-> **Mantra Valgrind**: Valgrind ha sempre ragione. _cit._
-
 ## HelloWorld
 
 Vediamo insieme un set di risultati dati dalla valutazione di valgrind del **file compilato** del nostro programma.
@@ -582,5 +580,7 @@ Memcheck si occupa di individuare gli errori relativi alla memoria, tematica com
 * Sovrascrivere i puntatori `src` e `dst` in funzioni come `memcpy`.
 * Fornire un valore equivoco (negativo ad esempio) al valore per dimensionare la funzione di allocazione memoria.
 * Perdite di memoria
+
+> **Mantra Memchek**: Memchek ha sempre ragione. _cit._
 
 Memcheck fornisce anche il profilo della memoria per l'Execution Trees, aggiungendo l'opzione `--xtree-memory` ed il comando `xtmemory`.
