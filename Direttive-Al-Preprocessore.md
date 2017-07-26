@@ -145,6 +145,64 @@ Come già visto nelle altre sezioni della wiki è possibile richiamare il propri
 
 restituisce il sorgente c che verrà usato in fase di compilazione, con tutte le macro sostituite e gli header inclusi(in dipendenza dagli header aggiunti potrebbe risultare più o meno complicato, si provi a includere `<stdio.h>`)
 
+Di seguito un semplice esempio completo:
+
+    //file header.h
+    #ifndef number    
+    #define number 23
+    int returnThree();
+
+
+    //file headerImplementation.c
+    #include "header.h"
+    int returnThree(){return 3;}
+
+    //file aSimpleProgram.c
+    #include "header.h"
+    void main(){return number+returnThree();}
+
+il comando da eseguire è
+
+    gcc -E aSimpleProgram.c headerImplementation.c
+
+e l'output sarà
+
+    # 1 "aSimpleProgram.c"
+    # 1 "<built-in>"
+    # 1 "<command-line>"
+    # 31 "<command-line>"
+    # 1 "/usr/include/stdc-predef.h" 1 3 4
+    # 32 "<command-line>" 2
+    # 1 "aSimpleProgram.c"
+    # 1 "header.h" 1
+    
+    
+    int returnThree();
+    # 2 "aSimpleProgram.c" 2
+    
+    void main()
+    {
+     return 23 +returnThree();
+    }
+    # 1 "headerImplementation.c"
+    # 1 "<built-in>"
+    # 1 "<command-line>"
+    # 31 "<command-line>"
+    # 1 "/usr/include/stdc-predef.h" 1 3 4
+    # 32 "<command-line>" 2
+    # 1 "headerImplementation.c"
+    # 1 "header.h" 1
+
+
+    int returnThree();
+    # 2 "headerImplementation.c" 2
+
+    int returnThree()
+    {
+     return 3;
+    }
+
+Come esercizio, provate a leggere l'output del preprocessore del classico programma helloWorld.
 ## Fonti
 
 https://www.tutorialspoint.com/cprogramming/c_preprocessors.htm;
