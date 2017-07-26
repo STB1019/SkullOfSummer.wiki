@@ -67,6 +67,7 @@ Lanciando il comando `valgrind ./helloworld` otteniamo
 * Il numero ad inizio riga indica il `PID` del processo. Utile in caso rimanesse "appeso" nella nostra macchina (specie se su server).
 * Senza alcuna specifica, Valgrind ha lanciato il tool **MemCheck** al fine di individuare inconsistenze relative alla memoria, dato che è il tool di default per Valgrind. Al più si può specificarne l'uso con l'opzione `--tool=memcheck`, in caso di combinazioni particolari.
 * È presente l'output del programma (in questo caso non è presente il `PID` del processo)
+* 
 
 ## Unintialized Value 
 
