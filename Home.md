@@ -22,7 +22,9 @@ Summary
 12. [Macro programming: sfruttare il preprocessore al massimo](https://github.com/STB1019/SkullOfSummer/wiki/Macro-Programming);
 13. [Un esempio di utility di log](https://github.com/STB1019/SkullOfSummer/wiki/Un-esempio-di-utility-di-log);
 14. [Un piccolissimo esempio con CMake](https://github.com/STB1019/SkullOfSummer/wiki/CMake:-un-esempio-piccolissimo);
-15. [Basi e criteri per ottimizzazione semiautomaticamente il codice](https://github.com/STB1019/SkullOfSummer/wiki/Ottimizzazioni);
+15. [Comunicazione client-server]();
+16. [Static e dynamic linking: static && shared libraries]();
+17. [Basi e criteri per ottimizzazione semiautomaticamente il codice](https://github.com/STB1019/SkullOfSummer/wiki/Ottimizzazioni);
 
 
 
