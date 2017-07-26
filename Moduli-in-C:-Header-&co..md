@@ -1,10 +1,38 @@
 > **fonte** [c-modules](http://www.icosaedro.it/c-modules.html)
 
-In progetti complessi, dove occorre implementare diverse funzionalità per poter offrire un set specifico di servizi, risulta comodo suddividere in più file l'intero programma. Tali suddivisioni prendono il nome di _Moduli_, del tutto indipendenti gli uni dagli altri.
+In progetti complessi, dove occorre implementare diverse funzionalità per poter offrire un set specifico di servizi, risulta comodo suddividere in più file l'intero programma. Tali suddivisioni prendono il nome di _moduli_; ogni modulo rappresenta una funzionalità ed le funzionalità devono essere del tutto indipendenti dalle altre.
 
-Ciascun modulo è dodato di una interfaccia definita dal file `header.h` ed un ulteriore file `module.c` (_da ora in poi rispettivamente header e body,ndr_). L'header ha il compito di dichiarare variabili e metodi utilizzati nel body (con opportune convenzioni). 
+Ciascun modulo è dotato di un'interfaccia definita dal file `header.h` ed un ulteriore file `module.c` (_da ora in poi rispettivamente header e body,ndr_). L'header ha il compito di dichiarare variabili e funzioni utilizzati nel body (con opportune convenzioni). 
 
-All'header spetta il compito di rendere accessibile a chiunque ne faccia richiesta, un determinato set di funzioni (non-static), dichiarandone il prototipo. Le variabili del modulo vengono dichiarate nell'header ed esplicitate nel body (se sono strutturate). Invece, le costanti sono dichiarate in toto all'interno dell'header.
+All'header spetta il compito di rendere accessibile a chiunque ne faccia richiesta, un determinato set di funzioni (non-static), dichiarandone il prototipo. L'header può anche esporre delle variabili del modulo che vengono poi definite esplicitate nel body. Invece, le costanti pubbliche sono dichiarate in toto all'interno dell'header.
+
+## Dove mettere le cose ##
+
+Nell'header devono essere messe tutte le **dichiarazioni** di variabili e funzioni.
+Nello specifico vanno inseriti nell'header:
+
+* le guardie: gli header sono copiati-incollati dal preprocessore in molte "\*.c", quindi è utile un sistema per evitare di inserire nello stesso file "\*.c" lo stesso header più volte;
+* le dichiarazioni di funzioni pubbliche: tutte le funzioni che vuoi che il tuo modulo offra al mondo (quindi funzioni "pubbliche") devono avere il loro prototipo nell'header;
+* le dichiarazioni di variabili di modulo **con extern**: se il tuo modulo fornisce una variabile al mondo (per esempio `stdio.h` offre le variabili `stdout`, `stdin` e `stderr`) allora nell'header devono essere presenti. Tuttavia è necessario dichiararle con la reserved word `extern`;
+* le definizioni di macro utili all'esterno: per esempio se il tuo modulo gestisce buffer di una certa dimensione massima, una macro che potrebbe essere definita con `#define` nell'header è la dimensione massima (per esempio `#define MAX_SIZE 100`);
+* typedef di `struct`, `enum`, `union`: nel caso in cui è ammissibile che un programmatore esterno, nell'usare il tuo modulo, abbia necessità di creare variabili di quel tipo. Per esempio se pensi che un programmatore esterno dovrà dichiarare variabili di tipo `foo` dove:
+
+
+        typedef struct foo {
+            int a;
+            unsigned long b;
+        } foo;
+
+    allora devi mettere la definizione di `foo` nell'header;
+
+Viceversa nel body:
+
+* tutte le **definizioni** delle funzioni che hai definito nel header, **senza static**;
+* tutte le **definizioni** di funzioni "private" che il tuo modulo ha bisogno per fare il suo lavoro, definita **con static**: queste funzioni saranno visibili solo dal modulo stesso e nessun altro;
+* tutte le **definizioni** di variabili globali di modulo private, marcate con **static**;
+* tutte le **definizioni** delle variabili dichiarate con **extern** nell'header;
+* eventuali MACRO che il tuo modulo usa: le macro qui definite saranno visibili ed usabili solo dal modulo stesso;
+* tutte le **definizioni** di tipi (`struct`, `enum`, `union`) che userai solo all'interno del body;
 
 ## Es. interfaccia modulo
 
@@ -79,7 +107,7 @@ Estremamente utile per spiegare le funzionalità del modulo, ma ancor di più pe
      ...
     #endif
 
-Non è dato sapere quante volte un modulo venga chiamato all'interno dello stesso programma. Pertanto, è bene assicurarsi che vi sia una sola dichiarazione di variabili e prototipi.
+Non è dato sapere quante volte un header venga incluso all'interno dello stesso programma. Siccome nel modulo sono a volte definiti anche dei typedef (di cui è ammessa al più una dichiarazione per translation unit), è bene assicurarsi che uno stesso header venga incluso al più una volta in una singola translation unit.
 
 ### Header di terze parti
 
@@ -101,11 +129,24 @@ Talvolta è necessario inserire librerie (o solo alcuni loro moduli) di sistema,
     #undef module1_IMPORT
     #undef EXTERN
 
-Nell'implementazione del body (il file `*.c` avente lo stesso nome dell'header,ndr), viene definita la macro `module1_IMPORT` prima di includere il proprio header file. Così facendo, la macro `EXTERN` sarà "vuota" e tutte le variabili e funzioni pubbliche saranno accessibili tramite la sola inclusione dell'header nel proprio progetto.
+La macro EXTERN è stata introdotta per evitare di riscrivere la dichiarazione e la definizione della variabili di modulo: in questo modo si possono evitare errori di copia-incolla dei protototipi.
+L'idea è che la macro `module1_IMPORT` sia definita soltanto nell'implementazione del modulo. Se ipotizziamo che nell'header ci sia:
+
+    EXTERN int foo;
+
+L'implementazione quindi vedrà solo:
+
+    int foo;
+
+Ossia una **definizione** della variabile. Viceversa un altro codice sorgente "\*.c" non avrà definito la macro `module1_IMPORT` e quindi vedrà la riga di `foo` così fatta:
+
+    extern int foo;
 
 Pertanto utilizzando solamente l'header, e supponendo che non venga definita la macro prima dell'inclusione stessa dell'header, le variabili e funzioni pubbliche avranno l'attributo `extern`; pertanto la loro definizione sarà collocata altrove (ed è compito del linker indicare quest'ultima posizione).
 
 `extern` permette di separare la dichiarazione dalla definizione di una variabile. Per le funzioni, invece, il prototipo è la dichiarazione della stessa, mentre la sua definizione è l'implementazione del corpo della funzione. 
+
+#### La reserved word extern ####
 
 > **extern** *type_var* *name_var*;
 
@@ -116,10 +157,14 @@ L'attributo `extern` permette di dichiarare una variabile, tale per cui il compi
 
 _Ovviamente, se durante la fase di linking (dopo il compilatore) non dovesse esserci nessuna area di memoria allocata per la dichiarazione, spetterà al linker sollevare l'eccezione._
 
-Per le funzioni, la loro dichiarazione (con il corrispettivo prototipo) non beneficia dell'uso dell'`extern` perché implicito. 
+Per le funzioni, la loro dichiarazione (con il corrispettivo prototipo) non beneficia dell'uso dell'`extern` perché tale reserved word è implicita nel prototipo.
 
 > Ricordati che è possibile avere più dichiarazioni (di variabili) e prototipi di funzione, ma sempre una ed una sola loro definizione. 
 
+Un buon modo di vedere la reserved word *extern per le variabili* è:
+
+* scrivere `int foo;` è come dire al compilatore: "Sappi che ora devi allocare un numero sufficiente di byte in memoria tale da contenere un `int` e che questa nuova area di memoria allocata avrà come nome "foo";
+* scrivere `extern int foo;` è come dire al compilatore: "Sappi che, da qualche parte, esiste qualcuno (file "\*.c", translation unit) che **definisce** una variabile chiamata `foo`: io qui non la definisco, la uso soltanto, ma so che qualcun altro la definirà per me!";
 
 ## Bon-ton dell'Header
 
