@@ -172,6 +172,8 @@ Durante l'implementazione, non è sempre facile mantenere uno stile corretto e c
 
 * __Un header, un modulo__ Solo così è possibile mantenere l'indipendenza tra i moduli. Pertanto ogni modulo deve implementare una singola funzionalità del sistema.
 
+* __`static` è la prima opzione__ Le variabili "private", non accessibili al di fuori del modulo devono implementare l'attributo `static` **nel body** (il file `*.c`) e non **nell'header**. 
+
 * __Prototipi di funzioni pubbliche__ Come in altri linguaggi, è buona norma adottare una nomenclatura completa (ma prolissa), per le funzioni pubbliche (ovvero quelle prive dell'attributo `static`). _Ad es. nel file header io.h, potrebbe aver protipi come `io_build()`,`io_cast_integer()`,`io_display_refresh()` o`io_pointer_reader()`, etc._
 
 * __Black Box__ Non devono esistere riferimenti ad altri moduli impliciti; il solo ed unico modo per recuperare funzioni di altri moduli è attraverso l'inclusione del rispettivo file header.
@@ -181,11 +183,9 @@ Durante l'implementazione, non è sempre facile mantenere uno stile corretto e c
   * La funzione è privata
   * La funzione rende più snello e facile da leggere il codice
 
-* __`extern` è l'ultima scelta__ Se fosse necessario utilizzare l'attributo `extern` per rendere accessibile una variabile al di fuori del suo modulo, _potrebbe implicare una progettazione non ottimale_. 
+* __`extern` con cautela__ Prima di considerare l'uso dell'attributo `extern` conviene rivedere se la progettazione del software è corretta (specie se siamo programmatori inesperti, ndr). L'attributo `extern` risulta estremamente comodo per rendere rendere le variabili del modulo (dichiarate nell'header), fruibili all'esterno.
 
 > **Commento** Come Studenti, riteniamo di riflettere attentamente prima di utilizzare `extern` _a cuor leggero_ al fine di aumentare la qualità di progettazione del software. Uno dei casi in cui è opportuno utilizzare tale attributo, sia dovuto all'inclusione di moduli il cui stesso inserimento nel programma in progettazione, potrebbe comportare malfunzionamenti e/o problematiche di compatibilità (o permessi) specifici.
-
-* __`static` è la prima opzione__ Le variabili "private", non accessibili al di fuori del modulo devono implementare l'attributo `static` **nel body** (il file `*.c`) e non **nell'header**. 
 
 * _Dati strutturati_ L'header deve contenere solo il riferimento alla struttura, senza che vi sia alcuna specifica di questa. Pertanto non vi sarà mai `struct { .. } asd;`, lasciando che la specifica sia data in input da terzi. Piuttosto, nell'header sarà opportuno inserire un suo sinonimo `typedef struct foo mod_k_tipo`, rispettando la convenzione di indicare l'appartenenza. _Nel caso di enum, per il medesimo principio delle funzioni di supporto, si suggerisce di dichiarare direttamente nell'header, anziché demandare a terzi._
 
