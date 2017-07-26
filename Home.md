@@ -11,9 +11,12 @@ Summary
 6. [Utilizzi del Typedef](https://github.com/STB1019/SkullOfSummer/wiki/Typedef);
 7. [Goto: tra verità e menzogne](https://github.com/STB1019/SkullOfSummer/wiki/Goto);
 8. [Volatile: per quando si lavora con hardware o in multithread](https://github.com/STB1019/SkullOfSummer/wiki/Volatile);
-9. [Intercettare le memory leaks: Valgrind](https://github.com/STB1019/SkullOfSummer/wiki/Valgrind);
-10. [Modularità in C: header & company](https://github.com/STB1019/SkullOfSummer/wiki/Moduli-in-C:-Header-&co.);
-11. [Un esempio di modulo: una lista generica](https://github.com/STB1019/SkullOfSummer/wiki/Un-esempio-di-modulo:-una-lista-generica);
+9. [Modularità in C: header & company](https://github.com/STB1019/SkullOfSummer/wiki/Moduli-in-C:-Header-&co.);
+
+***
+
+10. [Un esempio di modulo: una lista generica](https://github.com/STB1019/SkullOfSummer/wiki/Un-esempio-di-modulo:-una-lista-generica);
+11. [Intercettare le memory leaks: Valgrind](https://github.com/STB1019/SkullOfSummer/wiki/Valgrind);
 12. [Macro programming: sfruttare il preprocessore al massimo](https://github.com/STB1019/SkullOfSummer/wiki/Macro-Programming);
 13. [Un esempio di utility di log](https://github.com/STB1019/SkullOfSummer/wiki/Un-esempio-di-utility-di-log);
 14. [Un piccolissimo esempio con CMake](https://github.com/STB1019/SkullOfSummer/wiki/CMake:-un-esempio-piccolissimo);
