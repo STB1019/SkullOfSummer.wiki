@@ -180,9 +180,9 @@ _Per scrupolo ho scelto di ripetere due volte l'esecuzione del programma: il val
 
 * Le prime 5 righe di output svolgono la funzione di intestazione: ignorabili dato che il sorgente è chiaro e sopratutto è in nostro possesso.
 * `==170== Conditional jump or move depends on uninitialised value(s)` non è indicata a quale istruzione si riferisca, ed è presto spiegato: stiamo operando sull'output di compilazione, non sul sorgente. 
-  * Con questo messaggio, Valgrind indica una probabile causa di malfunzionamento, _ovvero un errore logico_. Memcheck osserva il programma durante le fasi di acquisizione dati (input, ndr), senza interagire con esso o la sua esecuzione. Memcheck agisce solamente quando tenta di utilizzare un dato non inizializzato il cui utilizzo ha ripercussioni sul comportamento del programma (output, ndr).
-  * In questo caso, `a` non è inizializzata, e di conseguenza lo è `b`. Memcheck osserva che il valore passato a \_IO\_printf e quindi a \_IO_vfrprintf ma non solleva alcuna osservazione. Di fatti, Memcheck interviene solamente quando in \_IO_Vfprintf si debba esaminare `b` per convertire il suo valore nel corrispondente ASCII, sollevando una osservazione
-  * _Prova a lanciare `valgrind gcc file.c` e confronta l'output con `valgrind ./file.o` (prima devi lanciare `gcc file.c -o file.o`). Cosa cambia?_
+  * Con questo messaggio, Valgrind indica una probabile causa di malfunzionamento, _ovvero un errore logico_. Memcheck osserva il programma durante le fasi di acquisizione dati (input, ndr), senza interagire con esso o la sua esecuzione. Memcheck agisce solamente quando tenta di utilizzare un dato non inizializzato il cui utilizzo ha sempre ripercussioni sul amento del programma (output, ndr). 
+  * In questo caso, `b` non è inizializzata. Memcheck osserva che la variabile `b` è passata alla funzione \_IO\_printf e successivamente alla \_IO_vfrprintf ma sino a qui (Memcheck) non solleva alcuna osservazione. Di fatti, Memcheck interviene solamente quando in \_IO_Vfprintf si debba esaminare `b` per convertire il suo valore nel corrispondente ASCII, sollevando una osservazione.
+  * _Prova a lanciare `valgrind gcc file.c` e confronta l'output con `valgrind ./file.o` (prima devi lanciare `gcc file.c -o file.o`). Cosa cambia? (Suggerimento: in un caso stai osservando l'esecuzione del programma)._
 * `==170== Use of uninitialised value of size 8` indica la natura del problema: la libreria [itoa.c](https://gist.github.com/mandrews/200846) permette di convertire un valore intero in una stringa (array di char terminante con un un null-pointer, ndr). Memcheck solleva l'eccezione durante la prima conversione (si veda la libreria). 
 
 ## Stack Smashing
@@ -266,9 +266,9 @@ _Per scrupolo ho scelto di ripetere due volte l'esecuzione del programma: il val
 
 * ` Syscall param msg->desc.port.name points to uninitialised byte(s)` segnalazione dovuta a causa di macosx.
 * `valgrind: Unrecognised instruction at address 0x1002bf4db.` Valgrind non riesce a definire l'istruzione in esame, specie per il contesto in cui opera. Di fatto, Valgrind suggerisce due possibili cause:
-  * _Your program has a bug and erroneously jumped to a non-code location.  If you are running Memcheck and you just saw a warning about a bad jump, it's probably your program's fault._
-  * _The instruction is legitimate but Valgrind doesn't handle it, i.e. it's Valgrind's fault.  If you think this is the case or you are not sure, please let us know and we'll try to fix it._
-  * _Either way, Valgrind will now raise a SIGILL signal which will probably kill your program._
+  * Il tuo programma è affatto da un errore ed erroneamente salta in un'area di memoria che non appartiene al programma. Se stai utilizzando Memcheck ed hai individuato un'avviso in merito ad un salto di memoria non corretto, allora è quasi certamente un tuo errore.
+  * L'istruzione è corretta ma Valgrind non riesce a gestirla, pertanto è colpa di Valgrind. Se così fosse o pensi che possa essere un problema di Valgrind, contatta direttamente gli autori al link (http://valgrind.org/)[http://valgrind.org/].
+  * Ad ogni modo, Valgrind solleverà un segnale SIGILL che dovrebbe uccidere il tuo programma
 
 ## Conditional Jump
 
