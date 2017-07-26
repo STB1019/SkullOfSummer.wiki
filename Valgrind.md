@@ -535,7 +535,7 @@ Liberare la medesima area di memoria liberata precedentemente.
 
 	#include <stdio.h>
 	 int main(){
-	    int tmp2[10];
+	        int tmp2[10];
 		tmp2[11] = 6;
 		free(tmp2);
 	    }
