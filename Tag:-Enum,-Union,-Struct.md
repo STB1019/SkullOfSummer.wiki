@@ -2,7 +2,7 @@
 
 Tutte le dichiatazioni di `struct`, `union` e tutti i tipi numerabili (come `enum`) che sono dotati dello stesso scope ed usano lo stesso tag, indicano la dichiarazione del medesimo tipo. La dichiarazione del tipo di dato è incompleta sino alla chiusura della graffa, che conclude la lista di attributi.
 
-**Ciascuna di queste dichiarazioni, non dovrebbe contenere al suo interno una ulteriore dichiarazione di ulteriori Tag**. _Ma è possibile utilizzare come attributi, puntatori a tali strutture_.
+**Ciascuna di queste dichiarazioni, non dovrebbe contenere al suo interno un'ulteriore dichiarazione di ulteriori Tag**. _Ma è possibile utilizzare come attributi, puntatori a tali strutture_.
 
 ## Vincoli
 
@@ -39,6 +39,16 @@ _Dichiarazione mista_
     printf("%d %d %d %d %d",a,b,c,d,e);      //0 14 13 -2 -1
     ...
 
+### Dichiarazione su più righe
+
+La dichiarazione dell'`enum` non è vincolata al numero di righe (purché si rispetti la sintassi):
+
+   typedef enum{
+   ELUX,
+   VALOTTI,
+   ING_VECCHIA,
+   ING_NUOVA
+   } modulo;
 
 ## Leggibilità
 
@@ -47,13 +57,17 @@ Come visto per i `typedef` ([wiki](https://github.com/STB1019/SkullOfSummer/wiki
 # Union
 
 `union` permette di definire una struttura dati specifica: è possibile salvare al più il valore di uno solo dei suoi attributi. Una variabile definita definita come `union` è sufficiente per contenere il più grande tra i suoi attributi. 
-Un puntatore ad una variabile `union`, opportunamente convertito, punta a ciascuno dei suoi attributi.
+Un puntatore ad una variabile `union` non cambia a seconda di quale attributo sia stato istanziato; inoltre, il puntatore sarà sempre riferito al primo byte in cui la `union` è allocata in memoria.
+
+![Esempio](http://www.studytonight.com/c/images/union-and-structure-storage-comparison.gif)
+[Ref](http://www.studytonight.com/c/images/union-and-structure-storage-comparison.gif)
 
 > **union** _nome-union_ {
 >      _dichiarazione variabile a_;
 >      _dichiarazione variabile b_;
 >      _dichiarazione variabile c_;
 > };
+
 
 ## Esempio
 
@@ -84,9 +98,123 @@ _Questo è l'output_
     1039972673 2 0.123400 A=65 \271=185
     1039942209 2 0.123173 A=65 B=66
 
-## Dark Side
+# Struct
+
+`struct` permette di definire una tipologia di dato complesso, composto da attributi, ovvero ulteriori tipologie di dato; quest'ultimi possono essere eterogenei tra di loro. È possibile realizzare una struttura autoreferenziata.
+
+> **struct** _nome-tipo-struttura_ { dichiarazione-variabile-1 dichiarazione-variabile-2 dichiarazione-variabile-3 ...};
+ 
+Ciascuna variabile definita come struct occupa una dimensione pari al totale delle dimensioni di ciascun attributo della struct. In caso di attributi composti da array di dimensione non definita, la dimensione totale non varierà in base a questa dato che la dimensione di una `struct` è sempre definita in fase di compilazione.
+
+    #include<stdio.h>
+    
+    typedef struct {
+		int a;
+	} a0;
+	typedef struct {
+		int a;
+		int b[];
+	} a1;
+
+	typedef struct {
+		int a;
+		int b[100];
+	} a2;
+
+	int main() {
+		printf("sizeof a1: %ld\n", sizeof(a0));
+		printf("sizeof a2: %ld\n", sizeof(a1));
+		printf("sizeof a1: %ld\n", sizeof(a2));
+	}
+
+## Variabile Struttura
+
+Dichiarazione di una struttura _anagrafica_ :
+
+    struct anagrafica{
+        char nome[100];
+        char cognome[100];
+        int eta;
+    };
+
+Dichiarazione di una variabile struttura di tipo _anagrafica_ :
+
+    struct anagrafica soggetto;
+
+
+Accesso agli attributi di _soggetto_:
+
+Per accedere agli attributi della variabile di struttura si utilizza l'operatore '.' :
+
+    soggetto.eta=45;
+    strcpy(soggetto.cognome,"Rossi");
+    strcpy(soggetto.nome,"Mario");
+
+In caso di inizializzazione della variabile, è possibile definire gli attributi con la forma compatta, rispettando l'ordine in cui questi sono dichiarati:
+
+    anagrafica soggetto_a={"Mario","Rossi",45};
+    anagrafica soggetto_b={"Rossi","Mario",45};
+
+_In questo esempio, soggetto_b ha l'attributo cognome pari a "Mario", mentre il soggetto_a per il medesimo attributo possiede il valore "Rossi"._
+
+Ciascun attributo è allocato in una propria cella di memoria.
+
+## Struttura autoreferenziata
+
+> In questa parte si fa riferimento ai puntatori a struttura. 
+
+È possibile definire ulteriori `struct` all'interno di una di queste, purchè non si tratti della medesima. Il solo modo per poter autorefenziare una 'struct' è attraverso l'uso dei puntatori.
+
+    struct persona{
+           char CF[100];
+           ...
+           struct persona *next,*prev;
+    };
+
+_Una struttura autoreferente è consigliata per la gestione di liste (o grafi) complesse di dati compositi; ciascun nodo è legato al predecessore ed al successore (ad eccezion fatta per il primo e l'ultimo). Ovviamente, l'agilità di gestione si paga con apposite funzioni per il mantenimento della consistenza della lista stessa._
+
+Per accedere all'attributo del CF della struttura puntata da `*next` ( o `*prev`), è sufficiente scrivere
+
+    struct persona soggetto,*subject;
+    ...
+    strcpy(soggetto.next->CF,"CGMNME90A01H501T");
+    strcpy(subject->next->CF,"CGMNME90A01H501T");
+    ...
+
+## Puntatore di Struttura
+
+Valgono le medesime regole (ed accorgimenti) per una variabile di una struttura, ad eccezione dell'operatore che non è più '.', ma bensì '->'. Consideriamo la seguente di chiarazione di una variabile ed un puntatore per la medesima struttura (di cui la dichiarazione contempla l'esistenza dei medesimi attributi).
+
+    struct tipo_struttura variabile, *pointer;
+
+L'espressione `pointer->attributo_1` è analoga ad `variabile.attributo_1`, ed entrambi permettono l'accesso a `attributo_1`.
+ 
+
+## Struttura con variabili di dimensione non definita
+
+È possibile inserire come attributo vettori la cui dimensione non sia definita:
+
+    struct s { int n; double d[]; };
+
+Prima di poter assegnare un qualsiasi valore all'attributo d, è necessario definire la dimensione come segue
+
+   int m = 5; //qualsiasi valore
+   struct s *p = malloc(sizeof (struct s) + sizeof (double [m]));
+
+Di seguito abbiamo diverse dichiarazioni (alcuni valide ed altre no) usando la medesima dichiarazione di struttura riportata poco sopra:
+
+    struct s t1 = { 0 }; // valida
+    struct s t2 = { 1, { 4.2 }}; // errata 
+    t1.n = 4; // valida
+    t1.d[0] = 4.2; // potrebbe dare errore
+
+> **Fonte** : WG14/N1256 Committee Draft — Septermber 7, 2007 ISO/IEC 9899:TC3 (ISO 31−11, ISO/IEC 646, ISO/IEC 2382−1:1993, ISO 4217, ISO 8601, ISO/IEC 10646,  IEC 60559:1989)[Link](http://www.open-std.org/jtc1/sc22/wg14/www/docs/n1256.pdf)
+
+# Dark Side
 
 Codice curioso  
+
+## Union
 
 ### 5 Linee diverse
     ...
@@ -153,90 +281,3 @@ _Spiegazione plausibile_ [ref](https://stackoverflow.com/a/42182558)
 > That will have precisely the same effect, except for additions involving NaNs (and only when using SSE). Since arithmetic involving NaNs is unspecified by the C standard, there is no reason why the compiler should care which of these two options it chooses. In particular, if r1 happened to already have the value c in it, the compiler would probably choose the second option, since it saves a load instruction. (And who is going to complain? We all want the compiler to generate code which runs as quickly as possible, no?)
 >So, in short, the order of the operands of the ADD instruction will vary with the intricate details of how the compiler chooses to optimize the code, and the particular state of the registers at the moment in which the addition operator is being emitted. It is possible that this will be effected by the use of a union, but it is equally or more likely that it has to do with the fact that in your code using the union, the values being added are arguments to the function and therefore are already placed in registers.
 >Indeed, different versions of gcc, and different optimization settings, produce different results for your code. And forcing the compiler to emit x87 FPU instructions produces yet different results, because the hardware operates according to a different logic.
-
-# Struct
-
-`struct` permette di definire una tipologia di dato complesso, composto da attributi, ovvero ulteriori tipologie di dato; quest'ultimi possono essere eterogenei tra di loro. È possibile realizzare una struttura autoreferenziata.
- 
-Ciascuna variabile definita come struct occupa una dimensione pari al totale delle dimensioni di ciascun attributo della struct. In caso di attributi composti da array di dimensione non definita, la dimensione totale varierà in base a questi.
-
-> **struct** _nome-tipo-struttura_ { dichiarazione-variabile-1 dichiarazione-variabile-2 dichiarazione-variabile-3 ...};
-
-## Variabile Struttura
-
-Dichiarazione di una struttura _anagrafica_ :
-
-    struct anagrafica{
-        char nome[100];
-        char cognome[100];
-        int eta;
-    };
-
-Dichiarazione di una variabile struttura di tipo _anagrafica_ :
-
-    struct anagrafica soggetto;
-
-
-Accesso agli attributi di _soggetto_:
-
-Per accedere agli attributi della variabile di struttura si utilizza l'operatore '.' :
-
-    soggetto.eta=45;
-    strcpy(soggetto.cognome,"Rossi");
-    strcpy(soggetto.nome,"Mario");
-
-In caso di inizializzazione della variabile, è possibile definire gli attributi con la forma compatta, rispettando l'ordine in cui questi sono dichiarati:
-
-    anagrafica soggetto_a={"Mario","Rossi",45};
-    anagrafica soggetto_b={"Rossi","Mario",45};
-
-_In questo esempio, soggetto_b ha l'attributo cognome pari a "Mario", mentre il soggetto_a per il medesimo attributo possiede il valore "Rossi"._
-
-Ciascun attributo è allocato in una propria cella di memoria.
-
-## Struttura autoreferenziata
-
-È possibile definire ulteriori `struct` all'interno di una di queste, purchè non si tratti della medesima. Il solo modo per poter autorefenziare una 'struct' è attraverso l'uso dei puntatori.
-
-    struct persona{
-           char CF[100];
-           ...
-           struct persona *next,*prev;
-    };
-
-_Una struttura autoreferente è consigliata per la gestione di liste (o grafi) complesse di dati compositi; ciascun nodo è legato al predecessore ed al successore (ad eccezion fatta per il primo e l'ultimo). Ovviamente, l'agilità di gestione si paga con apposite funzioni per il mantenimento della consistenza della lista stessa._
-
-Per accedere all'attributo del CF della struttura puntata da `*next` ( o `*prev`), è sufficiente scrivere
-
-    struct persona soggetto,*subject;
-    ...
-    strcpy(soggetto.next->CF,"CGMNME90A01H501T");
-    strcpy(subject->next->CF,"CGMNME90A01H501T");
-    ...
-
-## Puntatore di Struttura
-
-Valgono le medesime regole (ed accorgimenti) per una variabile di una struttura, ad eccezione dell'operatore che non è più '.', ma bensì '->'. Consideriamo la seguente di chiarazione di una variabile ed un puntatore per la medesima struttura (di cui la dichiarazione contempla l'esistenza dei medesimi attributi).
-
-    struct tipo_struttura variabile, *pointer;
-
-L'espressione `pointer->attributo_1` è analoga ad `variabile.attributo_1`, ed entrambi permettono l'accesso a `attributo_1`.
- 
-
-## Struttura con variabili di dimensione non definita
-
-È possibile inserire come attributo vettori la cui dimensione non sia definita:
-
-    struct s { int n; double d[]; };
-
-Prima di poter assegnare un qualsiasi valore all'attributo d, è necessario definire la dimensione come segue
-
-   int m = 5; //qualsiasi valore
-   struct s *p = malloc(sizeof (struct s) + sizeof (double [m]));
-
-Di seguito abbiamo diverse dichiarazioni (alcuni valide ed altre no) usando la medesima dichiarazione di struttura riportata poco sopra:
-
-    struct s t1 = { 0 }; // valida
-    struct s t2 = { 1, { 4.2 }}; // errata 
-    t1.n = 4; // valida
-    t1.d[0] = 4.2; // potrebbe dare errore
