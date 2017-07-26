@@ -94,20 +94,22 @@ Un'altro esempio per verificare che una macro sia definita usando la direttiva `
 
 ## Guardie
 
-Un problema di notevole importanza è quello della "eredità multipla":
+Un problema di notevole importanza è quello della "eredità multipla", ovvero la condizione in cui lo stesso header viene
+incluso piu volte:
 Si supponga di definire uno o più header che implementano la stessa macro
 
     //file myheader.h
     #define NUMBER 59
 
     //file anotherHeader.h
+    #header "myheader.h"
     #define NUMBER 70
 
     //file mySource.c
     #include "myheader.h"
     #include "anotherHeader.h"
 
-si genera un errore di compilazione dovuto al fatto che la macro NUMBER è stata inclusa due volte.
+si genera un errore di compilazione dovuto al fatto che l'header myHeader è stato incluso due volte.
 gli header qui sopra devono essere corretti:
 
     #ifndef NUMBER
@@ -118,7 +120,7 @@ che è un esempio di quelle che in C sono dette _guardie_, pattern utile per evi
 
 ## Direttive Pragma
 
-Le direttive #PRAGMA definiscono azioni **specifiche** per il compilatore, come ad esempio
+Le direttive #PRAGMA definiscono azioni **specifiche per il compilatore**, come ad esempio
 
     #pragma startup __attribute__((constructor)) fun1;
     #pragma exit __attribute__((constructor)) fun2;
@@ -129,15 +131,15 @@ Le direttive #PRAGMA definiscono azioni **specifiche** per il compilatore, come 
 La prima funzione verrà eseguita per prima all'avvio del programma(ad esempio un prompt in caso argv sia null),
 la seconda verrà eseguita prima del termine del programma,ad esempio per assicurare un salvataggio.
 
-la notazione __attribute__((constructor)) è necessaria per compilare con GCC, ma
-vi sono alcune #PRAGMA supportate su più compilatori(GCC, Clang, Pelles), come
+la notazione _ _ attribute _ _((constructor)) è necessaria per compilare con GCC, ma
+vi sono alcune #PRAGMA supportate su più compilatori, per esempio
     
     #PRAGMA once
 
-che è l'equivalente di una guardia.
-Per altre, come le due sopra, é necessaria una adeguata sintassi rintracciabili nelle documentazioni ufficiali del proprio compilatore.
+che è l'equivalente di una guardia, supportata su Clang(Apple) GCC e Pelles(Windows).
+Per altre, come le due sopra, **é necessaria una adeguata sintassi rintracciabile nelle documentazioni ufficiali del proprio compilatore.**
 
-## flag -E
+## GCC: insight del flag -E
 
 Come già visto nelle altre sezioni della wiki è possibile richiamare il proprio compilatore per visionare l'output del preprocessore: nel caso di gcc
 
@@ -202,7 +204,27 @@ e l'output sarà
      return 3;
     }
 
-Come esercizio, provate a leggere l'output del preprocessore del classico programma helloWorld.
+Come esercizio,si consiglia di leggere l'output del preprocessore del classico programma helloWorld.
+
+##Direttive error e line: macro predefinite
+
+Vi sono alcune macro predefinite utilizzabili per una futura verifica di informazioni: ad esempio
+    __FILE__
+ritorna il nome del file sorgente da cui è stato creato il programma.
+    __TIME__
+    __DATE__
+ritornano data (formato MMM:DD:YYYY) e ora (formato HH:MM:SS di traduzione e
+   __LINE__
+la _presunta_ linea di codice eseguita in quel momento.
+Infine sono disponibili alcune direttive che ritornano la costante "1" in base al tipo di standard utilizzato.
+La macro
+    __STDC__
+è definita "1" se il compilatore stà utilizzando lo standard ANSI
+
+Per una lista esaustiva la sezione Fonti è presente lo standard ISO/IEC 9899 e la sezione interessata.
+
+
+
 ## Fonti
 
 https://www.tutorialspoint.com/cprogramming/c_preprocessors.htm;
@@ -210,3 +232,5 @@ https://www.tutorialspoint.com/cprogramming/c_preprocessors.htm;
 https://stackoverflow.com/questions/5904530/how-do-header-and-source-files-in-c-work
 
 https://stackoverflow.com/a/21276389/1887602
+
+Sezione 6.10: preprocessor directives http://www.open-std.org/jtc1/sc22/wg14/www/docs/n1256.pdf
