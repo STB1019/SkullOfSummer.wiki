@@ -21,6 +21,8 @@ Tutto ciò che serve per usare valgrind è una singola riga di comando struttura
 
 > **valgrind** _options_ _your-program_
 
+Ricordati di compilare il tuo programma in modalità "debug", ossia con la flag `-g` del compilatore
+
 _Non verranno presentate tutte le opzioni disponibili, ma solo alcune: per un elenco completo prova `valgrind --help`_
 
 ## HelloWorld
