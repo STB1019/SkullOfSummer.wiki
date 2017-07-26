@@ -48,25 +48,77 @@ Tutto bene!
 
 Lanciando il comando `valgrind --leak-check=full  ./helloworld.out` otteniamo
 
-    ==152== Memcheck, a memory error detector
-    ==152== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
-    ==152== Using Valgrind-3.13.0 and LibVEX; rerun with -h for copyright info
-    ==152== Command: ./helloworld
-    ==152== 
-    Hello world
-    ==152== 
-    ==152== HEAP SUMMARY:
-    ==152==     in use at exit: 0 bytes in 0 blocks
-    ==152==   total heap usage: 1 allocs, 1 frees, 1,024 bytes allocated
-    ==152== 
-    ==152== All heap blocks were freed -- no leaks are possible
-    ==152== 
-    ==152== For counts of detected and suppressed errors, rerun with: -v
-    ==152== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+    	==18973== Memcheck, a memory error detector
+	==18973== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
+	==18973== Using Valgrind-3.13.0 and LibVEX; rerun with -h for copyright info
+	==18973== Command: ./a.out
+	==18973== 
+	==18973== Conditional jump or move depends on uninitialised value(s)
+	==18973==    at 0x4E87B83: vfprintf (vfprintf.c:1631)
+	==18973==    by 0x4E8F898: printf (printf.c:33)
+	==18973==    by 0x400556: t_1 (a_unitialized_value.c:10)
+	==18973==    by 0x400533: main (a_unitialized_value.c:4)
+	==18973== 
+	==18973== Use of uninitialised value of size 8
+	==18973==    at 0x4E8476B: _itoa_word (_itoa.c:179)
+	==18973==    by 0x4E8812C: vfprintf (vfprintf.c:1631)
+	==18973==    by 0x4E8F898: printf (printf.c:33)
+	==18973==    by 0x400556: t_1 (a_unitialized_value.c:10)
+	==18973==    by 0x400533: main (a_unitialized_value.c:4)
+	==18973== 
+	==18973== Conditional jump or move depends on uninitialised value(s)
+	==18973==    at 0x4E84775: _itoa_word (_itoa.c:179)
+	==18973==    by 0x4E8812C: vfprintf (vfprintf.c:1631)
+	==18973==    by 0x4E8F898: printf (printf.c:33)
+	==18973==    by 0x400556: t_1 (a_unitialized_value.c:10)
+	==18973==    by 0x400533: main (a_unitialized_value.c:4)
+	==18973== 
+	==18973== Conditional jump or move depends on uninitialised value(s)
+	==18973==    at 0x4E881AF: vfprintf (vfprintf.c:1631)
+	==18973==    by 0x4E8F898: printf (printf.c:33)
+	==18973==    by 0x400556: t_1 (a_unitialized_value.c:10)
+	==18973==    by 0x400533: main (a_unitialized_value.c:4)
+	==18973== 
+	==18973== Conditional jump or move depends on uninitialised value(s)
+	==18973==    at 0x4E87C59: vfprintf (vfprintf.c:1631)
+	==18973==    by 0x4E8F898: printf (printf.c:33)
+	==18973==    by 0x400556: t_1 (a_unitialized_value.c:10)
+	==18973==    by 0x400533: main (a_unitialized_value.c:4)
+	==18973== 
+	==18973== Conditional jump or move depends on uninitialised value(s)
+	==18973==    at 0x4E8841A: vfprintf (vfprintf.c:1631)
+	==18973==    by 0x4E8F898: printf (printf.c:33)
+	==18973==    by 0x400556: t_1 (a_unitialized_value.c:10)
+	==18973==    by 0x400533: main (a_unitialized_value.c:4)
+	==18973== 
+	==18973== Conditional jump or move depends on uninitialised value(s)
+	==18973==    at 0x4E87CAB: vfprintf (vfprintf.c:1631)
+	==18973==    by 0x4E8F898: printf (printf.c:33)
+	==18973==    by 0x400556: t_1 (a_unitialized_value.c:10)
+	==18973==    by 0x400533: main (a_unitialized_value.c:4)
+	==18973== 
+	==18973== Conditional jump or move depends on uninitialised value(s)
+	==18973==    at 0x4E87CE2: vfprintf (vfprintf.c:1631)
+	==18973==    by 0x4E8F898: printf (printf.c:33)
+	==18973==    by 0x400556: t_1 (a_unitialized_value.c:10)
+	==18973==    by 0x400533: main (a_unitialized_value.c:4)
+	==18973== 
+	b=0
+	==18973== 
+	==18973== HEAP SUMMARY:
+	==18973==     in use at exit: 0 bytes in 0 blocks
+	==18973==   total heap usage: 1 allocs, 1 frees, 1,024 bytes allocated
+	==18973== 
+	==18973== All heap blocks were freed -- no leaks are possible
+	==18973== 
+	==18973== For counts of detected and suppressed errors, rerun with: -v
+	==18973== Use --track-origins=yes to see where uninitialised values come from
+	==18973== ERROR SUMMARY: 8 errors from 8 contexts (suppressed: 0 from 0)
 
 * Il numero ad inizio riga indica il `PID` del processo. Utile in caso rimanesse "appeso" nella nostra macchina (specie se su server).
 * Senza alcuna specifica, Valgrind ha lanciato il tool **MemCheck** al fine di individuare inconsistenze relative alla memoria, dato che è il tool di default per Valgrind. Al più si può specificarne l'uso con l'opzione `--tool=memcheck`, in caso di combinazioni particolari.
 * È presente l'output del programma (in questo caso non è presente il `PID` del processo)
+* `vfprintf (vfprintf.c:1631)`,`printf (printf.c:33)`,`t_1 (a_unitialized_value.c:10)` e`main (a_unitialized_value.c:4)` costituiscono l'elenco di eventi (a ritroso) che hanno generato l'osservazione (di Memcheck in questo caso). Ciò è possibile solo grazie alla compilazione con l'opzione `-g` che permette di ottener stack trace leggibili per noi umani, altrimenti avremmo indirizzi esadecimali.
 * `All heap blocks were freed -- no leaks are possible` identifica che il programma ha correttamente liberato lo spazio utilizzato per l'HEAP, la cui dimensione è visibile qualche riga sopra con il messaggio `total heap usage: 1 allocs, 1 frees, 1,024 bytes allocated`. Nella fattispecie il messaggio alla completa liberazione dell'heap è la conferma che il programma libera correttamente la memoria. Una ulteriore conferma deriva dal numero di `allocs` e `frees` che deve essere identico (a riprova della corretta liberazione della memoria occupata).
 
 ## Unintialized Value 
