@@ -67,7 +67,7 @@ Lanciando il comando `valgrind ./helloworld` otteniamo
 * Il numero ad inizio riga indica il `PID` del processo. Utile in caso rimanesse "appeso" nella nostra macchina (specie se su server).
 * Senza alcuna specifica, Valgrind ha lanciato il tool **MemCheck** al fine di individuare inconsistenze relative alla memoria, dato che è il tool di default per Valgrind. Al più si può specificarne l'uso con l'opzione `--tool=memcheck`, in caso di combinazioni particolari.
 * È presente l'output del programma (in questo caso non è presente il `PID` del processo)
-* 
+* `All heap blocks were freed -- no leaks are possible` identifica che il programma ha correttamente liberato lo spazio utilizzato per l'HEAP, `total heap usage: 1 allocs, 1 frees, 1,024 bytes allocated`
 
 ## Unintialized Value 
 
