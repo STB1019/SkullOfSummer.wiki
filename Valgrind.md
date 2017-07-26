@@ -5,7 +5,7 @@
 Attualmente (2017) Valgrind include sei validi strumenti: 
 
 * Rilevatore errori di memoria
-* Due rilevatori per errori legati ai thread
+* Due rilevatori per errori allegati ai thread
 * Agente per la misurazione della cache e delle predizioni delle diramazioni (salti condizionati)
 * Agente per la realizzazione grafica degli esiti di misurazione della cache e delle predizioni delle diramazioni
 * Agente per l'analisi dell'area di HEAP
@@ -195,81 +195,45 @@ _Per scrupolo ho scelto di ripetere due volte l'esecuzione del programma: il val
 	int main(){
 		int a[10];
 		a[11]=6;
+                printf("%d\n",a[11]);
 	}
 
 ### Compilazione e Output
-    $:~# gcc b_stack_smashing.c -o b_01.out
+    $:~# gcc b_stack_smashing.c -g -o b_01.out
     $:~# ./b_01.out 
     *** stack smashing detected ***: ./b_01.out terminated
-    Aborted
+    6Aborted (core dumped)
+
+> Attenzione: l'output potrebbe dipende dalla presenza del flag `-fno-strack-protector`
 
 ### Output con Valgrind
-   	==19984== Memcheck, a memory error detector
-	==19984== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
-	==19984== Using Valgrind-3.13.0 and LibVEX; rerun with -h for copyright info
-	==19984== Command: ./b_01.out
-	==19984== 
-	--19984-- run: /usr/bin/dsymutil "./b_01.out"
-	warning: no debug symbols in executable (-arch x86_64)
-	==19984== Syscall param msg->desc.port.name points to uninitialised byte(s)
-	==19984==    at 0x1003AA34A: mach_msg_trap (in /usr/lib/system/libsystem_kernel.dylib)
-	==19984==    by 0x1003A9796: mach_msg (in /usr/lib/system/libsystem_kernel.dylib)
-	==19984==    by 0x1003A3485: task_set_special_port (in /usr/lib/system/libsystem_kernel.dylib)
-	==19984==    by 0x10053F10E: _os_trace_create_debug_control_port (in /usr/lib/system/libsystem_trace.dylib)
-	==19984==    by 0x10053F458: _libtrace_init (in /usr/lib/system/libsystem_trace.dylib)
-	==19984==    by 0x1000A89DF: libSystem_initializer (in /usr/lib/libSystem.B.dylib)
-	==19984==    by 0x100018A1A: ImageLoaderMachO::doModInitFunctions(ImageLoader::LinkContext const&) (in /usr/lib/dyld)
-	==19984==    by 0x100018C1D: ImageLoaderMachO::doInitialization(ImageLoader::LinkContext const&) (in /usr/lib/dyld)
-	==19984==    by 0x1000144A9: ImageLoader::recursiveInitialization(ImageLoader::LinkContext const&, unsigned int, char const*, ImageLoader::InitializerTimingList&, ImageLoader::UninitedUpwards&) (in /usr/lib/dyld)
-	==19984==    by 0x100014440: ImageLoader::recursiveInitialization(ImageLoader::LinkContext const&, unsigned int, char const*, ImageLoader::InitializerTimingList&, ImageLoader::UninitedUpwards&) (in /usr/lib/dyld)
-	==19984==    by 0x100013523: ImageLoader::processInitializers(ImageLoader::LinkContext const&, unsigned int, ImageLoader::InitializerTimingList&, ImageLoader::UninitedUpwards&) (in /usr/lib/dyld)
-	==19984==    by 0x1000135B8: ImageLoader::runInitializers(ImageLoader::LinkContext const&, ImageLoader::InitializerTimingList&) (in /usr/lib/dyld)
-	==19984==  Address 0x10488bb8c is on thread 1's stack
-	==19984==  in frame #2, created by task_set_special_port (???:)
-	==19984== 
-	==19984== valgrind: Unrecognised instruction at address 0x1002bf4db.
-	==19984==    at 0x1002BF4DB: __abort (in /usr/lib/system/libsystem_c.dylib)
-	==19984==    by 0x1002BFD7D: __stack_chk_fail (in /usr/lib/system/libsystem_c.dylib)
-	==19984==    by 0x100000F90: main (in ./b_01.out)
-	==19984== Your program just tried to execute an instruction that Valgrind
-	==19984== did not recognise.  There are two possible reasons for this.
-	==19984== 1. Your program has a bug and erroneously jumped to a non-code
-	==19984==    location.  If you are running Memcheck and you just saw a
-	==19984==    warning about a bad jump, it's probably your program's fault.
-	==19984== 2. The instruction is legitimate but Valgrind doesn't handle it,
-	==19984==    i.e. it's Valgrind's fault.  If you think this is the case or
-	==19984==    you are not sure, please let us know and we'll try to fix it.
-	==19984== Either way, Valgrind will now raise a SIGILL signal which will
-	==19984== probably kill your program.
-	==19984== 
-	==19984== Process terminating with default action of signal 4 (SIGILL)
-	==19984==  Illegal opcode at address 0x1002BF4DB
-	==19984==    at 0x1002BF4DB: __abort (in /usr/lib/system/libsystem_c.dylib)
-	==19984==    by 0x1002BFD7D: __stack_chk_fail (in /usr/lib/system/libsystem_c.dylib)
-	==19984==    by 0x100000F90: main (in ./b_01.out)
-	==19984== 
-	==19984== HEAP SUMMARY:
-	==19984==     in use at exit: 17,977 bytes in 160 blocks
-	==19984==   total heap usage: 176 allocs, 16 frees, 24,121 bytes allocated
-	==19984== 
-	==19984== LEAK SUMMARY:
-	==19984==    definitely lost: 0 bytes in 0 blocks
-	==19984==    indirectly lost: 0 bytes in 0 blocks
-	==19984==      possibly lost: 72 bytes in 3 blocks
-	==19984==    still reachable: 200 bytes in 6 blocks
-	==19984==         suppressed: 17,705 bytes in 151 blocks
-	==19984== Rerun with --leak-check=full to see details of leaked memory
-	==19984== 
-	==19984== For counts of detected and suppressed errors, rerun with: -v
-	==19984== Use --track-origins=yes to see where uninitialised values come from
-	==19984== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 4 from 4)
-	[1]    19984 illegal hardware instruction  valgrind ./b_01.out 
 
-* ` Syscall param msg->desc.port.name points to uninitialised byte(s)` segnalazione dovuta a causa di macosx.
-* `valgrind: Unrecognised instruction at address 0x1002bf4db.` Valgrind non riesce a definire l'istruzione in esame, specie per il contesto in cui opera. Di fatto, Valgrind suggerisce due possibili cause:
-  * Il tuo programma è affatto da un errore ed erroneamente salta in un'area di memoria che non appartiene al programma. Se stai utilizzando Memcheck ed hai individuato un'avviso in merito ad un salto di memoria non corretto, allora è quasi certamente un tuo errore.
-  * L'istruzione è corretta ma Valgrind non riesce a gestirla, pertanto è colpa di Valgrind. Se così fosse o pensi che possa essere un problema di Valgrind, contatta direttamente gli autori al link (http://valgrind.org/)[http://valgrind.org/].
-  * Ad ogni modo, Valgrind solleverà un segnale SIGILL che dovrebbe uccidere il tuo programma
+	==19167== Memcheck, a memory error detector
+	==19167== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
+	==19167== Using Valgrind-3.13.0 and LibVEX; rerun with -h for copyright info
+	==19167== Command: ./a.out
+	==19167== 
+	*** stack smashing detected ***: ./a.out terminated
+	6==19167== 
+	==19167== Process terminating with default action of signal 6 (SIGABRT)
+	==19167==    at 0x4E6F428: raise (raise.c:54)
+	==19167==    by 0x4E71029: abort (abort.c:89)
+	==19167==    by 0x4EB17E9: __libc_message (libc_fatal.c:175)
+	==19167==    by 0x4F5311B: __fortify_fail (fortify_fail.c:37)
+	==19167==    by 0x4F530BF: __stack_chk_fail (stack_chk_fail.c:28)
+	==19167==    by 0x4005E0: main (a_unitialized_value.c:8)
+	==19167== 
+	==19167== HEAP SUMMARY:
+	==19167==     in use at exit: 0 bytes in 0 blocks
+	==19167==   total heap usage: 1 allocs, 1 frees, 1,024 bytes allocated
+	==19167== 
+	==19167== All heap blocks were freed -- no leaks are possible
+	==19167== 
+	==19167== For counts of detected and suppressed errors, rerun with: -v
+	==19167== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+	Aborted (core dumped)
+
+* `Process terminating with default action of signal 6 (SIGABRT)` segnale sollevato dalla funzione `abort()`. Per info `man 7 signal` e `man 3 abort`. 
 
 ## Conditional Jump
 
