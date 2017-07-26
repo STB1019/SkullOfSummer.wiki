@@ -183,7 +183,7 @@ Per accedere all'attributo del CF della struttura puntata da `*next` ( o `*prev`
 
 ## Puntatore di Struttura
 
-Valgono le medesime regole (ed accorgimenti) per una variabile di una struttura, ad eccezione dell'operatore che non è più '.', ma bensì '->'. Consideriamo la seguente di chiarazione di una variabile ed un puntatore per la medesima struttura (di cui la dichiarazione contempla l'esistenza dei medesimi attributi).
+Valgono le medesime regole (ed accorgimenti) per una variabile di una struttura, ad eccezione dell'operatore che non è più '.', ma bensì '->'. Consideriamo la seguente definizione di una variabile ed un puntatore per la medesima struttura (di cui la dichiarazione contempla l'esistenza dei medesimi attributi).
 
     struct tipo_struttura variabile, *pointer;
 
