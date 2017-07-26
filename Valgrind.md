@@ -204,7 +204,7 @@ _Per scrupolo ho scelto di ripetere due volte l'esecuzione del programma: il val
     *** stack smashing detected ***: ./b_01.out terminated
     6Aborted (core dumped)
 
-> Attenzione: l'output potrebbe dipende dalla presenza del flag `-fno-strack-protector`
+> Attenzione: l'output potrebbe dipende dalla presenza del flag `-fno-strack-protector` [(riferimento)](https://stackoverflow.com/a/1347464/1887602).
 
 ### Output con Valgrind
 
