@@ -38,15 +38,15 @@ Il seguente
 
 ### Compilazione ed Output
 
-    $:~# gcc helloworld.c -o helloworld
-    $:~# ./helloworld 
+    $:~# gcc -g -fno-stack-protector helloworld.c -o helloworld.out
+    $:~# ./helloworld.out 
     Hello world
 
 Tutto bene!
 
 ### Output con Valgrind
 
-Lanciando il comando `valgrind ./helloworld` otteniamo
+Lanciando il comando `valgrind --leak-check=full  ./helloworld.out` otteniamo
 
     ==152== Memcheck, a memory error detector
     ==152== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
