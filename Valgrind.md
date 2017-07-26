@@ -48,6 +48,53 @@ Tutto bene!
 
 Lanciando il comando `valgrind --leak-check=full  ./helloworld.out` otteniamo
 
+
+* Il numero ad inizio riga indica il `PID` del processo. Utile in caso rimanesse "appeso" nella nostra macchina (specie se su server).
+* Senza alcuna specifica, Valgrind ha lanciato il tool **MemCheck** al fine di individuare inconsistenze relative alla memoria, dato che è il tool di default per Valgrind. Al più si può specificarne l'uso con l'opzione `--tool=memcheck`, in caso di combinazioni particolari.
+* È presente l'output del programma (in questo caso non è presente il `PID` del processo)
+* `All heap blocks were freed -- no leaks are possible` identifica che il programma ha correttamente liberato lo spazio utilizzato per l'HEAP, la cui dimensione è visibile qualche riga sopra con il messaggio `total heap usage: 1 allocs, 1 frees, 1,024 bytes allocated`. Nella fattispecie il messaggio alla completa liberazione dell'heap è la conferma che il programma libera correttamente la memoria. Una ulteriore conferma deriva dal numero di `allocs` e `frees` che deve essere identico (a riprova della corretta liberazione della memoria occupata).
+
+## Unintialized Value 
+
+Dichiariamo due variabili inizializzando la seconda con la prima, senza che venga assegnato alcun valore a quest'ultima.
+
+### Sorgente
+
+    #include <stdio.h> 
+
+    int main(){
+        t_1();
+        return 0;
+    }
+   
+    void t_1() {
+        int b;
+        printf("b=%d\n", b);
+    }
+
+
+### Compilazione ed Output
+
+    $:~#  gcc -g -fno-stack-protector a_unitialized_value.c -o a.out && valgrind --leak-check=full  ./a.out
+    a_unitialized_value.c: In function ‘main’:
+    a_unitialized_value.c:4:9: warning: implicit declaration of function ‘t_1’ [-Wimplicit-function-declaration]
+         t_1();
+         ^
+    a_unitialized_value.c: At top level:
+    a_unitialized_value.c:8:10: warning: conflicting types for ‘t_1’
+     void t_1() {
+          ^
+    a_unitialized_value.c:4:9: note: previous implicit declaration of ‘t_1’ was here
+         t_1();
+         ^
+
+    $:~# ./a.out 
+    b=0
+
+_Per scrupolo ho scelto di ripetere due volte l'esecuzione del programma: il valore di b non dipende dall'esecuzione._
+
+### Output con Valgrind
+
     	==18973== Memcheck, a memory error detector
 	==18973== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
 	==18973== Using Valgrind-3.13.0 and LibVEX; rerun with -h for copyright info
@@ -115,127 +162,14 @@ Lanciando il comando `valgrind --leak-check=full  ./helloworld.out` otteniamo
 	==18973== Use --track-origins=yes to see where uninitialised values come from
 	==18973== ERROR SUMMARY: 8 errors from 8 contexts (suppressed: 0 from 0)
 
-* Il numero ad inizio riga indica il `PID` del processo. Utile in caso rimanesse "appeso" nella nostra macchina (specie se su server).
-* Senza alcuna specifica, Valgrind ha lanciato il tool **MemCheck** al fine di individuare inconsistenze relative alla memoria, dato che è il tool di default per Valgrind. Al più si può specificarne l'uso con l'opzione `--tool=memcheck`, in caso di combinazioni particolari.
-* È presente l'output del programma (in questo caso non è presente il `PID` del processo)
-* `vfprintf (vfprintf.c:1631)`,`printf (printf.c:33)`,`t_1 (a_unitialized_value.c:10)` e`main (a_unitialized_value.c:4)` costituiscono l'elenco di eventi (a ritroso) che hanno generato l'osservazione (di Memcheck in questo caso). Ciò è possibile solo grazie alla compilazione con l'opzione `-g` che permette di ottener stack trace leggibili per noi umani, altrimenti avremmo indirizzi esadecimali.
-* `All heap blocks were freed -- no leaks are possible` identifica che il programma ha correttamente liberato lo spazio utilizzato per l'HEAP, la cui dimensione è visibile qualche riga sopra con il messaggio `total heap usage: 1 allocs, 1 frees, 1,024 bytes allocated`. Nella fattispecie il messaggio alla completa liberazione dell'heap è la conferma che il programma libera correttamente la memoria. Una ulteriore conferma deriva dal numero di `allocs` e `frees` che deve essere identico (a riprova della corretta liberazione della memoria occupata).
-
-## Unintialized Value 
-
-Dichiariamo due variabili inizializzando la seconda con la prima, senza che venga assegnato alcun valore a quest'ultima.
-
-### Sorgente
-
-    #include <stdio.h> 
-
-    int main(){
-        t_1();
-        return 0;
-    }
-   
-    void t_1() {
-        int b;
-        printf("b=%d\n", b);
-    }
-
-
-### Compilazione ed Output
-
-    $:~# gcc a_unintialized_value.c -o a_01.out
-    a_unintialized_value.c: In function 'main':
-    a_unintialized_value.c:12:5: warning: implicit declaration of function 't_1' [-Wimplicit-function-declaration]
-        t_1();
-        ^
-    a_unintialized_value.c: At top level:
-    a_unintialized_value.c:15:6: warning: conflicting types for 't_1'
-     void t_1() {
-          ^
-    a_unintialized_value.c:12:5: note: previous implicit declaration of 't_1' was here
-        t_1();
-        ^
-    $:~# ./a_01.out 
-    b=4195376
-    $:~# ./a_01.out 
-    b=4195376
-
-_Per scrupolo ho scelto di ripetere due volte l'esecuzione del programma: il valore di b non dipende dall'esecuzione._
-
-### Output con Valgrind
-
-	==170== Memcheck, a memory error detector
-	==170== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al. 
-	==170== Using Valgrind-3.13.0 and LibVEX; rerun with -h for copyright info
-	==170== Command: ./a_01.out
-	==170== 
-	==170== Conditional jump or move depends on uninitialised value(s)
-	==170==    at 0x4E87B83: vfprintf (vfprintf.c:1631)
-	==170==    by 0x4E8F898: printf (printf.c:33)
-	==170==    by 0x40055C: t_1 (in /root/a_01.out)
-	==170==    by 0x400533: main (in /root/a_01.out)
-	==170== 
-	==170== Use of uninitialised value of size 8
-	==170==    at 0x4E8476B: _itoa_word (_itoa.c:179)
-	==170==    by 0x4E8812C: vfprintf (vfprintf.c:1631)
-	==170==    by 0x4E8F898: printf (printf.c:33)
-	==170==    by 0x40055C: t_1 (in /root/a_01.out)
-	==170==    by 0x400533: main (in /root/a_01.out)
-	==170== 
-	==170== Conditional jump or move depends on uninitialised value(s)
-	==170==    at 0x4E84775: _itoa_word (_itoa.c:179)
-	==170==    by 0x4E8812C: vfprintf (vfprintf.c:1631)
-	==170==    by 0x4E8F898: printf (printf.c:33)
-	==170==    by 0x40055C: t_1 (in /root/a_01.out)
-	==170==    by 0x400533: main (in /root/a_01.out)
-	==170== 
-	==170== Conditional jump or move depends on uninitialised value(s)
-	==170==    at 0x4E881AF: vfprintf (vfprintf.c:1631)
-	==170==    by 0x4E8F898: printf (printf.c:33)
-	==170==    by 0x40055C: t_1 (in /root/a_01.out)
-	==170==    by 0x400533: main (in /root/a_01.out)
-	==170== 
-	==170== Conditional jump or move depends on uninitialised value(s)
-	==170==    at 0x4E87C59: vfprintf (vfprintf.c:1631)
-	==170==    by 0x4E8F898: printf (printf.c:33)
-	==170==    by 0x40055C: t_1 (in /root/a_01.out)
-	==170==    by 0x400533: main (in /root/a_01.out)
-	==170== 
-	==170== Conditional jump or move depends on uninitialised value(s)
-	==170==    at 0x4E8841A: vfprintf (vfprintf.c:1631)
-	==170==    by 0x4E8F898: printf (printf.c:33)
-	==170==    by 0x40055C: t_1 (in /root/a_01.out)
-	==170==    by 0x400533: main (in /root/a_01.out)
-	==170== 
-	==170== Conditional jump or move depends on uninitialised value(s)
-	==170==    at 0x4E87CAB: vfprintf (vfprintf.c:1631)
-	==170==    by 0x4E8F898: printf (printf.c:33)
-	==170==    by 0x40055C: t_1 (in /root/a_01.out)
-	==170==    by 0x400533: main (in /root/a_01.out)
-	==170== 
-	==170== Conditional jump or move depends on uninitialised value(s)
-	==170==    at 0x4E87CE2: vfprintf (vfprintf.c:1631)
-	==170==    by 0x4E8F898: printf (printf.c:33)
-	==170==    by 0x40055C: t_1 (in /root/a_01.out)
-	==170==    by 0x400533: main (in /root/a_01.out)
-	==170== 
-	b=4195376
-	==170== 
-	==170== HEAP SUMMARY:
-	==170==     in use at exit: 0 bytes in 0 blocks
-	==170==   total heap usage: 1 allocs, 1 frees, 1,024 bytes allocated
-	==170== 
-	==170== All heap blocks were freed -- no leaks are possible
-	==170== 
-	==170== For counts of detected and suppressed errors, rerun with: -v
-	==170== Use --track-origins=yes to see where uninitialised values come from
-	==170== ERROR SUMMARY: 20 errors from 8 contexts (suppressed: 0 from 0)
 
 * Le prime 5 righe di output svolgono la funzione di intestazione: ignorabili dato che il sorgente è chiaro e sopratutto è in nostro possesso.
-* `==170== Conditional jump or move depends on uninitialised value(s)` non è indicata a quale istruzione si riferisca, ed è presto spiegato: stiamo operando sull'output di compilazione, non sul sorgente. 
+* `==18973== Conditional jump or move depends on uninitialised value(s)` non è indicata a quale istruzione si riferisca, ed è presto spiegato: stiamo operando sull'output di compilazione, non sul sorgente. 
   * Con questo messaggio, Valgrind indica una probabile causa di malfunzionamento, _ovvero un errore logico_. Memcheck osserva il programma durante le fasi di acquisizione dati (input, ndr), senza interagire con esso o la sua esecuzione. Memcheck agisce solamente quando tenta di utilizzare un dato non inizializzato il cui utilizzo ha sempre ripercussioni sul amento del programma (output, ndr). 
   * In questo caso, `b` non è inizializzata. Memcheck osserva che la variabile `b` è passata alla funzione \_IO\_printf e successivamente alla \_IO_vfrprintf ma sino a qui (Memcheck) non solleva alcuna osservazione. Di fatti, Memcheck interviene solamente quando in \_IO_Vfprintf si debba esaminare `b` per convertire il suo valore nel corrispondente ASCII, sollevando una osservazione.
   * _Prova a lanciare `valgrind gcc file.c` e confronta l'output con `valgrind ./file.o` (prima devi lanciare `gcc file.c -o file.o`). Cosa cambia? (Suggerimento: in un caso stai osservando l'esecuzione del programma)._
-* `==170== Use of uninitialised value of size 8` indica la natura del problema: la libreria [itoa.c](https://gist.github.com/mandrews/200846) permette di convertire un valore intero in una stringa (array di char terminante con un un null-pointer, ndr). Memcheck solleva l'eccezione durante la prima conversione (si veda la libreria). 
+* `==18973== Use of uninitialised value of size 8` indica la natura del problema: la libreria [itoa.c](https://gist.github.com/mandrews/200846) permette di convertire un valore intero in una stringa (array di char terminante con un un null-pointer, ndr). Memcheck solleva l'eccezione durante la prima conversione (si veda la libreria). 
+* `vfprintf (vfprintf.c:1631)`,`printf (printf.c:33)`,`t_1 (a_unitialized_value.c:10)` e`main (a_unitialized_value.c:4)` costituiscono l'elenco di eventi (a ritroso) che hanno generato l'osservazione (di Memcheck in questo caso). Ciò è possibile solo grazie alla compilazione con l'opzione `-g` che permette di ottener stack trace leggibili per noi umani, altrimenti avremmo indirizzi esadecimali.
 
 ## Stack Smashing
 
