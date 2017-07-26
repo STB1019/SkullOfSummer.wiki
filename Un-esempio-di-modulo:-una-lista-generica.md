@@ -253,7 +253,7 @@ Un'altra cosa: se andate nell'header di `list.h` nella repository vi accorgerete
 
     typedef struct list list;
 
-Questo è fatto perché gli sviluppatori fuori non devono sapere come è fatta esattamente la struttura `list`, ma la devono semplicemente usare tramite le API che voi avete fornito nell'header. Questo approccio permette di creare codice più flessibile: supponete che un giorno dobbiate modificare la struttura di `list` (per esempio togliendo il campo `size` per qualche motivo); se avete definito la struttura `list` nell'header potenzialmente tutti potrebbero aver usato il campo `size`. Con questo metodo invece è assicurato che solo `list.c` lo stia utilizzando. Questo approccia ha anche dei difetti: potrete infatti usare solo `list*`, ma non potrete mai definire una variabile di tipo `list` (giust'appunto perché al di fuori di `list.c`, nessuno sa quale sia l'esatto numero di byte occupato da `list`.
+Questo è fatto perché gli sviluppatori terzi non devono sapere come è fatta esattamente la struttura `list`, ma la devono semplicemente usare tramite le API che voi avete fornito nell'header. Questo approccio permette di creare codice più flessibile: supponete che un giorno dobbiate modificare la struttura di `list` (per esempio togliendo il campo `size` per qualche motivo); se avete definito la struttura `list` nell'header potenzialmente tutti potrebbero aver usato il campo `size`. Con questo metodo invece è assicurato che solo `list.c` lo stia utilizzando. Questo approccia ha anche dei difetti: potrete infatti usare solo `list*`, ma non potrete mai definire una variabile di tipo `list` (giust'appunto perché al di fuori di `list.c`, nessuno sa quale sia l'esatto numero di byte occupato da `list`).
 
 Riferimenti
 ===========
