@@ -533,9 +533,51 @@ Liberare la medesima area di memoria liberata precedentemente.
 
 ### Sorgente
 
+	#include <stdio.h>
+	 int main(){
+	    int tmp2[10];
+		tmp2[11] = 6;
+		free(tmp2);
+	    }
+
 ### Compilazione ed Output
 
+	a_unitialized_value.c: In function ‘main’:
+	a_unitialized_value.c:7:2: warning: implicit declaration of function ‘free’ [-Wimplicit-function-declaration]
+	  free(tmp2);
+	  ^
+	a_unitialized_value.c:7:2: warning: incompatible implicit declaration of built-in function ‘free’
+	a_unitialized_value.c:7:2: note: include ‘<stdlib.h>’ or provide a declaration of ‘free’
+	a_unitialized_value.c:7:2: warning: attempt to free a non-heap object ‘tmp2’ [-Wfree-nonheap-object]
+	  free(tmp2);
+	  ^
+
+Ed esecuzione:
+
+    Segmentation fault (core dumped)
+
 ### Output con Valgrind
+
+	==19361== Memcheck, a memory error detector
+	==19361== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
+	==19361== Using Valgrind-3.13.0 and LibVEX; rerun with -h for copyright info
+	==19361== Command: ./a.out
+	==19361== 
+	==19361== Invalid free() / delete / delete[] / realloc()
+	==19361==    at 0x4C2ECF0: free (vg_replace_malloc.c:530)
+	==19361==    by 0x400540: main (a_unitialized_value.c:7)
+	==19361==  Address 0x1fff000aa0 is on thread 1's stack
+	==19361==  in frame #1, created by main (a_unitialized_value.c:2)
+	==19361== 
+	==19361== 
+	==19361== HEAP SUMMARY:
+	==19361==     in use at exit: 0 bytes in 0 blocks
+	==19361==   total heap usage: 0 allocs, 1 frees, 0 bytes allocated
+	==19361== 
+	==19361== All heap blocks were freed -- no leaks are possible
+	==19361== 
+	==19361== For counts of detected and suppressed errors, rerun with: -v
+	==19361== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
 
 
 # Tool Usati
