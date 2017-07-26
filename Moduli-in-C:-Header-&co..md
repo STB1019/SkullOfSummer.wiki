@@ -1,6 +1,109 @@
+> **fonte** [c-modules](http://www.icosaedro.it/c-modules.html)
+
 In progetti complessi, dove occorre implementare diverse funzionalità per poter offrire un set specifico di servizi, risulta comodo suddividere in più file l'intero programma. Tali suddivisioni prendono il nome di _Moduli_, del tutto indipendenti gli uni dagli altri.
 
-Lo sviluppatore ha a disposizione due tipologie di file in cui poter distribuire il codice: l'**header** file, caratterizzato dall'estensione `.h` ed ulteriori file `.c`. _De facto_ si utilizza l'header file per dichiarare, lasciando al file c il compito di assegnare valori (nel caso di variabili) o definire la funzionalità (nel caso delle funzioni).
+Ciascun modulo è dodato di una interfaccia definita dal file `header.h` ed un ulteriore file `module.c` (_da ora in poi rispettivamente header e body,ndr_). L'header ha il compito di dichiarare variabili e metodi utilizzati nel body (con opportune convenzioni). 
+
+All'header spetta il compito di rendere accessibile a chiunque ne faccia richiesta, un determinato set di funzioni (non-static), dichiarandone il prototipo. Le variabili del modulo vengono dichiarate nell'header ed esplicitate nel body (se sono strutturate). Invece, le costanti sono dichiarate in toto all'interno dell'header.
+
+## Es. interfaccia modulo
+
+L'uso del modulo da parte di terzi, deve limitarsi alla sola conoscenza del suo header. Il Body deve rimanere celato (pertanto ciascuna dichiarazione deve essere il più esplicativa possibile). Di seguito, suggeriamo un modello per l'header non dissimile da quanto visto nella programmazione O.O.
+
+> Il modello è stato realizzato da Umberto Salsi.
+
+	/**
+	 * Skeleton example of a C module. Illustrates the general structure of a
+	 * module's interface.
+	 * @copyright 2008 by icosaedro.it di Umberto Salsi
+	 * @license as you wish
+	 * @author Umberto Salsi <salsi@icosaedro.it>
+	 * @version 2008-04-23
+	 * @file
+	 */
+
+	#ifndef module1_H
+	#define module1_H
+
+	/*
+	 * System headers required by the following declarations
+	 * (the implementation will import its specific dependencies):
+	 */
+	#include <stdlib.h>
+	#include <math.h>
+
+	/*
+	 * Application specific headers required by the following declarations
+	 * (the implementation will import its specific dependencies):
+	 */
+	#include "module2.h"
+	#include "module3.h"
+
+	/* Set EXTERN macro: */
+	#ifdef module1_IMPORT
+	    #define EXTERN
+	#else
+	    #define EXTERN extern
+	#endif
+
+	/* Constants declarations here. */
+
+	/* Types declarations here. */
+
+	/* Global variables declarations here. */
+
+	/* Function prototypes here. */
+
+	#undef module1_IMPORT
+	#undef EXTERN
+	#endif
+
+### Intestazione
+
+	/**
+	 * Skeleton example of a C module. Illustrates the general structure of a
+	 * module's interface.
+	 * @copyright 2008 by icosaedro.it di Umberto Salsi
+	 * @license as you wish
+	 * @author Umberto Salsi <salsi@icosaedro.it>
+	 * @version 2008-04-23
+	 * @file
+	 */
+
+Estremamente utile per spiegare le funzionalità del modulo, ma ancor di più per tool di documentazione (_Doxygen, ndr_).
+
+### Controllo per chiamate multiple
+
+    #ifndef module1_H
+    #define module1_H
+     ...
+    #endif
+
+Non è dato sapere quante volte un modulo venga chiamato all'interno dello stesso programma. Pertanto, è bene assicurarsi che vi sia una sola dichiarazione di variabili e prototipi.
+
+### Header di terze parti
+
+    #include <stdlib.h>
+    #include <math.h>
+    #include "module2.h"
+    #include "module3.h"
+
+Talvolta è necessario inserire librerie (o solo alcuni loro moduli) di sistema, oppure presenti nel nostro programma. Questo non mina assolutamente l'indipendenza tra i moduli, piuttosto incentiva il loro riuso.
+
+### EXTERN
+
+    #ifdef module1_IMPORT
+        #define EXTERN
+    #else
+        #define EXTERN extern
+    #endif
+    ...
+    #undef module1_IMPORT
+    #undef EXTERN
+
+Nell'implementazione del body (il file `*.c` avente lo stesso nome dell'header,ndr), viene definita la macro `module1_IMPORT` prima di includere il proprio header file. Così facendo, la macro `EXTERN` sarà "vuota" e tutte le variabili e funzioni pubbliche saranno accessibili tramite la sola inclusione dell'header nel proprio progetto.
+
+Pertanto utilizzando solamente l'header, e supponendo che non venga definita la macro prima dell'inclusione stessa dell'header, le variabili e funzioni pubbliche avranno l'attributo `extern`; pertanto la loro definizione sarà collocata altrove (ed è compito del linker indicare quest'ultima posizione).
 
 ## Bon-ton dell'Header
 
@@ -23,7 +126,7 @@ Durante l'implementazione, non è sempre facile mantenere uno stile corretto e c
 
 * __`static` è la prima opzione__ Le variabili "private", non accessibili al di fuori del modulo devono implementare l'attributo `static`. 
 
-* _Dati strutturati_ L'header deve contenere solo il riferimento alla struttura, senza che vi sia alcuna specifica di questa. Pertanto non vi sarà mai `struct { .. } asd;`, lasciando che la specifica sia data in input da terzi. Piuttosto, nell'header sarà opportuno inserire un suo sinonimo `typedef struct foo mod_k_tipo`, rispettando la convenzione di indicare l'appartenenza.
+* _Dati strutturati_ L'header deve contenere solo il riferimento alla struttura, senza che vi sia alcuna specifica di questa. Pertanto non vi sarà mai `struct { .. } asd;`, lasciando che la specifica sia data in input da terzi. Piuttosto, nell'header sarà opportuno inserire un suo sinonimo `typedef struct foo mod_k_tipo`, rispettando la convenzione di indicare l'appartenenza. _Nel caso di enum, per il medesimo principio delle funzioni di supporto, si suggerisce di dichiarare direttamente nell'header, anziché demandare a terzi._
 
 
 
