@@ -206,24 +206,42 @@ e l'output sarà
 
 Come esercizio,si consiglia di leggere l'output del preprocessore del classico programma helloWorld.
 
-##Direttive error e line: macro predefinite
+## Macro Predefinite, direttiva #error e #line
 
 Vi sono alcune macro predefinite utilizzabili per una futura verifica di informazioni: ad esempio
+
     __FILE__
+
 ritorna il nome del file sorgente da cui è stato creato il programma.
+
     __TIME__
     __DATE__
+
 ritornano data (formato MMM:DD:YYYY) e ora (formato HH:MM:SS di traduzione e
-   __LINE__
+
+    __LINE__
+
 la _presunta_ linea di codice eseguita in quel momento.
 Infine sono disponibili alcune direttive che ritornano la costante "1" in base al tipo di standard utilizzato.
 La macro
+
     __STDC__
-è definita "1" se il compilatore stà utilizzando lo standard ANSI
 
-Per una lista esaustiva la sezione Fonti è presente lo standard ISO/IEC 9899 e la sezione interessata.
+è definita "1" se il compilatore stà utilizzando lo standard ANSI.
+Per una lista esaustiva, nella sezione Fonti è presente lo standard ISO/IEC 9899 e la sezione interessata.
 
+Continuando la direttiva
 
+    #error @msg
+
+stampa un messaggio (@msg) su stderr, viene utilizzata in fase di debug, o in generale per segnalare errori in punti del programma. Quando il preprocessore incontra questa direttiva, stoppa il processo di preprocessamento e stampa il messaggio, cui forma e stile dipendono dal compilatore utilizzato
+
+Infine la direttiva
+
+    #line 45
+
+forza l'espansione della macro predefinita `__LINE__` al valore 45. 
+Questa direttiva è usata nel caso in cui si voglia un maggior controllo sul prompting dei messaggi di errore, oppure nel caso in cui si voglia modificare il punto di copia di un'header nell'output preprocessato(ad esempio se si necessita che firstHeader venga copiato dopo secondHeader si dovrà aggiungere in un punto opportuno la `#line`.
 
 ## Fonti
 
