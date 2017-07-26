@@ -128,5 +128,4 @@ Durante l'implementazione, non è sempre facile mantenere uno stile corretto e c
 
 * _Dati strutturati_ L'header deve contenere solo il riferimento alla struttura, senza che vi sia alcuna specifica di questa. Pertanto non vi sarà mai `struct { .. } asd;`, lasciando che la specifica sia data in input da terzi. Piuttosto, nell'header sarà opportuno inserire un suo sinonimo `typedef struct foo mod_k_tipo`, rispettando la convenzione di indicare l'appartenenza. _Nel caso di enum, per il medesimo principio delle funzioni di supporto, si suggerisce di dichiarare direttamente nell'header, anziché demandare a terzi._
 
-
-
+> **Attenzione**: utilizzando nell'header la dichiarazione `typedef struct foo mod_k_tipo`, non sarà possibile creare alcuna variabile di tipo `mod_k_tipo` ma al più variabili di tipo `mod_k_tipo*`[(Riferimento)](https://github.com/STB1019/SkullOfSummer/wiki/Un-esempio-di-modulo:-una-lista-generica#curiosit%C3%A0).
