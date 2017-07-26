@@ -185,14 +185,16 @@ _Per scrupolo ho scelto di ripetere due volte l'esecuzione del programma: il val
 
 
 * Le prime 5 righe di output svolgono la funzione di intestazione: ignorabili dato che il sorgente è chiaro e sopratutto è in nostro possesso.
-* `==18973== Conditional jump or move depends on uninitialised value(s)` non è indicata a quale istruzione si riferisca, ed è presto spiegato: stiamo operando sull'output di compilazione, non sul sorgente. 
-  * Con questo messaggio, Valgrind indica una probabile causa di malfunzionamento, _ovvero un errore logico_. Memcheck osserva il programma durante le fasi di acquisizione dati (input, ndr), senza interagire con esso o la sua esecuzione. Memcheck agisce solamente quando tenta di utilizzare un dato non inizializzato il cui utilizzo ha sempre ripercussioni sul amento del programma (output, ndr). 
-  * In questo caso, `b` non è inizializzata. Memcheck osserva che la variabile `b` è passata alla funzione \_IO\_printf e successivamente alla \_IO_vfrprintf ma sino a qui (Memcheck) non solleva alcuna osservazione. Di fatti, Memcheck interviene solamente quando in \_IO_Vfprintf si debba esaminare `b` per convertire il suo valore nel corrispondente ASCII, sollevando una osservazione.
-  * _Prova a lanciare `valgrind gcc file.c` e confronta l'output con `valgrind ./file.o` (prima devi lanciare `gcc file.c -o file.o`). Cosa cambia? (Suggerimento: in un caso stai osservando l'esecuzione del programma)._
 * `==18973== Use of uninitialised value of size 8` indica la natura del problema: la libreria [itoa.c](https://gist.github.com/mandrews/200846) permette di convertire un valore intero in una stringa (array di char terminante con un un null-pointer, ndr). Memcheck solleva l'eccezione durante la prima conversione (si veda la libreria). 
-* `vfprintf (vfprintf.c:1631)`,`printf (printf.c:33)`,`t_1 (a_unitialized_value.c:10)` e`main (a_unitialized_value.c:4)` costituiscono l'elenco di eventi (a ritroso) che hanno generato l'osservazione (di Memcheck in questo caso). Ciò è possibile solo grazie alla compilazione con l'opzione `-g` che permette di ottener stack trace leggibili per noi umani, altrimenti avremmo indirizzi esadecimali.
+* Con questo messaggio, Valgrind indica una probabile causa di malfunzionamento, _ovvero un errore logico_. Memcheck osserva il programma durante le fasi di acquisizione dati (input, ndr), senza interagire con esso o con la sua esecuzione. Memcheck (in questo caso) agisce perché si è tentato di utilizzare un dato non inizializzato (che può compromettere l'output del programma!).
+* In questo caso, `b` non è inizializzata. Memcheck osserva che la variabile `b` è passata alla funzione `\_IO\_printf` e successivamente alla `\_IO_vfrprintf` ma sino a qui (Memcheck) non solleva alcuna osservazione. Di fatto, Memcheck interviene solamente quando in `\_IO_Vfprintf` si esamina `b` per convertire il suo valore nel corrispondente ASCII, sollevando l'uso di una variabile utilizzata ma non inizializzata.
+* Prova a lanciare `valgrind gcc file.c` e confronta l'output con `valgrind ./file.o` (prima devi lanciare `gcc file.c -o file.o`). E' senssato? Cosa cambia? (Suggerimento: in un caso stai osservando l'esecuzione del programma).
+* `vfprintf (vfprintf.c:1631)`,`printf (printf.c:33)`,`t_1 (a_unitialized_value.c:10)` e`main (a_unitialized_value.c:4)` costituiscono lo *stack trace* (chiamate a funzione) che ha generato l'osservazione (di Memcheck in questo caso). Ciò è possibile solo grazie alla compilazione con l'opzione `-g` che permette di ottenere stack trace leggibili per noi umani, altrimenti avremmo indirizzi esadecimali poco comprensibili.
+* grazie allo *stack trace* possiamo andare a vedere qual'è il punto più profondo dello stack che risiede nel nostro codice (questo perché assumiamo che le librerie di sistema non hanno alcun bug): lì probabilmente ci sarà il bug. In questo caso dobbiamo andare a `a_unitialized_value.c:10`.
 
 ## Stack Smashing
+
+Lo stack smashing accade quando (in linea molto generale) il programma scrive al di fuori di un buffer di sua competenza. Maggiori dettagli [qui](https://en.wikipedia.org/wiki/Stack_buffer_overflow).
 
 ### Sorgente
 
@@ -381,7 +383,9 @@ _Per scrupolo ho scelto di ripetere due volte l'esecuzione del programma: il val
 
 ## Memory Leak
 
-Il software non rilascia la memoria inutilizzata. Per risolvere l'errore, è sufficiente aggiungere `free(pa)` prima del `return 0;`.
+Il software non rilascia la memoria inutilizzata.  Le **memory leak** sono uno dei peggiori errori che valgrind è in grado di intercettare. La pericolosità delle memory leak sta nel fatto che, se un programma perde byte in memoria gira per molto tempo, esso verrà brutalmente terminato quando saturerà l'intera memoria. **Tutti i programmi dovrebbero non avere alcuna memory leak.
+
+Nel codice sottostante per risolvere la memory leak è sufficiente aggiungere `free(pa)` prima del `return 0;`.
 
 ### Sorgente
 
@@ -425,9 +429,9 @@ _Nessun output da segnalare._
 
 * `HEAP SUMMARY: in use at exit: 8 bytes in 1 blocks total heap usage: 1 allocs, 0 frees, 8 bytes allocated` alla fine di ogni esecuzione di un qualsiasi programma, l'area di memoria da esso occupata deve sempre essere liberata. In questo riassunto dell'HEAP (memoria assegnata dinamicamente/casualmente, ndr), è facile intuire che si debba rivedere la parte di liberazione della memoria.
 
-* `8 bytes in 1 blocks are definitely lost in loss record 1 of 1` Memcheck non è in grado di indicare la motivazione per cui dei blocchi di memoria non vengano rilasciati adeguatamente (come già visto per `itoa`, le indicazioni portano a dove si è verificato il problema). In generale esistono due tipi di "leak":
-  *  **definitely lost** come in questo caso, è sufficiente ricontrollare la fase di rilascio della memoria, per risolvere pienamente il bug.
-  *  **probably lost** il software continua a non rilasciare correttamente l'area di memoria dell'HEAP, ma Memcheck imputa la causa all'uso di puntatori per raggiungere aree dell'HEAP casualmente (_funny things with pointers*_, ndr).
+* `8 bytes in 1 blocks are definitely lost in loss record 1 of 1` Memcheck non è in grado di indicare la motivazione per cui dei blocchi di memoria non vengano rilasciati adeguatamente: per esempio non può capire se hai fatto una `malloc` di troppo o un `free` in meno. Come già visto per `itoa`, valgrind però è in grado di dirti l'istruzione che ha generato la memory leak. In generale esistono due tipi di "leak":
+  *  **definitely lost**: la perdita di memoria è reale e concreta; devi quindi rivedere il codice per risolvere pienamente il bug. Un programma sano è un programma in cui i byte *definitely lost* sono 0.
+  *  **probably lost** Valgrind non è sicuro del fatto che il tuo programma abbia una memory leak. Questo accade quando il tuo programma fa cose molto strane con i puntatori (_funny things with pointers*_, ndr) e questi giri strani confondono valgrind: con *probably lost* Valgrind ti sta dicendo che *molto probabilmente ci sono memory leak, ma non ne può essere sicuro al 100%*.
   In questo caso conviene ripetere il test aggiungendo l'operazione `--track-origins=yes`.
 
 ## Invalid Free pt.1
