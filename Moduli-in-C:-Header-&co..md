@@ -115,16 +115,16 @@ Durante l'implementazione, non è sempre facile mantenere uno stile corretto e c
 
 * __Black Box__ Non devono esistere riferimenti ad altri moduli impliciti; il solo ed unico modo per recuperare funzioni di altri moduli è attraverso l'inclusione del rispettivo file header.
 
-* __Non solo prototipi__ Per alcune funzioni conviene esplicitarne il corpo direttamente nel file header, purché si rispettino le seguenti indicazioni ([suggerimento da parte di Michale Barr](http://embeddedgurus.com/barr-code/2011/03/do-inline-function-bodies-belong-in-c-header-files/)):
+* __Non solo prototipi__ Per alcune funzioni dette [Funzioni `inline`](https://github.com/STB1019/SkullOfSummer/wiki/Ottimizzazioni#inline-reserved-word) conviene esplicitarne il corpo direttamente nel file header, purché si rispettino le seguenti indicazioni ([suggerimento da parte di Michael Barr](http://embeddedgurus.com/barr-code/2011/03/do-inline-function-bodies-belong-in-c-header-files/)):
   * La funzione è utilizzata solo ed esclusivamente all'interno di altre funzioni prototipate dal file header.
   * La funzione è privata
   * La funzione rende più snello e facile da leggere il codice
 
-* __`extern` è l'ultima scelta__ Se fosse necessario utilizzare l'attributo `extern` per rendere accessibile una variabile al di fuori del suo modulo, _allora è necessario rivedere il codice sviluppato_. 
+* __`extern` è l'ultima scelta__ Se fosse necessario utilizzare l'attributo `extern` per rendere accessibile una variabile al di fuori del suo modulo, _potrebbe implicare una progettazione non ottimale_. 
 
-> **Commento** Come Studenti, riteniamo necessario vietare l'uso dell'extern per aumentare la qualità di progettazione del software. Riteniamo che il solo caso in cui riteniamo opportuno utilizzare tale attributo, sia dovuto all'inclusione di moduli il cui stesso inserimento nel programma in progettazione, potrebbe comportare malfunzionamenti e/o problematiche di compatibilità (o permessi) specifici.
+> **Commento** Come Studenti, riteniamo di riflettere attentamente prima di utilizzare `extern` _a cuor leggero_ al fine di aumentare la qualità di progettazione del software. Uno dei casi in cui è opportuno utilizzare tale attributo, sia dovuto all'inclusione di moduli il cui stesso inserimento nel programma in progettazione, potrebbe comportare malfunzionamenti e/o problematiche di compatibilità (o permessi) specifici.
 
-* __`static` è la prima opzione__ Le variabili "private", non accessibili al di fuori del modulo devono implementare l'attributo `static`. 
+* __`static` è la prima opzione__ Le variabili "private", non accessibili al di fuori del modulo devono implementare l'attributo `static` **nel body** (il file `*.c`) e non **nell'header**. 
 
 * _Dati strutturati_ L'header deve contenere solo il riferimento alla struttura, senza che vi sia alcuna specifica di questa. Pertanto non vi sarà mai `struct { .. } asd;`, lasciando che la specifica sia data in input da terzi. Piuttosto, nell'header sarà opportuno inserire un suo sinonimo `typedef struct foo mod_k_tipo`, rispettando la convenzione di indicare l'appartenenza. _Nel caso di enum, per il medesimo principio delle funzioni di supporto, si suggerisce di dichiarare direttamente nell'header, anziché demandare a terzi._
 
