@@ -105,6 +105,21 @@ Nell'implementazione del body (il file `*.c` avente lo stesso nome dell'header,n
 
 Pertanto utilizzando solamente l'header, e supponendo che non venga definita la macro prima dell'inclusione stessa dell'header, le variabili e funzioni pubbliche avranno l'attributo `extern`; pertanto la loro definizione sarà collocata altrove (ed è compito del linker indicare quest'ultima posizione).
 
+`extern` permette di separare la dichiarazione dalla definizione di una variabile. Per le funzioni, invece, il prototipo è la dichiarazione della stessa, mentre la sua definizione è l'implementazione del corpo della funzione. 
+
+> **extern** *type_var* *name_var*;
+
+L'attributo `extern` permette di dichiarare una variabile, tale per cui il compilatore è a conoscenza di questo identificatore ma la sua definizione è altrove (e spetterà al linker collegare la dichiarazione con la sua corrispettiva definizione). In altre parole, l'attributo `extern` permette di dichiarare una variabile la cui allocazione in memoria viene definita da terzi (un ulteriore _modulo_). 
+
+> A supporto, la dichiarazione è ciò di cui ha bisogno il compilatore, mentre la definizione è ciò di cui necessita il linker ((Riferimento))[https://stackoverflow.com/questions/1410563/what-is-the-difference-between-a-definition-and-a-declaration] ((Riferimento))[https://en.wikipedia.org/wiki/External_variable#Definition.2C_declaration_and_the_extern_keyword].
+
+_Ovviamente, se durante la fase di linking (dopo il compilatore) non dovesse esserci nessuna area di memoria allocata per la dichiarazione, spetterà al linker sollevare l'eccezione._
+
+Per le funzioni, la loro dichiarazione (con il corrispettivo prototipo) non beneficia dell'uso dell'`extern` perché implicito. 
+
+> Ricordati che è possibile avere più dichiarazioni (di variabili) e prototipi di funzione, ma sempre una ed una sola loro definizione. 
+
+
 ## Bon-ton dell'Header
 
 Durante l'implementazione, non è sempre facile mantenere uno stile corretto e coerente; specie durante la suddivisione dei moduli per le varie cartelle del nostro programma. Pertanto, ecco in [soccorso l'articolo scritto da Michael Barr](http://embeddedgurus.com/barr-code/2010/11/what-belongs-in-a-c-h-header-file/):
