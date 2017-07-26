@@ -14,6 +14,8 @@ Summary
 9. [Modularità in C: header & company](https://github.com/STB1019/SkullOfSummer/wiki/Moduli-in-C:-Header-&co.);
 
 ***
+**PAUSA PRANZO!!!!**
+***
 
 10. [Un esempio di modulo: una lista generica](https://github.com/STB1019/SkullOfSummer/wiki/Un-esempio-di-modulo:-una-lista-generica);
 11. [Intercettare le memory leaks: Valgrind](https://github.com/STB1019/SkullOfSummer/wiki/Valgrind);
