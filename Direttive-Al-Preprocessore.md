@@ -1,8 +1,8 @@
-# Direttive Al Preprocessore
+# Direttive al Preprocessore
 
 Come già visto nelle altre pagine della wiki, il preprocessore è un componente 
 ausiliario al compilatore che rende la fase di scrittura del codice piu agevole
-ai programmatori. Di fatto si permette di direzionare il compilatore verso il risultato
+ai programmatori. Di fatto permette di direzionare il compilatore verso il risultato
 desiderato. Sono alla base della macro-programming e si rivelano molto utili, specie
 all'aumentare della complessità, dimensione e dispersione del codice.
 ## #include
@@ -31,7 +31,10 @@ Se ogni header file contiene dichiarazioni e prototipi, ad ognuno di essi è ass
     }
 
 Se i concetti di Header e Sorgenti sono diversi agli occhi di un programmatore, non lo sono dal punto di vista del compilatore dato che è una pura convenzione;
-il preprocessore si limita a un copy-paste del contenuto degli header prima della compilazione effettiva.    
+il preprocessore si limita a un copy-paste del contenuto degli header prima della compilazione effettiva.
+Attenzione alla sintassi della direttiva: nel caso di GCC `#include <stdio.h>` cercherà l'header specificato nelle cartelle di sistema (su bash è disponibile il comando `locate stdio.h`, solitamente /usr/include).
+`#include "myHeader.h"` cercherà invece anche nella working directory, nel path di sistema e nei path specificati dopo l'opzione -i quando richiamate il compiler.
+
 
 ## #define
 
