@@ -111,7 +111,8 @@ Pertanto utilizzando solamente l'header, e supponendo che non venga definita la 
 
 L'attributo `extern` permette di dichiarare una variabile, tale per cui il compilatore è a conoscenza di questo identificatore ma la sua definizione è altrove (e spetterà al linker collegare la dichiarazione con la sua corrispettiva definizione). In altre parole, l'attributo `extern` permette di dichiarare una variabile la cui allocazione in memoria viene definita da terzi (un ulteriore _modulo_). 
 
-> A supporto, la dichiarazione è ciò di cui ha bisogno il compilatore, mentre la definizione è ciò di cui necessita il linker ((Riferimento))[https://stackoverflow.com/questions/1410563/what-is-the-difference-between-a-definition-and-a-declaration] ((Riferimento))[https://en.wikipedia.org/wiki/External_variable#Definition.2C_declaration_and_the_extern_keyword].
+> A supporto, la dichiarazione è ciò di cui ha bisogno il compilatore, mentre la definizione è ciò di cui necessita il linker [https://stackoverflow.com/questions/1410563/what-is-the-difference-between-a-definition-and-a-declaration]((Riferimento))
+ [https://en.wikipedia.org/wiki/External_variable#Definition.2C_declaration_and_the_extern_keyword]((Riferimento)).
 
 _Ovviamente, se durante la fase di linking (dopo il compilatore) non dovesse esserci nessuna area di memoria allocata per la dichiarazione, spetterà al linker sollevare l'eccezione._
 
