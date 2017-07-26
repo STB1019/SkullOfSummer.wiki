@@ -217,7 +217,7 @@ ritorna il nome del file sorgente da cui è stato creato il programma.
     __TIME__
     __DATE__
 
-ritornano data (formato MMM:DD:YYYY) e ora (formato HH:MM:SS di traduzione e
+ritornano data (formato MMM:DD:YYYY) e ora (formato HH:MM:SS) di traduzione e
 
     __LINE__
 
