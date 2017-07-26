@@ -12,8 +12,8 @@ Attualmente (2017) Valgrind include sei validi strumenti:
 
 Ed altri tre in fase sperimentale:
 * Rilevatore di sovrascrittura di aree di memoria globale e dello STACK
-* A second heap profiler that examines how heap blocks are used
-* A SimPoint basic block vector generator.
+* Un "heap profiler" secondario che esamina come i blocchi nell'heap vengono effettivamente usati dal programma
+* un generatore di "SimPoint basic block vector";
 
 # Tutorial Valgrind
 
