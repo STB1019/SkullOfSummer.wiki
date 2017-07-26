@@ -569,17 +569,18 @@ Liberare la medesima area di memoria liberata precedentemente.
 
 > Fonte: [Manuale](http://valgrind.org/docs/manual/mc-manual.html#mc-manual.overview)
 
-Memcheck si occupa di individuare gli errori relativi alla memoria, tematica comune per programmi in C e C++.
+Memcheck si occupa di individuare gli errori relativi alla memoria, tematica comune per programmi in C e C++; ecco una lista di quali comportamenti potenzialmente nocivi (del programma in esame) sia in grado di individuare:
+
 * Accessi illeciti ad indirizzi di memoria, causati ad esempio da:
-  * gestendo direttamente un set di blocchi di memoria
-  * sovvrascrivendo aree di memoria non appartenenti al programma 
-  * accesso a memoria precedentemente libera
+  * gestione diretta un set di blocchi di memoria
+  * sovrascrittura aree di memoria non appartenenti al programma 
+  * accesso a memoria precedentemente liberata
 * Utilizzo di valori non definiti, ad esempio
   * variabili che non son state inizializzate
   * variabili inizializzate da altre contenenti valore indefinito.
 * Liberare non correttamente la memoria, ripetendo l'operazione o liberando aree di memoria appartenenti ad altri programmi, ad esempio : `malloc/new/new[]` e `free/delete/delete[]`
-* Sovvrascrivere i puntatori `src` e `dst` in funzioni come `memcpy`.
+* Sovrascrivere i puntatori `src` e `dst` in funzioni come `memcpy`.
 * Fornire un valore equivoco (negativo ad esempio) al valore per dimensionare la funzione di allocazione memoria.
 * Perdite di memoria
 
-Memcheck fornisce anche Il profilo della memoria per l'Execution Trees, aggiungendo l'opzione `--xtree-memory` ed il comando `xtmemory`.
+Memcheck fornisce anche il profilo della memoria per l'Execution Trees, aggiungendo l'opzione `--xtree-memory` ed il comando `xtmemory`.
