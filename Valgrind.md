@@ -48,6 +48,21 @@ Tutto bene!
 
 Lanciando il comando `valgrind --leak-check=full  ./helloworld.out` otteniamo
 
+	==18981== Memcheck, a memory error detector
+	==18981== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
+	==18981== Using Valgrind-3.13.0 and LibVEX; rerun with -h for copyright info
+	==18981== Command: ./a.out
+	==18981== 
+	Hello world
+	==18981== 
+	==18981== HEAP SUMMARY:
+	==18981==     in use at exit: 0 bytes in 0 blocks
+	==18981==   total heap usage: 1 allocs, 1 frees, 1,024 bytes allocated
+	==18981== 
+	==18981== All heap blocks were freed -- no leaks are possible
+	==18981== 
+	==18981== For counts of detected and suppressed errors, rerun with: -v
+	==18981== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 
 * Il numero ad inizio riga indica il `PID` del processo. Utile in caso rimanesse "appeso" nella nostra macchina (specie se su server).
 * Senza alcuna specifica, Valgrind ha lanciato il tool **MemCheck** al fine di individuare inconsistenze relative alla memoria, dato che è il tool di default per Valgrind. Al più si può specificarne l'uso con l'opzione `--tool=memcheck`, in caso di combinazioni particolari.
