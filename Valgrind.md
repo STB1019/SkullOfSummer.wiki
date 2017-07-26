@@ -21,7 +21,11 @@ Tutto ciò che serve per usare valgrind è una singola riga di comando struttura
 
 > **valgrind** _options_ _your-program_
 
-Ricordati di compilare il tuo programma in modalità "debug", ossia con la flag `-g` del compilatore
+Ricordati di compilare il tuo programma in modalità "debug", ossia con la flag `-g` del compilatore:
+
+    gcc -g my_awesome_program.c -o my_awesome_program
+
+Inoltre ricorda che valgrind è difficilmente compatibile con le flag di ottimizzazione del compilatore (`-O1`, `-O2`, `-Os` e `-O3`): pertanto non usarlo quando stai compilando in modo ottimizzato.
 
 _Non verranno presentate tutte le opzioni disponibili, ma solo alcune: per un elenco completo prova `valgrind --help`_
 
