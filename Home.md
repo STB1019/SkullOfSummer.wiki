@@ -1,7 +1,19 @@
-Welcome to the SkullOfSummer wiki! This page is intended as main entry point for the Skull of summer manual.
+Benvenuti alla Wiki della *Skull of Summer*! Gli elementi contenuti nella wiki sono da intendersi come un piccolo manuale che tratta dei vari argomenti della skull.
 
-Summary
-=======
+Disclaimer
+==========
+> Il materiale raccolto non si ritiene sostutivo di alcun corso accademico o di qualsiasi altro livello. Piuttosto risulta essere l'insieme di appunti condivisi tra studenti.
+
+Organizzazione
+==============
+
+Per ogni argomento trattato, dove possibile, sono stati inseriti i riferimenti in modo che ogni persona curiosa possa approfondire la sezione di suo interesse. L'intera wiki dovrebbe essere spiegata nella prima giornata (giornata e mezza) della Skull. 
+
+**Good luck and have fun!**
+
+
+Indice
+======
 
 1. [Ripasso dei concetti base di C](https://github.com/STB1019/SkullOfSummer/wiki/Ripasso-dei-concetti-base-di-C);
 2. [Il processo di compilazione: come si arriva ad un eseguibile?](https://github.com/STB1019/SkullOfSummer/wiki/Il-processo-per-costruire-il-programma);
