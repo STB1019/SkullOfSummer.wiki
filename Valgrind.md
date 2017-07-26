@@ -4,14 +4,14 @@
 
 Attualmente (2017) Valgrind include sei validi strumenti: 
 
-* Memory Error Detector
-* Two thread error detectors
-* A cache and branch-prediction profiler
-* A call-graph generating cache and branch-prediction profiler
-* heap profiler.
+* Rilevatore errori di memoria
+* Due rilevatori per errori legati ai thread
+* Agente per la misurazione della cache e delle predizioni delle diramazioni (salti condizionati)
+* Agente per la realizzazione grafica degli esiti di misurazione della cache e delle predizioni delle diramazioni
+* Agente per l'analisi dell'area di HEAP
 
 Ed altri tre in fase sperimentale:
-* A stack/global array overrun detector
+* Rilevatore di sovrascrittura di aree di memoria globale e dello STACK
 * A second heap profiler that examines how heap blocks are used
 * A SimPoint basic block vector generator.
 
