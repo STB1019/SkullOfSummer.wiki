@@ -32,8 +32,10 @@ Se ogni header file contiene dichiarazioni e prototipi, ad ognuno di essi è ass
 
 Se i concetti di Header e Sorgenti sono diversi agli occhi di un programmatore, non lo sono dal punto di vista del compilatore dato che è una pura convenzione;
 il preprocessore si limita a un copy-paste del contenuto degli header prima della compilazione effettiva.
-Attenzione alla sintassi della direttiva: nel caso di GCC `#include <stdio.h>` cercherà l'header specificato nelle cartelle di sistema (su bash è disponibile il comando `locate stdio.h`, solitamente /usr/include).
-`#include "myHeader.h"` cercherà invece anche nella working directory, nel path di sistema e nei path specificati dopo l'opzione -i quando richiamate il compiler.
+Attenzione alla sintassi della direttiva: 
+
+* nel caso di `#include <stdio.h>` GCC cercherà l'header specificato nelle cartelle di sistema (su bash è disponibile il comando `locate stdio.h`, solitamente /usr/include) e, nel caso in cui non lo trovi, cercherà nei percorsi include definiti dalla flag `-I` e nella CWD;
+* `#include "myHeader.h"` cercherà invece direttamente nella working directory e nei percorsi definiti da `-I`;
 
 
 ## #define
@@ -61,7 +63,7 @@ in una condizione if
 si incapperebbe in un errore di compilazione.
 
 Come visto le direttive iniziano sempre per "#", inoltre terminano alla prima sequenza "\n" trovata anche se è possibile 
-espanderle su più linee mettendo a fine riga un carattere "\"
+espanderle su più linee mettendo a fine riga un carattere "\\"
 
 ## #undef
 
