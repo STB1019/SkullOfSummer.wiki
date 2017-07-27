@@ -17,7 +17,7 @@ Indice
 
 1. [Ripasso dei concetti base di C](https://github.com/STB1019/SkullOfSummer/wiki/Ripasso-dei-concetti-base-di-C);
 2. [Il processo di compilazione: come si arriva ad un eseguibile?](https://github.com/STB1019/SkullOfSummer/wiki/Il-processo-per-costruire-il-programma);
-3. [Direttive al preprocessore](https://github.com/STB1019/SkullOfSummer/wiki/Direttive-Al-Preprocessore);
+3. [Direttive al preprocessore](https://github.com/STB1019/SkullOfSummer/wiki/Direttive-al-Preprocessore);
 4. [Enum, Union e Struct](https://github.com/STB1019/SkullOfSummer/wiki/Tag:-Enum,-Union,-Struct);
 5. [Puntatori a funzione](https://github.com/STB1019/SkullOfSummer/wiki/Puntatori-a-Funzione);
 6. [Utilizzi del Typedef](https://github.com/STB1019/SkullOfSummer/wiki/Typedef);
