@@ -116,10 +116,11 @@ L' header myHeader.h qui sopra deve essere corretto in:
 
     #ifndef MYHEADER_H
      #define MYHEADER_H
+    //definizione di myHeader.h
     #endif
 
-che è un esempio di quelle che in C sono dette _guardie_, pattern utile per evitare questa condizione di copia multipla. Nello specifico la guardia testa con un ifndef la definizione di una macro ausiliaria che verrà definita alla prima inclusione di myHeader.h .
-Quando verrà incluso anotherHeader.h, il preprocessore skipperà automaticamente fino al successivo #endif, evitando appunto di copiare due volte lo stesso header. 
+che è un esempio di quelle che in C sono dette _guardie_, pattern utile per evitare questa condizione di copia multipla. Nello specifico la guardia testa con un ifndef la definizione di una macro che verrà definita alla prima inclusione di myHeader.h .
+Se tutta la definizione di myHeader è racchiusa nel blocco #ifndef, quando verrà incluso anotherHeader.h, il preprocessore skipperà automaticamente fino al successivo #endif, evitando appunto di copiare due volte lo stesso header. 
 
 ## Direttive Pragma
 
