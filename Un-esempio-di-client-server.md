@@ -124,14 +124,13 @@ _Per la lista completa si rimanda alla fonte_
 
 protocollo | numero | alias | descrizione
  --- | --- | --- | ---
-hopopt | 0 | HOPOPT | # IPv6 Hop-by-Hop Option [RFC1883]
-ipv6	41	IPv6		# Internet Protocol, version 6
-ipv6-route 43	IPv6-Route	# Routing Header for IPv6
-ipv6-frag 44	IPv6-Frag	# Fragment Header for IPv6
-ipv6-icmp 58	IPv6-ICMP	# ICMP for IPv6
-ipv6-nonxt 59	IPv6-NoNxt	# No Next Header for IPv6
-ipv6-opts 60	IPv6-Opts	# Destination Options for IPv6
-
+hopopt | 0 | HOPOPT | IPv6 Hop-by-Hop Option [RFC1883]
+ipv6 | 41 | IPv6 |Internet Protocol, version 6
+ipv6-route | 43 | IPv6-Route | Routing Header for IPv6
+ipv6-frag | 44 | IPv6-Frag | Fragment Header for IPv6
+ipv6-icmp | 58 | IPv6-ICMP | ICMP for IPv6
+ipv6-nonxt | 59 | IPv6-NoNxt | No Next Header for IPv6
+ipv6-opts | 60 | IPv6-Opts | Destination Options for IPv6
 
 _Tipologie di protocollo IPv6 otteneibile con il comando `cat /etc/protocols | grep IPv6`
 
