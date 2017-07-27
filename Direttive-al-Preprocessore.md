@@ -96,29 +96,30 @@ Un'altro esempio per verificare che una macro sia definita usando la direttiva `
 
 ## Guardie
 
-Un problema di notevole importanza è quello della "eredità multipla", ovvero la condizione in cui lo stesso header viene
-incluso piu volte:
-Si supponga di definire uno o più header che implementano la stessa macro
+Si supponga di definire uno o più header gerarchicamente o logicamente conessi fra loro come:
 
     //file myheader.h
     #define NUMBER 59
 
     //file anotherHeader.h
-    #header "myheader.h"
-    #define NUMBER 70
+    #include "myheader.h"
+    Int aFunc();
+
+    //file anotherHeader.c che implementa aFunc()
 
     //file mySource.c
     #include "myheader.h"
     #include "anotherHeader.h"
 
 si genera un errore di compilazione dovuto al fatto che l'header myHeader è stato incluso due volte.
-gli header qui sopra devono essere corretti:
+L' header myHeader.h qui sopra deve essere corretto in:
 
-    #ifndef NUMBER
-     #define NUMBER 59
+    #ifndef MYHEADER_H
+     #define MYHEADER_H
     #endif
 
-che è un esempio di quelle che in C sono dette _guardie_, pattern utile per evitare questa condizione di eredità multipla.
+che è un esempio di quelle che in C sono dette _guardie_, pattern utile per evitare questa condizione di copia multipla. Nello specifico la guardia testa con un ifndef la definizione di una macro ausiliaria che verrà definita alla prima inclusione di myHeader.h .
+Quando verrà incluso anotherHeader.h, il preprocessore skipperà automaticamente fino al successivo #endif, evitando appunto di copiare due volte lo stesso header. 
 
 ## Direttive Pragma
 
