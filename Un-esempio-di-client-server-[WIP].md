@@ -75,12 +75,24 @@ Per il nostro script sono necessarie le definizioni di `sockaddr_in`, `sockaddr_
 La struttura `sockaddr_in` è utilizzata per salvare la configurazione del socket; è doveroso assicurarsi la validità dei parametri inseriti, affinchè sia possibile istanziare la comunicazione nelle diverse fasi. Al suo interno sono definiti i seguenti attributi:
 
 tipo | nome attributo | Desc
----|---
+---|--- | ---
 sa_family_t | sin_family | AF_INET, definita in sys/socket.h
 in_port_t | sin_port | Numero della porta
 struct in_addr | sin_addr | Indirizzo IP
 
+### sockaddr_storage
 
+> [Riferimento](http://pubs.opengroup.org/onlinepubs/000095399/basedefs/sys/socket.h.html#tag_13_61)
+
+Definito nell'header del `socket.h` (o quanto meno questa è l'indicazione secondo lo standard), dovrebbe essere:
+
+* sufficientemente grande per contenere tutte le specifiche di protocollo supportate
+
+* risolvere le problematiche di allineamento dei dati inseriti, che affliggerebbe qualsiasi puntatore a questa struttura. _Senza un accurato allineamento, ogni puntatore dovrebbe puntare a differenti byte di memoria, a seconda di quale specifica di protocollo viene utilizzata_.
+
+`sockaddr_storage` dovrebbe contenere strutture di tipo `sa_family_t` e `ss_family`.
+Se `sockaddr_storage` viene utilizzato con un _cast_ come `sockaddr`, l'attributo di tipo `ss_family` dovrebbe contenere le informazioni che consentono di mappare il `sockaddr` ricevuto nell'attributo di tipo `sa_family`.
+In alternativa, quando `sockaddr_storage` viene utilizzato con un _cast_ della specifica del protocollo, l'attributo di tipo `ss_family` contiene le informazioni per mappare secondo la specifica desiderata, nella struttura di tipo `sa_family_t`. 
 
 # Server
 
