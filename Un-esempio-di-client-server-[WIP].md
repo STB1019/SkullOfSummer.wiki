@@ -61,7 +61,7 @@ _Tipologie di protocollo IPv6 otteneibile con il comando `cat /etc/protocols | g
 
 ### sa_family_t
 
-Di norma è definito dall'header come unsigned integer, contiene "address Family".
+Di norma è definito dall'header come unsigned integer, ed ha il solo compito di supportare `sockaddr_storage` per il casting dei puntatori.
 
 ## netinet/in.h
 
