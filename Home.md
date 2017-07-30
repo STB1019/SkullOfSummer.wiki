@@ -2,7 +2,7 @@ Benvenuti alla Wiki della *Skull of Summer*! Gli elementi contenuti nella wiki s
 
 Disclaimer
 ==========
-> Il materiale raccolto non si ritiene sostutivo di alcun corso accademico o di qualsiasi altro livello. Piuttosto risulta essere l'insieme di appunti condivisi tra studenti.
+> Il materiale raccolto non si ritiene sostitutivo di alcun corso accademico o di qualsiasi altro livello. Piuttosto risulta essere l'insieme di appunti condivisi tra studenti.
 
 Organizzazione
 ==============
@@ -36,7 +36,7 @@ Indice
 14. [Un piccolissimo esempio con CMake](https://github.com/STB1019/SkullOfSummer/wiki/CMake:-un-esempio-piccolissimo);
 15. [Comunicazione client-server](https://github.com/STB1019/SkullOfSummer/wiki/Un-esempio-di-client-server);
 16. [Static e dynamic linking: static && shared libraries]();
-17. [Basi e criteri per ottimizzazione semiautomaticamente il codice](https://github.com/STB1019/SkullOfSummer/wiki/Ottimizzazioni);
+17. [Basi e criteri per ottimizzare semiautomaticamente il codice](https://github.com/STB1019/SkullOfSummer/wiki/Ottimizzazioni);
 
 
 
