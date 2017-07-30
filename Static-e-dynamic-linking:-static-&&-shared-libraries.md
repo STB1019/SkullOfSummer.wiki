@@ -50,10 +50,10 @@ Da questa brevissima spiegazione delle libreria dinamiche si possono dedurre alc
 
 Per quanto concerne il processo di associazione eseguibile-libreria dinamica, esso è possibile in 2 varietà:
 
-* **Position Dependent Code**;
+* **Load Time Relocation**;
 * **Position Independent Code**;
 
-La differenza è sottile e complicata. I curiosi possono vederla nella sezione "Curiosità".
+La differenza è sottile è disponibile nei link [Load Time Relocation](http://eli.thegreenplace.net/2011/08/25/load-time-relocation-of-shared-libraries/) e [Position Independent Code](http://eli.thegreenplace.net/2011/11/03/position-independent-code-pic-in-shared-libraries/).
 
 ### Nomenclatura delle shared library ###
 
@@ -116,14 +116,16 @@ Rimane però lo domanda: dove posso mettere i file header? E già che ci siamo, 
 * mettere i file "\*.a" e "\*.so" in una cartella standardizzata (come "/usr/lib", "/lib" o la più sensata "/usr/local/lib"): in questo modo in fase di compilazione non si dovranno inserire flag `-L`;
 * mettere i file "\*.h" in una sottocartella di una cartella standardizzata dal sistema (come "/usr/include", "/include" o la più sensata "/usr/local/include"). La sottocartella dovrebbe avere il "LINKER NAME" della libreria: in questo modo le direttiva "#include" che inseriscono header di una libreria particolare saranno ben visibili. Seguendo questo approccio otteresti una situazione di questo genere nel file system (ipotizzando una libreria dinamica):
 
-    /usr
-     /local
-      /lib
-       libmyawesomelib.so
-      /include
-       /myawesomelib
+```
+/usr
+  /local
+    /lib
+      libmyawesomelib.so
+    /include
+      /myawesomelib
         randutils.h
         mathutils.h
+```
 
 Nell'eseguibile sfruttante la libreria avresti:
 
@@ -146,10 +148,6 @@ Nell'eseguibile sfruttante la libreria avresti:
         }
         printf("a random number between %d and %d is %d\n", a, b, randRange(a, b, true, true));
     }
-
-
-Curiosità
-=========
  
 Riferimenti
 ===========
@@ -159,3 +157,5 @@ Riferimenti
 * SONAME di una libreria dinamica: https://stackoverflow.com/a/14613602/1887602;
 * Trattazione delle librerie statiche e dinamiche: http://docencia.ac.upc.edu/FIB/USO/Bibliografia/unix-c-libraries.html;
 * Come installare i file di libreria nel sistema? (leggi i commenti alla domanda!): https://stackoverflow.com/q/41360283/1887602;
+* Load time relocation: http://eli.thegreenplace.net/2011/08/25/load-time-relocation-of-shared-libraries/;
+* Position Indepedent Code: http://eli.thegreenplace.net/2011/11/03/position-independent-code-pic-in-shared-libraries/;
