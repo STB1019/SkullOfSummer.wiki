@@ -13,7 +13,7 @@ Le librerie sono collegate ad un programma in fase di compilazione dal **linker*
 
 2. `-l` ti permette di definire **qual'è la libreria** che ti interessa utilizzare. Questo flag è opportuno metterlo sempre alla fine del comando `gcc` (l'ordine dei comandi impartiti al `gcc` **ha** importanza) e **senza** spazi.
 
-Il codice degli esempi proposti in questa pagina è reperibile qui.
+Il codice degli esempi proposti in questa pagina è reperibile [qui](https://github.com/STB1019/SkullOfSummer/tree/master/Libraries).
 
 Librerie statiche
 -----------------
@@ -36,6 +36,8 @@ Per usare una libreria è necessario eseguire i seguenti comandi:
 
     gcc -g -c useawesome.c -o userawesome.o #costruzione del nostro eseguibile
     gcc -g useawesome.o -L. -lawesomestatic -o useawesomeStatic #linking alla libreria statica
+
+dove al flag `-l` abbiamo posizionato il **LINKER NAME** della libreria (vedi "Nomenclatura delle shared library" per ulteriori informazioni).
 
 Librerie dinamiche
 ------------------
@@ -63,9 +65,37 @@ Ogni shared library ha:
 * un `REALNAME` ossia una stringa che soddisfa il pattern "SONAME.[MINOR-NUMBER].[RELEASE-NUMBER]" ed è solitamente il nome del file che concretamente è presente nel file system. Estendendo "SONAME", il pattern di "REALNAME" è "lib[NAME][API-VERSION].so.[MAJOR-VERSION].[MINOR-VERSION].[RELEASE-NUMBER]";
 * un `LINKER NAME`, ossia una stringa che da usare sul linker che identifica la libreria stessa.
 
-Per intenderci, la nostra libreria dinamica reperibile 
+Per intenderci, la nostra libreria dinamica reperibile [qui](https://github.com/STB1019/SkullOfSummer/tree/master/Libraries) avrà:
 
+* come "SONAME" "libawesomeshared.so"
+* come "REALNAME" "libawesomeshared.so"
+* come "LINKER NAME" "awesomeshared" 
 
+### Come si costruiscono? ###
+
+Per costruire una shared library bisogna leggermente modificare il processo di compilazione. In particolare bisogna aggiungere il flag `-fPIC` ad ogni compilazione di file oggetto da inserire nella libreria:
+
+    gcc -g -fPIC -c mathutils.c -o mathutils.o
+    gcc -g -fPIC -c randutils.c -o randutils.o
+
+In seguito bisogna creare la libreria vera e propria tramite il comando:
+
+    #costruzione della libreria
+    gcc -g -shared -Wl,-soname,libawesomeshared.so mathutils.o randutils.o -o libawesomeshared.so
+
+Mi raccomando nella sottostringa "-Wl,-soname,libawesomeshared.so" **non ci vanno spazi aggiuntivi**!
+
+### Come si usano? ###
+
+Per usare una libreria dinamica bisogna eseguire dei passi simili rispetto a quelli fatti con la libreria statica. In particolare:
+
+    gcc -g useawesome.c -L. -lawesomeshared -o useawesomeShared
+
+dove al flag `-l` abbiamo posizionato il **LINKER NAME** della libreria. Ricorda che tra `-l` e il nome della libreria **non ci vanno spazi**.
+
+Curiosità
+=========
+ 
 Riferimenti
 ===========
 
