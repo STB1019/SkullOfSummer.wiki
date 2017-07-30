@@ -7,11 +7,13 @@ Una soluzione molto più sensata è quella di creare delle **librerie**.
 Librerie
 ========
 
+Le librerie sono collegate ad un programma in fase di compilazione dal **linker**. Quando si vuole **usare** una libreria in uno dei propri programmi è necessario conoscere 2 flag del `gcc`:
+
+1. `-L` ti permette di definire **dove andare a cercare le librerie** che ti interessano. Oltre alle directory specificate da `-L`, il `gcc` cerca anche in altre cartelle di sistema (per esempio `/usr/lib`). Tuttavia, se tu hai posizionato una libreria in una cartella del file system non convenzionale, questa flag ti permette di notificarlo al `gcc`;
+
+2. `-l` ti permette di definire **qual'è la libreria** che ti interessa utilizzare. Questo flag è opportuno metterlo sempre alla fine del comando `gcc` (l'ordine dei comandi impartiti al `gcc` **ha** importanza) e **senza** spazi.
+
 Il codice di questi esempi è reperibile qui.
-
-Definizioni
------------
-
 
 Librerie statiche
 -----------------
@@ -30,8 +32,15 @@ Ricorda che all'interno della libreria sarà presente soltanto il codice relativ
 
 ### Come si usano? ###
 
-Usare una libreria statica è facile
+Per usare una libreria è necessario eseguire i seguenti comandi:
 
+    gcc -g -c useawesome.c -o userawesome.o #costruzione del nostro eseguibile
+    gcc -g useawesome.o -L. -lawesomestatic -o useawesomeStatic #linking alla libreria statica
+
+Librerie dinamiche
+------------------
+
+Le librerie dinamiche sono anch'esse collezioni di file "\*.o" aggregate in un unico file con estensione \"*.so". Le librerie dinamiche sono anch'esse associate ad un codice in compilazione durante la fase di linking
 
 Riferimenti
 ===========
