@@ -198,8 +198,8 @@ L'espressione `pointer->attributo_1` è analoga ad `variabile.attributo_1`, ed e
 
 Prima di poter assegnare un qualsiasi valore all'attributo d, è necessario definire la dimensione come segue
 
-   int m = 5; //qualsiasi valore
-   struct s *p = malloc(sizeof (struct s) + sizeof (double [m]));
+    int m = 5; //qualsiasi valore
+    struct s *p = malloc(sizeof (struct s) + sizeof (double [m]));
 
 Di seguito abbiamo diverse dichiarazioni (alcuni valide ed altre no) usando la medesima dichiarazione di struttura riportata poco sopra:
 
