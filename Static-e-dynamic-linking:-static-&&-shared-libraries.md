@@ -13,7 +13,7 @@ Le librerie sono collegate ad un programma in fase di compilazione dal **linker*
 
 2. `-l` ti permette di definire **qual'è la libreria** che ti interessa utilizzare. Questo flag è opportuno metterlo sempre alla fine del comando `gcc` (l'ordine dei comandi impartiti al `gcc` **ha** importanza) e **senza** spazi.
 
-Il codice di questi esempi è reperibile qui.
+Il codice degli esempi proposti in questa pagina è reperibile qui.
 
 Librerie statiche
 -----------------
@@ -40,10 +40,35 @@ Per usare una libreria è necessario eseguire i seguenti comandi:
 Librerie dinamiche
 ------------------
 
-Le librerie dinamiche sono anch'esse collezioni di file "\*.o" aggregate in un unico file con estensione \"*.so". Le librerie dinamiche sono anch'esse associate ad un codice in compilazione durante la fase di linking
+Le librerie dinamiche sono anch'esse collezioni di file "\*.o" aggregate in un unico file con estensione \"*.so". Le librerie dinamiche sono anch'esse associate ad un codice in compilazione durante la fase di linking ma, a differenza delle libreria statiche, il codice della libreria non viene immediatamente inserito all'interno dell'eseguibile; spiegando meglio:
+per il compilatore è necessario in fase di compilazione, sapere che tutte le funzioni/variabili non definite nel programma sono definite in almeno una libreria dinamica definita (altrimenti il programma non compilerà) tuttavia il codice della libreria **non viene affatto inserito nell'eseguibile**.
+Quando l'utente lancerà il programma (ossia in fase di runtime), il sistema operativo andrà a leggere nell'eseguibile la lista di librerie dinamiche che il programma necessita per funzionare, andrà a cercarle in specifici luoghi del file system, associerà il codice macchina dell'eseguibile con il codice macchina della libreria e quindi farà partire l'eseguibile vero e proprio.
+
+Da questa brevissima spiegazione delle libreria dinamiche si possono dedurre alcuni fatti: primo fra tutti l'eseguibile sarà di dimensioni ridotte, siccome che il codice necessario non è totalmente presente nell'eseguibile. Secondariamente c'è la possibilità che il codice macchina della libreria possa essere condiviso tra più applicativi, risparmiando così memoria in runtime. Terzo fatto è che probabilmente ci sarà un rallentamento dato che il sistema operativo deve in un qualche modo collegare l'eseguibile con le shared library.
+
+Per quanto concerne il processo di associazione eseguibile-libreria dinamica, esso è possibile in 2 varietà:
+
+* **Position Dependent Code**;
+* **Position Independent Code**;
+
+La differenza è sottile e complicata. I curiosi possono vederla nella sezione "Curiosità".
+
+### Nomenclatura delle shared library ###
+
+Prima di andare a capire come si costruiscono e su usano le shared library, dobbiamo necessariamente vedere le convenzioni sui nomi delle shared library.
+
+Ogni shared library ha:
+
+* un `SONAME`, ossia una stringa che soddisfa il pattern "lib[NAME][API-VERSION].so.[major-version]" (dove "API-VERSION" è solitamente vuoto);
+* un `REALNAME` ossia una stringa che soddisfa il pattern "SONAME.[MINOR-NUMBER].[RELEASE-NUMBER]" ed è solitamente il nome del file che concretamente è presente nel file system. Estendendo "SONAME", il pattern di "REALNAME" è "lib[NAME][API-VERSION].so.[MAJOR-VERSION].[MINOR-VERSION].[RELEASE-NUMBER]";
+* un `LINKER NAME`, ossia una stringa che da usare sul linker che identifica la libreria stessa.
+
+Per intenderci, la nostra libreria dinamica reperibile 
+
 
 Riferimenti
 ===========
 
+* Programmare librerie statiche e dinamiche: http://tldp.org/HOWTO/Program-Library-HOWTO/shared-libraries.html;
 * Inclusione di header in una static library: https://stackoverflow.com/q/27660713/1887602;
-*
+* SONAME di una libreria dinamica: https://stackoverflow.com/a/14613602/1887602
