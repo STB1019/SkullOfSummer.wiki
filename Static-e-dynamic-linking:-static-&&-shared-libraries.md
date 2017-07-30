@@ -93,6 +93,61 @@ Per usare una libreria dinamica bisogna eseguire dei passi simili rispetto a que
 
 dove al flag `-l` abbiamo posizionato il **LINKER NAME** della libreria. Ricorda che tra `-l` e il nome della libreria **non ci vanno spazi**.
 
+Dove posizionare header e librerie nel file system
+==================================================
+
+Fino ad ora abbiamo parlato di dove sono posizionate le funzioni nella libreria. nell'esempio proposto [qui](https://github.com/STB1019/SkullOfSummer/tree/master/Libraries) il programma eseguibile sa che la libreria offre una funzione con un protitpo particolare e quindi riesce a richiamarla senza bisogno di un header (nota che non abbiamo incluso "ranutils.h" in "awesome.c"). Tuttavia in librerie gigntesche (100 e passa funzioni e variabili) è impensabile generare una libreria senza generare anche i rispettivi header della libreria stessa!
+
+La realtà è che questa non è una problematica di **compilazione**, ma è un problema di **installazione della libreria**.
+Per poter usare gli header della libreria è necessario che qualcuno prenda tutti gli header che la libreria usa e li copi-incolli da qualche parte nel file system (possibilmente in un posto standardizzato). Si può quindi ben capire che, in generale, una libreria in C non è un singolo file nel file system, ma:
+
+ * un file "\*.a" or "\.so" (a seconda del tipo di libreria);
+ * una lista di tutti gli header che la libreria utilizza;
+
+Successivamente quando lo sviluppatore va a creare un programma che sfrutta la libreria (sia statica che dinamica) egli andrà a includere l'header copiato nel posto standardizzato. Essendo standardizzato, il programmatore includerà l'header nel seguente modo:
+
+    #include <randutils.h>
+
+Notare che da nessuna parte c'è scritto il nome della libreria che contiene "randutils.h". Se tu stessi usando 100 librerie dinamiche questo potrebbe essere un problema!
+Nel compilare il programma che usa la libreria il compilatore andrà a cercare nella cartella del file system standardizzata, troverà "randutils.h" e potrà quindi includere con successo l'header. Se si usa un IDE, includendo l'header l'IDE sarà in grado di darvi la lista di funzioni utilizzabili.
+
+Rimane però lo domanda: dove posso mettere i file header? E già che ci siamo, dove mettiamo il file "\*.so" o "\*.a" che rappresenta il codice macchina della libreria stessa? In realtà non esiste un modo standardizzato. Comunque una buona soluzione è quella:
+
+* mettere i file "\*.a" e "\*.so" in una cartella standardizzata (come "/usr/lib", "/lib" o la più sensata "/usr/local/lib"): in questo modo in fase di compilazione non si dovranno inserire flag `-L`;
+* mettere i file "\*.h" in una sottocartella di una cartella standardizzata dal sistema (come "/usr/include", "/include" o la più sensata "/usr/local/include"). La sottocartella dovrebbe avere il "LINKER NAME" della libreria: in questo modo le direttiva "#include" che inseriscono header di una libreria particolare saranno ben visibili. Seguendo questo approccio otteresti una situazione di questo genere nel file system (ipotizzando una libreria dinamica):
+
+    /usr
+     /local
+      /lib
+       libmyawesomelib.so
+      /include
+       /myawesomelib
+        randutils.h
+        mathutils.h
+
+Nell'eseguibile sfruttante la libreria avresti:
+
+    #include <myawesomelib/randutils.h>
+    #include <stdio.h>
+    #include <stdbool.h>
+
+    int main() {
+        char buffer[100];
+        int a, b;
+
+        printf("choose first number: ");
+        if (fgets(buffer, 100, stdin)) {
+            sscanf(buffer, "%d", &a);
+        }
+
+        printf("choose second number: ");
+        if (fgets(buffer, 100, stdin)) {
+            sscanf(buffer, "%d", &b);
+        }
+        printf("a random number between %d and %d is %d\n", a, b, randRange(a, b, true, true));
+    }
+
+
 Curiosità
 =========
  
@@ -103,3 +158,4 @@ Riferimenti
 * Inclusione di header in una static library: https://stackoverflow.com/q/27660713/1887602;
 * SONAME di una libreria dinamica: https://stackoverflow.com/a/14613602/1887602;
 * Trattazione delle librerie statiche e dinamiche: http://docencia.ac.upc.edu/FIB/USO/Bibliografia/unix-c-libraries.html;
+* Come installare i file di libreria nel sistema? (leggi i commenti alla domanda!): https://stackoverflow.com/q/41360283/1887602;
