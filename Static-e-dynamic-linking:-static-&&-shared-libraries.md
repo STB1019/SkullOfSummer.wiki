@@ -148,6 +148,19 @@ Nell'eseguibile sfruttante la libreria avresti:
         }
         printf("a random number between %d and %d is %d\n", a, b, randRange(a, b, true, true));
     }
+
+Curiosità
+=========
+
+Usiamo il programma `nm` per vedere che cosa cambia nell'eseguibile "useawesome" quando compiliamo con una libreria dinamica rispetto ad una statica. Eseguiamo le seguenti istruzioni (output disponibile in [qui](https://github.com/STB1019/SkullOfSummer/tree/master/Libraries)):
+
+    nm useawesomeShared > nm_shared
+    nm useawesomeStatic > nm_static
+
+`nm` permette di capire quali sono i simboli macchina definiti in un eseguibile piuttosto che in una libreria.
+Se andiamo a fare un `diff` noteremo che nel caso dell'eseguibile con la libreria statica la funzione `randRange` è definita come "T", ossia all'interno dell'eseguibile stesso mentre con la libreria dinamica essa è definita con la flag "U", ossia che il riferimento è indefinito: ciò significa che questo riferimento deve essere popolato all'esecuzione del programma.
+
+Se invece usiamo `nm` sulla libreria dinamica scoprimero che la funzione `randRange` è ben definita all'interno della libreria (marcata con "T").
  
 Riferimenti
 ===========
