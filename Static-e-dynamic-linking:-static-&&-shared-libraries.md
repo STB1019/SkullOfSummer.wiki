@@ -99,6 +99,7 @@ Curiosità
 Riferimenti
 ===========
 
-* Programmare librerie statiche e dinamiche: http://tldp.org/HOWTO/Program-Library-HOWTO/shared-libraries.html;
+* Link principale per programmare librerie statiche e dinamiche: http://tldp.org/HOWTO/Program-Library-HOWTO/shared-libraries.html;
 * Inclusione di header in una static library: https://stackoverflow.com/q/27660713/1887602;
-* SONAME di una libreria dinamica: https://stackoverflow.com/a/14613602/1887602
+* SONAME di una libreria dinamica: https://stackoverflow.com/a/14613602/1887602;
+* Trattazione delle librerie statiche e dinamiche: http://docencia.ac.upc.edu/FIB/USO/Bibliografia/unix-c-libraries.html;
