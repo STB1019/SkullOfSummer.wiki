@@ -98,7 +98,7 @@ Una regola **importantissima** è che un elemento (variabile, costante, funzione
     void handle_foo(foo f);
 
     //foo_manager.c
-    #include "foo_manager.c"
+    #include "foo_manager.h"
     #include <stdio.h>
     void handle_foo(foo f) {
          char* fullName = getStringOfFoo(f);
