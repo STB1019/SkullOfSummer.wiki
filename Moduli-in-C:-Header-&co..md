@@ -28,7 +28,7 @@ Nello specifico vanno inseriti nell'header:
 Viceversa nel body:
 
 * tutte le **definizioni** delle funzioni che hai definito nel header, **senza static**;
-* tutte le **definizioni** di funzioni "private" che il tuo modulo ha bisogno per fare il suo lavoro, definita **con static**: queste funzioni saranno visibili solo dal modulo stesso e nessun altro;
+* tutte le **definizioni** di funzioni "private" di cui il tuo modulo ha bisogno per fare il suo lavoro, definita **con static**: queste funzioni saranno visibili solo dal modulo stesso e nessun altro;
 * tutte le **definizioni** di variabili globali di modulo private, marcate con **static**;
 * tutte le **definizioni** delle variabili dichiarate con **extern** nell'header;
 * eventuali MACRO che il tuo modulo usa: le macro qui definite saranno visibili ed usabili solo dal modulo stesso;
