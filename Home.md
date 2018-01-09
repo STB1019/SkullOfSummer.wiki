@@ -39,7 +39,11 @@ Indice
 17. [Basi e criteri per ottimizzare semiautomaticamente il codice](https://github.com/STB1019/SkullOfSummer/wiki/Ottimizzazioni);
 
 
+***
+APPROFONDIMENTI
+***
 
+A. [Const](https://github.com/STB1019/SkullOfSummer/wiki/Const);
 
 
 
