@@ -69,7 +69,10 @@ void increase(int* const a) {
 }
 ```
 
-Il puntatore è una copia, quindi il `const` non aiuta!
+Il puntatore è una copia, quindi il `const` non aiuta! Citando Patrick:
+
+> IMO there's no point to consting the pointer itself (or any other function parameter). The constness of the pointed to area is important, it tells the reader that there are no side effects via this pointer, but the constness of the pointer itself conveys no useful information, neither for compiler nor for the programmer.
+
 Un uso invece molto utile è per rappresentare un puntatore ad un valore costante. Per esempio:
 
 ```
@@ -86,36 +89,44 @@ Senza nemmeno vedere il body della funzione, un programmatore può **immediatame
 Cosa non è const
 ================
 
+`const` **non** rappresenta una costante. `const` dice solo che quella variabile non può essere direttamente modificata.
+Considera questo esempio (scritto da Linus):
 
-lvalue
-------
+```
+#include <stdio.h>
+	int	v;
+	int	*p;
+	void	f(const int *);
+	int main(void) {
+		p = &v;
+		f(&v);
+		return 0;
+	}
+	void f(const int *vp) {
+		int i, j;
+		i = *vp;
+		*p = 7;
+		j = *vp;
+		printf("%d, %d\n", i, j);
+	}
+```
 
+nonostante `vp` sia un puntatore variabile ad una "costante", `i` e `j` avranno valori completamente diversi! Ciò è reso possibile dall'**aliasing**: `const` **dice solo che l'accesso all'area di memoria tramite la variabile qualificata con `const` non permette la modifica, ma nulla viene detto riguardo possibili altri accessi alla stessa area di memoria**(nell'esempio di Linus il puntatore `p`). Questo è il motivo per cui lo standard ha una definizione di `const` che riguarda gli `lvalue`.
 
-> An lvalue is an expression with an object type or an incomplete type other than void;53)
-> if an lvalue does not designate an object when it is evaluated, the behavior is undefined.
-> When an object is said to have a particular type, the type is specified by the lvalue used to
-> designate the object. A modifiable lvalue is an lvalue that does not have array type, does
-> not have an incomplete type, does not have a const-qualified type, and if it is a structure
-> or union, does not have any member (including, recursively, any member or element of
-> all contained aggregates or unions) with a const-qualified type.
+Sia `vp` che `p` riferiscono alla **stessa** area di memoria, solo che accedendo con `vp` puoi solo leggere mentre accedendo con `p` puoi anche scriverci dentro. Vedi quindi `const` come un modo di accesso ristretto all'area di memoria.
+Fai in modo che una funzione ritorni `const int*` se non vuoi che lo sviluppatore possa modificare la variabile, ritorna `int*` se invece gli vuoi dare gli accessi di "root".
 
-> The name ‘‘lvalue’’ comes originally from the assignment expression E1 = E2, in which the left
-> operand E1 is required to be a (modifiable) lvalue. It is perhaps better considered as representing an
-> object ‘‘locator value’’. What is sometimes called ‘‘rvalue’’ is in this International Standard described
-> as the ‘‘value of an expression’’.
-> An obvious example of an lvalue is an identifier of an object. As a further example, if E is a unary
-> expression that is a pointer to an object, *E is an lvalue that designates the object to which E points
+Offuscamento dell'implementazione
+=================================
 
-> The properties associated with qualified types are meaningful only for expressions that
-> are lvalues.
-	
-> If an attempt is made to modify an object defined with a const-qualified type through use
-> of an lvalue with non-const-qualified type, the behavior is undefined
-
-> IMO there's no point to consting the pointer itself (or any other function parameter). The constness of the pointed to area is important, it tells the reader that there are no side effects via this pointer, but the constness of the pointer itself conveys no useful information, neither for compiler nor for the programmer.
+Il qualifier `const` può essere **aggiunto** nella *definizione* di una funzione, anche se esso non era presente nella *dichiarazione*. Questo perché, a volte, la modifica o meno di un puntatore dipende dall'implementazione stessa. Per esempio la funzione `void print_model(const my_big_model* model)` modifica `model`? In un'implementazione magari no mentre magari in un'altra viene modificato perché viene popolata una cache nel modello stesso. Mettendo `const` solo nell'implementazione pertinente si generalizza la dichiarazione della funzione stessa.
 
 Riferimenti
 ===========
 
 * [Linus Torvalds tratta di const](http://yarchive.net/comp/const.html);
 * [Un commento illuminante di Patrick Schlüter](https://stackoverflow.com/a/13181696/1887602);
+* [Discussione sulla pericolosità del casting da const a non const](https://wiki.sei.cmu.edu/confluence/display/c/EXP05-C.+Do+not+cast+away+a+const+qualification);
+* [Quando il casting da const a non const è necessario](https://codereview.stackexchange.com/questions/9547/casting-const-pointer-to-non-const-pointer-when-using-struct-iovec);
+* [Perché non si può inizializzare un puntatore ad una costante con un puntatore a variabile?](http://c-faq.com/ansi/constmismatch.html);
+* Standard C99 sezione 6.7.3
