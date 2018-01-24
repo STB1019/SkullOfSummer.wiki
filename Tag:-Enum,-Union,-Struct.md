@@ -43,12 +43,12 @@ _Dichiarazione mista_
 
 La dichiarazione dell'`enum` non è vincolata al numero di righe (purché si rispetti la sintassi):
 
-   typedef enum{
-   ELUX,
-   VALOTTI,
-   ING_VECCHIA,
-   ING_NUOVA
-   } modulo;
+    typedef enum{
+    ELUX,
+    VALOTTI,
+    ING_VECCHIA,
+    ING_NUOVA
+    } modulo;
 
 ## Leggibilità
 
