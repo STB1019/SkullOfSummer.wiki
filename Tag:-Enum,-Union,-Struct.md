@@ -77,6 +77,7 @@ enum numerations_mista {
 int main() {
     printf("%d %d %d %d %d",a,b,c,d,e);      //0 14 13 -2 -1
 }
+```
 
 ## Leggibilità
 
@@ -84,8 +85,47 @@ Come visto per i `typedef` ([wiki](https://github.com/STB1019/SkullOfSummer/wiki
 
 # Union
 
-`union` permette di definire una struttura dati specifica: è possibile salvare al più il valore di uno solo dei suoi attributi. Una variabile definita definita come `union` è sufficiente per contenere il più grande tra i suoi attributi. 
-Un puntatore ad una variabile `union` non cambia a seconda di quale attributo sia stato istanziato; inoltre, il puntatore sarà sempre riferito al primo byte in cui la `union` è allocata in memoria.
+Una variabile definita definita come `union` è sufficiente per contenere il più grande tra i suoi attributi: ogni attirbuto della union condivide la stessa area di memoria; per cui modificare un attributo della union può modificare immediatamente i rimanenti attributi della stessa. 
+In pratica: il puntatore di ogni attributo all'interno della union punterà sempre al primo byte in cui la `union` è allocata in memoria.
+
+Le union sono ottime per gestire (efficaciemente a livello di memoria) un insieme di attributi in cui uno ed uno solo è valido in un qualunque istante di tempo. Per esempio supponiamo di dover gestire un dato generico letto dalla command line:
+
+```
+typedef enum {
+    VAR_INT,
+    VAR_LONG,
+    VAR_CHAR,
+    VAR_STRING
+} possible_value_t;
+
+typedef union {
+    int* int_val;
+    long* long_val;
+    char* char_val;
+    char* string_val;
+} actual_value_t;
+```
+
+Supponi di aver letto qualcosa dalla commandline avente un particolare tipo (e che tu sappia esattamente il tipo che hai letto): l'`enum` definisce cosa è stato letto mentre la `union` contiene un puntatore in cui immagazzinare il valore letto. Il codice potrebbe essere una cosa di questo tipo:
+
+switch (possible_value) {
+    case VAR_INT:
+        actual_value.int_val = //malloc pointer and save data from strtol
+        break;
+    case VAR_LONG:
+        actual_value.long_val = //malloc pointer and save data from strtol
+        break;
+    case VAR_CHAR:
+        actual_value.char_val = //malloc pointer and save data from *((char*)args[i])
+        break;
+    case VAR_STRING:
+        actual_value.string_val = //malloc pointer and save data from a copy of args[i]
+        break;
+    default:
+        fprintf(stderr, "tipo non valido\n");
+        exit(1);
+        break;
+}
 
 ![Esempio](http://www.studytonight.com/c/images/union-and-structure-storage-comparison.gif)
 [Ref](http://www.studytonight.com/c/images/union-and-structure-storage-comparison.gif)
