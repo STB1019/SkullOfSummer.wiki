@@ -277,8 +277,6 @@ Di seguito abbiamo diverse dichiarazioni (alcuni valide ed altre no) usando la m
 
 > **Fonte** : WG14/N1256 Committee Draft — Septermber 7, 2007 ISO/IEC 9899:TC3 (ISO 31−11, ISO/IEC 646, ISO/IEC 2382−1:1993, ISO 4217, ISO 8601, ISO/IEC 10646,  IEC 60559:1989)[Link](http://www.open-std.org/jtc1/sc22/wg14/www/docs/n1256.pdf)
 
-# Dark Side
-
 # Curiosità
 
 Le union possono essere usate per creare comportamenti molto complessi e poci debuggabili, come ad esempio questo (notare che `valgrind` intercettsa diversi problemi con questo programma!):
