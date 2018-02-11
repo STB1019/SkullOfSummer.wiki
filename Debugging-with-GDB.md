@@ -99,3 +99,4 @@ Referenze
 - [slide sul gdb](https://www.cs.umd.edu/~srhuang/teaching/cmsc212/gdb-tutorial-handout.pdf);
 - [GDB cheat sheet](http://darkdust.net/files/GDB%20Cheat%20Sheet.pdf);
 - [Step vs. Next](https://groups.google.com/forum/#!topic/uw.cs.cs246/hHJIr06JRJY);
+- [Interfacce grafiche per il GDB (compresa tui)](https://reverseengineering.stackexchange.com/questions/1392/decent-gui-for-gdb);
