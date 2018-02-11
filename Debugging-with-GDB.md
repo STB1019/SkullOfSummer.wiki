@@ -6,7 +6,7 @@ A volte *valgrind* non è sufficiente per risolvere un problema. Vi serve blocca
 Esempio
 =======
 
-E' possibile visionare un esempio in cui si può smanettare con il gdb in [questo link]():
+E' possibile visionare un esempio in cui si può smanettare con il gdb in [questo link](https://github.com/STB1019/SkullOfSummer/blob/master/gdb/gdb_example.c):
 
 ```
 ```
