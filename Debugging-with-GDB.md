@@ -46,7 +46,9 @@ Il gdb (se avrai inserito il breakpoint nel posto giusto) si fermerà. A questo 
 - `step`: vai avanti di un'istruzione nel programma;
 - `run`: rifai partire il programma da 0;
 - `next`: esegui l'intera riga all'interno della funzione in cui ti trovi (esegue anche tutte le sottofunzioni in quella riga);
-- `step`: eseguit la riga all'interno della funzione in cui ti trovi (se la riga richiama una sottofunzione, entra in quella sottofunzione);
+- `step`: esegui la riga all'interno della funzione in cui ti trovi (se la riga richiama una sottofunzione, entra in quella sottofunzione);
+- `print <espressione>`: stampa a video il risultato dell'espressione C. Potrebbe essere `print l`, `print l->head` o `add_element(l,10)` (quest'ultima ha dei side effects sull'intera esecuzione del programma dato che aggiunge un nuovo elemento!);
+- `where`: stampa lo stack trace dell'istruzione in cui ti trovi. Utile per capire che giro il programma ha fatto per arrivare fino a quella riga.
 
 Dato il programma con breakpoint in linea 61:
 ```
@@ -68,6 +70,18 @@ add_element (l=0x602010, el=1) at gdb_example.c:16
 16		struct list_cell_t* cell = malloc(sizeof(struct list_cell_t)); //error! wrong size_t //prima riga della subroutine add_element
 (gdb)
 ```
+
+Puoi visionare i breakpoint inseriti con `info breakpoints` ed eliminare i breakpoint che non vuoi più con `delete <numero_breakpoint>` dove `<numero_breakpoint>` è il numero del breakpoint visionabile con `info`.
+
+## Aggiungere un watch ##
+
+I `watch` sospendono il programma non appena la variabile osservata dal `watch` muta di valore. Per esempio:
+
+```
+watch l
+```
+
+Il watch vale solo se la modifica viene eseguita nella stessa funzione in cui hai aggiunto il watch.
 
 ## GDB cheat sheet ##
 
