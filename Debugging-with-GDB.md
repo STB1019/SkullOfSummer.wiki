@@ -6,6 +6,11 @@ A volte *valgrind* non è sufficiente per risolvere un problema. Vi serve blocca
 Esempio
 =======
 
+E' possibile visionare un esempio in cui si può smanettare con il gdb in [questo link]():
+
+```
+```
+
 Usare il GDB
 ============
 
@@ -92,6 +97,24 @@ Una lista di tutte le funzionalità è disponibile in questo [GDB cheat sheet](h
 
 ## Interfaccia grafica ##
 
+Il GDB ha un'interfaccia grafica built-in chiamata **tui**. E' primitiva, ma per basse esigenze funziona benissimo. Per attivarla esegui:
+
+> gdb -tui <nome_eseguibile_da_debuggare>
+
+Per esempio:
+
+> gcc -g gdb_example.c -o gdb_example && gdb -tui ./gdb_example
+
+![](https://beej.us/guide/bggdb/coredump.png)
+[Immagine da Beej's Quick Guide to GDB](https://beej.us/guide/bggdb/coredump.png)
+
+L'interfaccia grafica in sé non è facile da navigare, ma comunque è un buon modo per capire  cosa si sta facendo. Alcuni comandi sono:
+
+* `Page up`: vai su di una schermata nel file visualizzato dalla tui;
+* `Page down`: vai giù di una schermata nel file visualizzato dalla tui;
+* `Freccia su`: vai su di una riga nel file visualizzato dalla tui;
+* `Freccia giù`: vai giù di una riga nel file visualizzato dalla tui; 
+* `Ctrl+x+a` attiva o disattiva la schermata tui. Utile se vuoi scorrere la history dei tuoi comandi;
 
 Referenze
 =========
@@ -100,3 +123,4 @@ Referenze
 - [GDB cheat sheet](http://darkdust.net/files/GDB%20Cheat%20Sheet.pdf);
 - [Step vs. Next](https://groups.google.com/forum/#!topic/uw.cs.cs246/hHJIr06JRJY);
 - [Interfacce grafiche per il GDB (compresa tui)](https://reverseengineering.stackexchange.com/questions/1392/decent-gui-for-gdb);
+- [Tutorial di tui](http://davis.lbl.gov/Manuals/GDB/gdb_21.html);
