@@ -44,6 +44,7 @@ APPROFONDIMENTI
 ***
 
 A. [Const](https://github.com/STB1019/SkullOfSummer/wiki/Const);
+B. [Basi di debugging con il GDB](https://github.com/STB1019/SkullOfSummer/wiki/Debugging-with-GDB);
 
 
 
