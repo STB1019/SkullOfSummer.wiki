@@ -11,8 +11,21 @@ Tutte le dichiatazioni di `struct`, `union` e tutti i tipi numerabili (come `enu
 
 # Enum
 
-`enum` permette di dichiarare _enumeration_, ovvero un array composto da _enumeratori_, a cui viene assegnato un valore intero specifico. Tale valore può essere assegnato esplicitamente, oppure implicitamente associando il valore numerico successivo al precedente enumeratore.
-> **enum** _nome-enumerations_ **{**_nome-enumeratore-0_**,**_nome-enumeratore-1_**,**_..._**}**
+`enum` permette di dichiarare _enumeration_, ovvero un insieme finito di `int` semanticamente simile. A ciascun `int` appartenente all'`enum` viene assegnato un valore intero specifico. Tale valore può essere assegnato esplicitamente, oppure implicitamente associando il valore numerico successivo al precedente enumeratore.
+> **enum** _nome-enumerations_ **{**_nome-enumeratore-0_**,**_nome-enumeratore-1_**,**_..._**}**.
+
+Gli enum sono molto utili quando, per esempio, si deve popolare una variabile che può assumere solo be precisi valori interi. Si supponga per esempio che, in un programma, la variabile `season` rappresenti una stagione. Invece di implicitamente assegnare:
+
+ - 0 per la primavera;
+ - 1 per l'estate;
+ - 2 per l'autunno;
+ - 3 per  l'inverno;
+
+è molto meglio usare un `enum`:
+
+> typedef enum { SPRING, SUMMER, FALL, WINTER } seasons_t;
+
+In questo modo, nel codice, non ci saranno magic numbers sparsi ovunque, ma identificatori ben riconoscibili!
 
 ## Dichiarazione implicita, esplicita e mista
 
@@ -20,35 +33,49 @@ Tutte le dichiatazioni di `struct`, `union` e tutti i tipi numerabili (come `enu
 
 _Dichiarazione esplicita del valore degli enumeratori_
 
-    enum numerations_esplicita {a=30,b=11,c=34,d=27,e=4};
-    ...
+```
+enum numerations_esplicita {
+    a=30,
+    b=11,
+    c=34,
+    d=27,
+    e=4
+};
+
+int main() {
     printf("%d %d %d",a,b,c);       //30 11 34
-    ...
+}
+```
 
 _Dichiarazione implicita del valore degli enumeratori_
 
-    enum numerations_implicita {a,b,c,d,e};
-    ...
+```
+enum numerations_implicita {
+    a,
+    b,
+    c,
+    d,
+    e
+};
+
+int main() {
     printf("%d %d %d",a,b,c);      //0 1 2
-    ...
+}
 
 _Dichiarazione mista_
 
-    enum numerations_implicita {a,b=14,c,d=-2,e};
-    ...
+```
+enum numerations_mista {
+    a,
+    b=14,
+    c,
+    d=-2,
+    e
+};
+
+int main() {
     printf("%d %d %d %d %d",a,b,c,d,e);      //0 14 13 -2 -1
-    ...
-
-### Dichiarazione su più righe
-
-La dichiarazione dell'`enum` non è vincolata al numero di righe (purché si rispetti la sintassi):
-
-    typedef enum{
-    ELUX,
-    VALOTTI,
-    ING_VECCHIA,
-    ING_NUOVA
-    } modulo;
+}
 
 ## Leggibilità
 
