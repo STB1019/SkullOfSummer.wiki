@@ -240,6 +240,7 @@ int main() {
     (*struct_var).val2
     struct_var->val2;
 }
+```
 
 In caso di inizializzazione della variabile, è possibile definire gli attributi con la forma compatta, rispettando l'ordine in cui questi sono dichiarati:
 
