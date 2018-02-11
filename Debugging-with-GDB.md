@@ -6,8 +6,10 @@ A volte *valgrind* non è sufficiente per risolvere un problema. Vi serve blocca
 Esempio
 =======
 
-Richiamare il GDB
-=================
+Usare il GDB
+============
+
+## Richiamare il GDB ##
 
 Per usare il gdb, è necessario **compilare** il programma usando il flag di compilazione `-g`, ossia quello che permette di aggiungere informazioni di debug nel compilato creato dal `gcc`. usare la seguente linea di comando per attivare il gdb sul programma da debuggare:
 
@@ -27,7 +29,7 @@ vi permetterà di vedere tutte le funzionalità del debugger. Per far girare il 
 
 Se non avete inserito breakpoints o altre cose, il programma girerà come al solito.
 
-# Aggiungere un breakpoint
+## Aggiungere un breakpoint ##
 
 Un breakpoint è una istruzione che prima di essere eseguita, farà sospendere l'esecuzione del programma in modo tale che tu programmatore possa osservare lo stato del programma ottenuto a quel particolare punto. Per aggiungere un break point:
 
@@ -38,7 +40,12 @@ Per esempio:
 > break gdb_example.c:58
 > run
 
-Il gdb (se avrai inserito il breakpoint nel posto giusto) si fermerà. A questo punto potra
+Il gdb (se avrai inserito il breakpoint nel posto giusto) si fermerà. A questo punto potrai immettere nuovi comandi, come ad esempio:
+
+- `continue`: riprendi l'esecuzione del programma;
+- `step`: vai avanti di un'istruzione nel programma;
+- `run`: rifai partire il programma da 0;
+- `next`: esegui l'intera 
 
 ## GDB cheat sheet ##
 
@@ -47,4 +54,6 @@ Una lista di tutte le funzionalità è disponibile in questo [GDB cheat sheet](h
 Referenze
 =========
 
-- [slide sul gdb](https://www.cs.umd.edu/~srhuang/teaching/cmsc212/gdb-tutorial-handout.pdf)
+- [slide sul gdb](https://www.cs.umd.edu/~srhuang/teaching/cmsc212/gdb-tutorial-handout.pdf);
+- [GDB cheat sheet](http://darkdust.net/files/GDB%20Cheat%20Sheet.pdf);
+- [Step vs. Next](https://groups.google.com/forum/#!topic/uw.cs.cs246/hHJIr06JRJY);
