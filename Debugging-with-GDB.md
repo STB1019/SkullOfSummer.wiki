@@ -24,7 +24,7 @@ struct list_t {
 };
 
 struct list_cell_t* add_element(struct list_t* l, int el) {
-	struct list_cell_t* cell = malloc(sizeof(struct list_cell_t)); //error! wrong size_t
+	struct list_cell_t* cell = malloc(sizeof(struct list_cell_t));
 	if (cell == NULL) {
 		exit(2);
 	}
@@ -63,7 +63,7 @@ void printList(const struct list_t* l) {
 
 int main() {
 	struct list_t* l = malloc(sizeof(struct list_t));
-	if (l == NULL) { //there is an error here!
+	if (l == NULL) {
 		exit(1);
 	}
 	l->size = 0;
