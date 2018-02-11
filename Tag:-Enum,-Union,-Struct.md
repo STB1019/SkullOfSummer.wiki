@@ -304,6 +304,8 @@ Di seguito abbiamo diverse dichiarazioni (alcuni valide ed altre no) usando la m
 
 # Curiosità
 
+## Stramberie con le union
+
 Le union possono essere usate per creare comportamenti molto complessi e poci debuggabili, come ad esempio questo (notare che `valgrind` intercettsa diversi problemi con questo programma!):
 
 ```
@@ -353,6 +355,7 @@ void printField(char elem[],int size){
  printf("%s",tmp);
 }
 ```
+## Altre stramberie con le union
 
 Inoltre è possibile generare codice *strambo* con le union, se uno vuole proprio farsi male!
 
