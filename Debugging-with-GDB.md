@@ -106,6 +106,7 @@ Per esempio:
 > gcc -g gdb_example.c -o gdb_example && gdb -tui ./gdb_example
 
 ![](https://beej.us/guide/bggdb/coredump.png)
+
 [Immagine da Beej's Quick Guide to GDB](https://beej.us/guide/bggdb/coredump.png)
 
 L'interfaccia grafica in sé non è facile da navigare, ma comunque è un buon modo per capire  cosa si sta facendo. Alcuni comandi sono:
