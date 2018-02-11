@@ -45,7 +45,29 @@ Il gdb (se avrai inserito il breakpoint nel posto giusto) si fermerà. A questo 
 - `continue`: riprendi l'esecuzione del programma;
 - `step`: vai avanti di un'istruzione nel programma;
 - `run`: rifai partire il programma da 0;
-- `next`: esegui l'intera 
+- `next`: esegui l'intera riga all'interno della funzione in cui ti trovi (esegue anche tutte le sottofunzioni in quella riga);
+- `step`: eseguit la riga all'interno della funzione in cui ti trovi (se la riga richiama una sottofunzione, entra in quella sottofunzione);
+
+Dato il programma con breakpoint in linea 61:
+```
+add_element(l, 1); //linea 61
+add_element(l, 1); //linea 62
+add_element(l, 2); //linea 63
+```
+
+Usando `next` andremo in linea 62. Usando poi `step` entreremo nella funzione `add_element`:
+
+```
+//sono fermo in linea 61
+Breakpoint 3, main () at gdb_example.c:61
+61		add_element(l, 1);
+(gdb) next //eseguo il comando next
+62		add_element(l, 1);
+(gdb) step //eseguo quindi il comando step
+add_element (l=0x602010, el=1) at gdb_example.c:16
+16		struct list_cell_t* cell = malloc(sizeof(struct list_cell_t)); //error! wrong size_t //prima riga della subroutine add_element
+(gdb)
+```
 
 ## GDB cheat sheet ##
 
