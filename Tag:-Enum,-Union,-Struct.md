@@ -23,7 +23,7 @@ Gli enum sono molto utili quando, per esempio, si deve popolare una variabile ch
 
 è molto meglio usare un `enum`:
 
-> typedef enum { SPRING, SUMMER, FALL, WINTER } seasons_t;
+> enum seasons_t { SPRING, SUMMER, FALL, WINTER };
 
 In questo modo, nel codice, non ci saranno magic numbers sparsi ovunque, ma identificatori ben riconoscibili!
 
@@ -81,7 +81,7 @@ int main() {
 
 ## Leggibilità
 
-Come visto per i `typedef` ([wiki](https://github.com/STB1019/SkullOfSummer/wiki/Typedef)), l'uso degli enum aumenta notevolmente la leggibilità del codice, ed ancor di più la sua _manutenibilità_.
+Come per i `typedef` ([wiki](https://github.com/STB1019/SkullOfSummer/wiki/Typedef)), l'uso degli enum aumenta notevolmente la leggibilità del codice, ed ancor di più la sua _manutenibilità_.
 
 # Union
 
@@ -91,19 +91,19 @@ In pratica: il puntatore di ogni attributo all'interno della union punterà semp
 Le union sono ottime per gestire (efficaciemente a livello di memoria) un insieme di attributi in cui uno ed uno solo è valido in un qualunque istante di tempo. Per esempio supponiamo di dover gestire un dato generico letto dalla command line:
 
 ```
-typedef enum {
+enum possible_value_t {
     VAR_INT,
     VAR_LONG,
     VAR_CHAR,
     VAR_STRING
-} possible_value_t;
+};
 
-typedef union {
+union actual_value_t {
     int* int_val;
     long* long_val;
     char* char_val;
     char* string_val;
-} actual_value_t;
+};
 ```
 
 Supponi di aver letto qualcosa dalla commandline avente un particolare tipo (e che tu sappia esattamente il tipo che hai letto): l'`enum` definisce cosa è stato letto mentre la `union` contiene un puntatore in cui immagazzinare il valore letto. Il codice potrebbe essere una cosa di questo tipo:
@@ -144,14 +144,14 @@ switch (possible_value) {
 ```
 #include <stdio.h>
 
-typedef union values {
+union values {
     int int_val;
     float float_val;
     char char_val;
-} values;
+};
 
 int main() {
-    values union_variable;
+    union values union_variable;
     union_variable.int_val = 512; //first byte is 0!
     printf("the size of the union is the size of the field having the longest size required: %ld\n", sizeof(union_variable));
     printf("the memory for each field is the same. int value is %d but char value is \"%c\" since the first byte of the int value is 0.\n", union_variable.int_val, union_variable.char_val);
@@ -173,26 +173,28 @@ int main() {
  
 Ciascuna variabile definita come struct occupa una dimensione pari al totale delle dimensioni di ciascun attributo della struct. In caso di attributi composti da array di dimensione non definita, la dimensione totale non varierà in base a questa dato che la dimensione di una `struct` è sempre definita in fase di compilazione.
 
-    #include<stdio.h>
+```
+#include<stdio.h>
     
-    typedef struct {
-		int a;
-	} a0;
-	typedef struct {
-		int a;
-		int b[];
-	} a1;
+struct a0 {
+    int a;
+};
 
-	typedef struct {
-		int a;
-		int b[100];
-	} a2;
+struct a1 {
+    int a;
+    int b[];
+};
 
-	int main() {
-		printf("sizeof a1: %ld\n", sizeof(a0));
-		printf("sizeof a2: %ld\n", sizeof(a1));
-		printf("sizeof a1: %ld\n", sizeof(a2));
-	}
+struct a2 {
+    int a;
+    int b[100];
+};
+
+int main() {
+    printf("sizeof a0: %ld\n", sizeof(a0));
+    printf("sizeof a1: %ld\n", sizeof(a1));
+    printf("sizeof a2: %ld\n", sizeof(a2));
+}
 
 ## Variabile Struttura
 
