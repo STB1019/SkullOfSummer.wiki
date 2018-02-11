@@ -195,42 +195,64 @@ int main() {
     printf("sizeof a1: %ld\n", sizeof(a1));
     printf("sizeof a2: %ld\n", sizeof(a2));
 }
+```
 
 ## Variabile Struttura
 
 Dichiarazione di una struttura _anagrafica_ :
 
-    struct anagrafica{
-        char nome[100];
-        char cognome[100];
-        int eta;
-    };
+```
+struct anagrafica{
+    char nome[100];
+    char cognome[100];
+    int eta;
+};
+```
 
 Dichiarazione di una variabile struttura di tipo _anagrafica_ :
 
-    struct anagrafica soggetto;
-
+```
+struct anagrafica soggetto;
+```
 
 Accesso agli attributi di _soggetto_:
 
 Per accedere agli attributi della variabile di struttura si utilizza l'operatore '.' :
 
-    soggetto.eta=45;
-    strcpy(soggetto.cognome,"Rossi");
-    strcpy(soggetto.nome,"Mario");
+```
+soggetto.eta=45;
+strcpy(soggetto.cognome,"Rossi");
+strcpy(soggetto.nome,"Mario");
+```
+
+L'operatore `->` è una shortcut per accedere ai campi ad un puntatore a strutture (`->` è ammissibile anche per una `union`):
+
+```
+struct a {
+    int val1;
+    int* val2;
+}
+
+int main() {
+    struct a* struct_var;
+    ...
+    //these 2 instructions do the same job
+    (*struct_var).val2
+    struct_var->val2;
+}
 
 In caso di inizializzazione della variabile, è possibile definire gli attributi con la forma compatta, rispettando l'ordine in cui questi sono dichiarati:
 
-    anagrafica soggetto_a={"Mario","Rossi",45};
-    anagrafica soggetto_b={"Rossi","Mario",45};
+```
+anagrafica soggetto_a={"Mario","Rossi",45};
+anagrafica soggetto_b={"Rossi","Mario",45};
+```
 
 _In questo esempio, soggetto_b ha l'attributo cognome pari a "Mario", mentre il soggetto_a per il medesimo attributo possiede il valore "Rossi"._
 
 Ciascun attributo è allocato in una propria cella di memoria.
 
 ## Struttura autoreferenziata
-
-> In questa parte si fa riferimento ai puntatori a struttura. 
 
 È possibile definire ulteriori `struct` all'interno di una di queste, purchè non si tratti della medesima. Il solo modo per poter autorefenziare una 'struct' è attraverso l'uso dei puntatori.
 
@@ -240,14 +262,14 @@ Ciascun attributo è allocato in una propria cella di memoria.
            struct persona *next,*prev;
     };
 
-_Una struttura autoreferente è consigliata per la gestione di liste (o grafi) complesse di dati compositi; ciascun nodo è legato al predecessore ed al successore (ad eccezion fatta per il primo e l'ultimo). Ovviamente, l'agilità di gestione si paga con apposite funzioni per il mantenimento della consistenza della lista stessa._
+Una struttura autoreferenziata è consigliata per la gestione di liste (o grafi) complesse di dati compositi; ciascun nodo è legato al predecessore ed al successore (ad eccezion fatta per il primo e l'ultimo).
 
-Per accedere all'attributo del CF della struttura puntata da `*next` ( o `*prev`), è sufficiente scrivere
+Per accedere all'attributo `CF` della struttura puntata da `*next` ( o `*prev`), è sufficiente scrivere
 
     struct persona soggetto,*subject;
     ...
-    strcpy(soggetto.next->CF,"CGMNME90A01H501T");
-    strcpy(subject->next->CF,"CGMNME90A01H501T");
+    strcpy(soggetto.next->CF,"CGMNME90A01H501T"); //soggetto è di tipo "struct persona"
+    strcpy(subject->next->CF,"CGMNME90A01H501T"); //subject è di tipo "struct persona*"
     ...
 
 ## Puntatore di Struttura
