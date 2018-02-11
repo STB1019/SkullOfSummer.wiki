@@ -66,34 +66,29 @@ Di seguito dichiariamo due sinonimi per la medesima struttura
 
 La dichiarazione del sinonimo `secondo` può essere scritta riutilizzando `primo`, e non cambierebbe alcunchè all'interno del programma.
 
-## Puntatori
+## typedef sui tag
 
-Il `typedef` è estremamente interessante in combinazione ai puntatori.
+```
+typedef struct person_t {
+ char* name;
+ char* surname;
+} person_t;
 
-    typedef struct collection list;
-    typedef *list p_list;
-    ...
-    list tree,*pointer_tree;
-    p_list pointer=&tree;
-    *pointer_tree=&tree;
-    ...
+typedef union {
+ int int_val;
+ char char_val;
+ long long_val;
+ char* string_val;
+} val_t;
 
-L'utilizzo di `p_list` anziché di `*pointer_tree` favorisce la leggibilità (banale) ed ancor di più in caso ricorsivo di puntatori a puntatori.
+typedef enum {
+ PERMISSION_READ,
+ PERMISSION_WRITE,
+ PERMISSION_EXECUTE
+} permissions_t;
+```
 
-    typedef struct collection list;
-    typedef *list p_list;
-    ...
-    list tree,*pointer_tree,**pointer_pointer_tree;
-    p_list pointer=&tree,*p_pointer;
-    *pointer_tree=&tree;
-    ...
-    **pointer_pointer_tree=&pointer_tree;
-    *p_pointer=&pointer;
-    ...
-
-# Dark Side
-
-Alcuni esempi di che cosa sia possibile fare con il `typedef`. Tali frammenti di codice sono puramente dimostrativi.
+# Curiosità
 
 ## Linus Torvalds e typedef
 
