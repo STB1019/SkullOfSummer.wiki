@@ -108,6 +108,7 @@ typedef union {
 
 Supponi di aver letto qualcosa dalla commandline avente un particolare tipo (e che tu sappia esattamente il tipo che hai letto): l'`enum` definisce cosa è stato letto mentre la `union` contiene un puntatore in cui immagazzinare il valore letto. Il codice potrebbe essere una cosa di questo tipo:
 
+```
 switch (possible_value) {
     case VAR_INT:
         actual_value.int_val = //malloc pointer and save data from strtol
@@ -126,6 +127,7 @@ switch (possible_value) {
         exit(1);
         break;
 }
+```
 
 ![Esempio](http://www.studytonight.com/c/images/union-and-structure-storage-comparison.gif)
 [Ref](http://www.studytonight.com/c/images/union-and-structure-storage-comparison.gif)
