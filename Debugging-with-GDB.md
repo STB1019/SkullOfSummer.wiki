@@ -28,6 +28,9 @@ vi permetterà di vedere tutte le funzionalità del debugger. Per far girare il 
 > (gdb) run
 
 Se non avete inserito breakpoints o altre cose, il programma girerà come al solito.
+Per uscire dal gdb, esegui:
+
+> (gdb) quit
 
 ## Aggiungere un breakpoint ##
 
@@ -86,6 +89,9 @@ Il watch vale solo se la modifica viene eseguita nella stessa funzione in cui ha
 ## GDB cheat sheet ##
 
 Una lista di tutte le funzionalità è disponibile in questo [GDB cheat sheet](http://darkdust.net/files/GDB%20Cheat%20Sheet.pdf).
+
+## Interfaccia grafica ##
+
 
 Referenze
 =========
