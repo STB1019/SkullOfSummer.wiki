@@ -9,6 +9,8 @@ Organizzazione
 
 Per ogni argomento trattato, dove possibile, sono stati inseriti i riferimenti in modo che ogni persona curiosa possa approfondire la sezione di suo interesse. L'intera wiki dovrebbe essere spiegata nella prima giornata (giornata e mezza) della Skull. 
 
+Gli approfondimenti invece verranno spiegati in giornate random della skull.
+
 **Good luck and have fun!**
 
 
