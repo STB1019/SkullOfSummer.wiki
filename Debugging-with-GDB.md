@@ -1,0 +1,50 @@
+Introduzione
+============
+
+A volte *valgrind* non è sufficiente per risolvere un problema. Vi serve bloccare il programma in una particolare linea di codice ed analizzare il valore di alcune variabili. Oppure vi serve capire se il programma entra veramente in un in `if` od esegue veramente il vostro ciclo `while` quel numero di volte che vi aspettate. I sistemi Linux hanno solitamente uno strumento molto utile per risolvere queste situazioni: il **GDB**, ossia un **debugger**.
+
+Esempio
+=======
+
+Richiamare il GDB
+=================
+
+Per usare il gdb, è necessario **compilare** il programma usando il flag di compilazione `-g`, ossia quello che permette di aggiungere informazioni di debug nel compilato creato dal `gcc`. usare la seguente linea di comando per attivare il gdb sul programma da debuggare:
+
+> gdb <nome_eseguibile_da_debuggare>
+
+Quando si vedrà la scritta:
+
+> (gdb) <cursore>
+
+Allora saremo pronti a debuggare il programma. Notare che il gdb è un terminale con una history, quindi sarà possibile navigare su e giù con le ultime istruzioni da te eseguite. Inoltre il comando:
+
+> help
+
+vi permetterà di vedere tutte le funzionalità del debugger. Per far girare il programma:
+
+> (gdb) run
+
+Se non avete inserito breakpoints o altre cose, il programma girerà come al solito.
+
+# Aggiungere un breakpoint
+
+Un breakpoint è una istruzione che prima di essere eseguita, farà sospendere l'esecuzione del programma in modo tale che tu programmatore possa osservare lo stato del programma ottenuto a quel particolare punto. Per aggiungere un break point:
+
+> break <nome_file>:<line_number>
+
+Per esempio:
+
+> break gdb_example.c:58
+> run
+
+Il gdb (se avrai inserito il breakpoint nel posto giusto) si fermerà. A questo punto potra
+
+## GDB cheat sheet ##
+
+Una lista di tutte le funzionalità è disponibile in questo [GDB cheat sheet](http://darkdust.net/files/GDB%20Cheat%20Sheet.pdf).
+
+Referenze
+=========
+
+- [slide sul gdb](https://www.cs.umd.edu/~srhuang/teaching/cmsc212/gdb-tutorial-handout.pdf)
