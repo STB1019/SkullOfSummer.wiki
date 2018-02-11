@@ -141,32 +141,29 @@ switch (possible_value) {
 
 ## Esempio
 
-    union val{
-       int a[2];
-       float b;
-       char c[2];
-    };
-    ...
-    union val prova;
-    ...
-    prova.a[0]=1;
-    printf("%d %d %f %c=%d %c=%d\n",prova.a[0],prova.a[1],prova.b,prova.c[0],prova.c[0],prova.c[1],prova.c[1]);
-    prova.a[1]=2;
-    printf("%d %d %f %c=%d %c=%d\n",prova.a[0],prova.a[1],prova.b,prova.c[0],prova.c[0],prova.c[1],prova.c[1]);
-    prova.b=0.1234;
-    printf("%d %d %f %c=%d %c=%d\n",prova.a[0],prova.a[1],prova.b,prova.c[0],prova.c[0],prova.c[1],prova.c[1]);
-    prova.c[0]='A';
-    printf("%d %d %f %c=%d %c=%d\n",prova.a[0],prova.a[1],prova.b,prova.c[0],prova.c[0],prova.c[1],prova.c[1]);
-    prova.c[1]='B';
-    printf("%d %d %f %c=%d %c=%d\n",prova.a[0],prova.a[1],prova.b,prova.c[0],prova.c[0],prova.c[1],prova.c[1]);
+```
+#include <stdio.h>
 
-_Questo è l'output_
+typedef union values {
+    int int_val;
+    float float_val;
+    char char_val;
+} values;
 
-    1 0 0.000000 =1 =0
-    1 2 0.000000 =1 =0
-    1039972644 2 0.123400 $=36 \271=185
-    1039972673 2 0.123400 A=65 \271=185
-    1039942209 2 0.123173 A=65 B=66
+int main() {
+    values union_variable;
+    union_variable.int_val = 512; //first byte is 0!
+    printf("the size of the union is the size of the field having the longest size required: %ld\n", sizeof(union_variable));
+    printf("the memory for each field is the same. int value is %d but char value is \"%c\" since the first byte of the int value is 0.\n", union_variable.int_val, union_variable.char_val);
+
+    printf("On my computer int are long %ld and I have big endian (most significant byte is on the right)\n", sizeof(int));
+    printf("making sure the first byte of union_variable.int_val is 0b01000001...\n");
+    //int_val and char_val both share the first byte in memory
+    union_variable.int_val = 0b01000001;
+   
+    printf("the memory for each field is the same. int value is %d but char value is \"%c\" since the first byte of the int value is 65 (hence A).\n", union_variable.int_val, union_variable.char_val);
+}
+```
 
 # Struct
 
@@ -282,11 +279,60 @@ Di seguito abbiamo diverse dichiarazioni (alcuni valide ed altre no) usando la m
 
 # Dark Side
 
-Codice curioso  
+# Curiosità
 
-## Union
+Le union possono essere usate per creare comportamenti molto complessi e poci debuggabili, come ad esempio questo (notare che `valgrind` intercettsa diversi problemi con questo programma!):
 
-### 5 Linee diverse
+```
+#include <stdio.h>
+#include <string.h>
+#define WORD_SIZE 256
+
+struct template{
+   char send_id[6];
+   char dest_id[6];
+   char type[3];
+   char mess[240];
+};
+
+union payload{
+    struct template dataset;
+    char blob[WORD_SIZE];
+};
+
+void printField(char[],int);
+
+int main(){
+   union payload tmp;
+   strcpy(tmp.dataset.send_id,"123ABCD");
+   strcpy(tmp.dataset.dest_id,"456DEF");
+   strcpy(tmp.dataset.type,"200");
+   strcpy(tmp.dataset.mess,"Messaggio ricevuto");
+   printf("\nSTART\n");
+   printf("SENDER\t\t %s\nRECEIVER\t %s\nTYPE OF MESSAGE\t %s \nMESSAGE\t\t %s \nBLOB\t\t %s\n",tmp.dataset.send_id,tmp.dataset.dest_id,tmp.dataset.type,tmp.dataset.mess,tmp.blob);
+   printf("\nRemember EOF and %%s\n");
+   printf("\nSENDER\t\t");
+   printField(tmp.dataset.send_id,6);
+   printf("\nRECEIVER\t");
+   printField(tmp.dataset.dest_id,6);
+   printf("\nTYPE OF MESSAGE\t");
+   printField(tmp.dataset.type,3);
+   printf("\nMESSAGE\t\t");
+   printField(tmp.dataset.mess,240);
+   printf("\nEND\n");
+   return 0;
+}
+
+void printField(char elem[],int size){
+ char tmp[size];
+ for(int i=0;i<size;i++)
+    tmp[i]=elem[i];
+ printf("%s",tmp);
+}
+```
+
+Inoltre è possibile generare codice *strambo* con le union, se uno vuole proprio farsi male!
+
     ...
     union
     {
