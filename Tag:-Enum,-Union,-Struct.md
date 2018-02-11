@@ -61,6 +61,7 @@ enum numerations_implicita {
 int main() {
     printf("%d %d %d",a,b,c);      //0 1 2
 }
+```
 
 _Dichiarazione mista_
 
