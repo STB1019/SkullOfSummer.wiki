@@ -43,7 +43,7 @@ Che in realtà significa semplicemente (`??!` vuol dire `|`):
 !ErrorHasOccured() || HandleError();
 ```
 
-Alla peggio, i trigraph possono introdurre profondi errori, come nel seguente emblematico caso:
+Alla peggio, i trigraph possono introdurre profondi errori, come nel seguente emblematico caso (vedi [codice sorgente](https://github.com/STB1019/SkullOfSummer/blob/master/Trigraph/trigraph.c) ):
 
 ```
 #include <stdio.h>
