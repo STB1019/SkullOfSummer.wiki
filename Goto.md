@@ -45,7 +45,6 @@ In generale, come già detto, `se sembra un ciclo while, usa un while...`, tutta
       goto cleanupB;
 
     /* everything has succeeded */
-     return;
 
      cleanupB:
       undoB();
