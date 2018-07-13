@@ -176,8 +176,9 @@ In C sono definite **variadic functions** quelle funzioni che accettano un numer
     printf("Hello % %s!", "Gigi", "Rossi"); //qui printf ha 3 argomenti
 
 Come esistono le variadic functions, esistono anche le **variadic macro functions**. Facciamo il classico esempio:
-
-    #define eprintf(template, ...) fprintf (stderr, template, __VA_ARGS__)
+```
+#define eprintf(template, ...) fprintf (stderr, template, __VA_ARGS__)
+```
 
 Essa può essere usata come:
 
