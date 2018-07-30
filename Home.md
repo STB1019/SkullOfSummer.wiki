@@ -1,4 +1,4 @@
-Benvenuti alla Wiki della **Skull of Summer 2018: Winter Edition**! Gli elementi contenuti nella wiki sono da intendersi come un piccolo manuale che tratta dei vari argomenti della skull.
+Benvenuti alla Wiki della **Skull of Summer 2018**! Gli elementi contenuti nella wiki sono da intendersi come un piccolo manuale che tratta dei vari argomenti della skull.
 
 Disclaimer
 ==========
