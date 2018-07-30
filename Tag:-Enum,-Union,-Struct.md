@@ -75,7 +75,7 @@ enum numerations_mista {
 };
 
 int main() {
-    printf("%d %d %d %d %d",a,b,c,d,e);      //0 14 13 -2 -1
+    printf("%d %d %d %d %d",a,b,c,d,e);      //0 14 15 -2 -1
 }
 ```
 
