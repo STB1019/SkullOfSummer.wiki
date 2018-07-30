@@ -85,6 +85,7 @@ può infatti presentarsi l'esigenza di compilare il proprio programma sotto dete
      #define MYMACRO 59
     #else
      #define MYMACRO 59
+    #endif
 
 Quando la condizione all'interno della direttiva non si verifica, il preprocessore
 informa il compilatore di saltare il blocco di codice che segue la direttiva fino ad `#endif`.
