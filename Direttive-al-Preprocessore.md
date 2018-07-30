@@ -48,7 +48,7 @@ Quando questa direttiva viene richiamata in un sorgente, il preprocessore
 si occuperà di sostituire il contenuto al nome richiamato.
 Di seguito un esempio di una macro con parametri:
 
-    #define SQUARE(x)((x)*(x))
+    #define SQUARE(x) ((x)*(x))
 
 Di fondamentale importanza l'attenzione all'uso, se si dovesse sostituire
 
@@ -117,7 +117,7 @@ L' header myHeader.h qui sopra deve essere corretto in:
 
     #ifndef MYHEADER_H
      #define MYHEADER_H
-    //definizione di myHeader.h
+    //corpo di myHeader.h
     #endif
 
 che è un esempio di quelle che in C sono dette _guardie_, pattern utile per evitare questa condizione di copia multipla. Nello specifico la guardia testa con un ifndef la definizione di una macro che verrà definita alla prima inclusione di myHeader.h .
