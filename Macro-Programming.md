@@ -194,7 +194,7 @@ Il variadic in realtà è finito qui. L'unica cosa importante da ricordare è ch
 
 Per questo il GCC (però è un qualcosa del GCC, non dello standard C99!) prevede un comportamento particolare dell'operatore `##`: quando il primo termine di `##` è una virgola, essa viene automaticamente **eliminata**. Concretamente, se scriviamo la macro come:
 
-   #define eprintf(template, ...) fprintf(stderr, template, ## __VA_ARGS__)
+    #define eprintf(template, ...) fprintf(stderr, template, ## __VA_ARGS__)
 
 Scrivere poi:
 
