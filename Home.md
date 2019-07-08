@@ -13,6 +13,12 @@ Gli approfondimenti invece verranno spiegati in giornate random della skull.
 
 **Good luck and have fun!**
 
+Dennis Ritchie
+==============
+
+![Dennis Ritchie](https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Dennis_Ritchie_2011.jpg/220px-Dennis_Ritchie_2011.jpg)
+
+Dennis Ritchie, immagine da ![Wikipedia](https://en.wikipedia.org/wiki/Dennis_Ritchie)
 
 Indice
 ======
