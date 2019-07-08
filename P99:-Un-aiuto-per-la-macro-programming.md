@@ -37,7 +37,7 @@ FOO(a, b, c, d, e) # return 5
 FOO() # return 0
 ```
 
-**P99** è un progetto opensource essenziale se si vuole utilizzare al massimo la macro programming.
+**P99** è un progetto opensource essenziale se si vuole utilizzare al massimo la macro programming. Il progetto è fatto completamente di header ed è un eccellente modo per imparare un uso spintissimo di macro programming. Lo sviluppatore però può semplicemente sfruttare il progetto.
 
 P99
 ===
@@ -52,5 +52,65 @@ P99 è un progetto enorme, ma noi discuteremo soltanto di alcuni funzioni partic
 Gestione delle macro variadiche
 -------------------------------
 
-Uno dei principali usi di P99 
+Uno dei principali usi di P99 è quello di aiutare il programmatore mentre scrive in macro programming.
+Tra le funzioni importanti possiamo citare `P99_NARG`, `P99_IF_EQ`, `P99_FOR`
+
+### `P99_NARG(...)`
+
+è una macro che ti permette di generare il numero di argomenti variadici passati. Per esempio:
+
+```
+P99_NARG(10, 20, 30, 40) //4
+P99_NARGS() // 0
+```
+### `P99_FOR`
+
+Sicuramente una tra le macro più utili in tutto P99.
+La macro consente di generare codice sorgente a partire da una sequenza di numeri. Il suo uso è il seguente:
+
+```
+#define _REDUCE(NAME, I, REC, RES) REC + RES
+#define _MAP(NAME, X, I) X = X
+P99_FOR(A, 4, _REDUCE, _MAP, 5, 6, 7, 9);
+
+--> 5 + 6 + 7 +9
+```
+
+Come funziona? Possiamo dividere `P99_FOR` in 3 parti:
+
+```
+P99_FOR(
+    //prima parte
+    A, 4, 
+    //seconda parte
+    _REDUCE, _MAP, 
+    // terza parte
+    5, 6, 7, 9
+);
+```
+
+ - nella prima parte
+
+
+
+### `P99_IF_EQ`
+
+è una macro che ti permette di testare se 2 parole (non **valori**, parole: il preprocessore non ha accesso ad alcuna struttura dati né valori del compilatore) sono uguali. Per esempio
+
+```
+P99_IF_EQ(0, X)(hello)(world)
+```
+
+Se `#define X 0` allora la macro verrà espansa nel contenuto della seconda parentesi:
+
+```
+P99_IF_EQ(0, X)(hello)(world) --> hello
+```
+
+Se invece `X` viene espanso in qualcosa d'altro, allora  la macro verrà espansa nel contenuto della terza parentesi:
+
+```
+P99_IF_EQ(0, X)(hello)(world) --> world
+```
+
 
