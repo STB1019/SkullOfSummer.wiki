@@ -54,6 +54,8 @@ APPROFONDIMENTI
 - [Const](https://github.com/STB1019/SkullOfSummer/wiki/Const);
 - [Basi di debugging con il GDB](https://github.com/STB1019/SkullOfSummer/wiki/Debugging-with-GDB);
 - [I trigraph](https://github.com/STB1019/SkullOfSummer/wiki/Legacy:-I-Trigraph);
+- [Il manuale delle funzioni di C](https://github.com/STB1019/SkullOfSummer/wiki/Il-manuale-delle-funzioni-di-C);
+
 
 
 
