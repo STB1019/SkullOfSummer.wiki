@@ -1,3 +1,6 @@
+
+![STB1019 Logo](https://github.com/STB1019/SkullOfSummer/blob/master/images/logo_nuovo.png)
+
 Benvenuti alla Wiki della **Skull of Summer 2019**! Gli elementi contenuti nella wiki sono da intendersi come un piccolo manuale che tratta dei vari argomenti della skull.
 
 Disclaimer
