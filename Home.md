@@ -23,8 +23,11 @@ Dennis Ritchie
 
 Dennis Ritchie, immagine da ![Wikipedia](https://en.wikipedia.org/wiki/Dennis_Ritchie)
 
-Indice
-======
+Skull
+=====
+
+Il linguaggio C
+---------------
 
 1. [Ripasso dei concetti base di C](https://github.com/STB1019/SkullOfSummer/wiki/Ripasso-dei-concetti-base-di-C);
 2. [Il processo di compilazione: come si arriva ad un eseguibile?](https://github.com/STB1019/SkullOfSummer/wiki/Il-processo-per-costruire-il-programma);
@@ -39,6 +42,10 @@ Indice
 ***
 **PAUSA PRANZO!!!!**
 ***
+
+C e dintorni
+------------
+
 10. [Modularità in C: header & company](https://github.com/STB1019/SkullOfSummer/wiki/Moduli-in-C:-Header-&co.);
 11. [Un esempio di modulo: una lista generica](https://github.com/STB1019/SkullOfSummer/wiki/Un-esempio-di-modulo:-una-lista-generica);
 12. [Intercettare le memory leaks: Valgrind](https://github.com/STB1019/SkullOfSummer/wiki/Valgrind);
@@ -48,10 +55,8 @@ Indice
 16. [Static e dynamic linking: static && shared libraries](https://github.com/STB1019/SkullOfSummer/wiki/Static-e-dynamic-linking:-static-&&-shared-libraries);
 17. [Basi e criteri per ottimizzare semiautomaticamente il codice](https://github.com/STB1019/SkullOfSummer/wiki/Ottimizzazioni);
 
-
-***
-APPROFONDIMENTI
-***
+Approfondimenti sul C
+=====================
 
 - [Comunicazione client-server](https://github.com/STB1019/SkullOfSummer/wiki/Un-esempio-di-client-server);
 - [Basi di debugging con il GDB](https://github.com/STB1019/SkullOfSummer/wiki/Debugging-with-GDB);
