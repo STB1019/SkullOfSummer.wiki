@@ -1,0 +1,1 @@
+Visit [Skull of Summer Home](https://github.com/STB1019/SkullOfSummer/wiki)
