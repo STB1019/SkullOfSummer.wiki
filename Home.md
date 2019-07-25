@@ -37,7 +37,7 @@ Il linguaggio C
 6. [Utilizzi del Typedef](https://github.com/STB1019/SkullOfSummer/wiki/Typedef);
 7. [Goto: tra verità e menzogne](https://github.com/STB1019/SkullOfSummer/wiki/Goto);
 8. [Volatile: per quando si lavora con hardware o in multithread](https://github.com/STB1019/SkullOfSummer/wiki/Volatile);
-9. [Const](https://github.com/STB1019/SkullOfSummer/wiki/Const);
+9. [Const non vuol dire costante!](https://github.com/STB1019/SkullOfSummer/wiki/Const);
 
 ***
 **PAUSA PRANZO!!!!**
