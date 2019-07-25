@@ -34,18 +34,17 @@ Indice
 6. [Utilizzi del Typedef](https://github.com/STB1019/SkullOfSummer/wiki/Typedef);
 7. [Goto: tra verità e menzogne](https://github.com/STB1019/SkullOfSummer/wiki/Goto);
 8. [Volatile: per quando si lavora con hardware o in multithread](https://github.com/STB1019/SkullOfSummer/wiki/Volatile);
-9. [Modularità in C: header & company](https://github.com/STB1019/SkullOfSummer/wiki/Moduli-in-C:-Header-&co.);
+9. [Const](https://github.com/STB1019/SkullOfSummer/wiki/Const);
 
 ***
 **PAUSA PRANZO!!!!**
 ***
-
-10. [Un esempio di modulo: una lista generica](https://github.com/STB1019/SkullOfSummer/wiki/Un-esempio-di-modulo:-una-lista-generica);
-11. [Intercettare le memory leaks: Valgrind](https://github.com/STB1019/SkullOfSummer/wiki/Valgrind);
-12. [Macro programming: sfruttare il preprocessore al massimo](https://github.com/STB1019/SkullOfSummer/wiki/Macro-Programming);
-13. [Un esempio di utility di log](https://github.com/STB1019/SkullOfSummer/wiki/Un-esempio-di-utility-di-log);
-14. [Un piccolissimo esempio con CMake](https://github.com/STB1019/SkullOfSummer/wiki/CMake:-un-esempio-piccolissimo);
-15. [Comunicazione client-server](https://github.com/STB1019/SkullOfSummer/wiki/Un-esempio-di-client-server);
+10. [Modularità in C: header & company](https://github.com/STB1019/SkullOfSummer/wiki/Moduli-in-C:-Header-&co.);
+11. [Un esempio di modulo: una lista generica](https://github.com/STB1019/SkullOfSummer/wiki/Un-esempio-di-modulo:-una-lista-generica);
+12. [Intercettare le memory leaks: Valgrind](https://github.com/STB1019/SkullOfSummer/wiki/Valgrind);
+13. [Macro programming: sfruttare il preprocessore al massimo](https://github.com/STB1019/SkullOfSummer/wiki/Macro-Programming);
+14. [Un esempio di utility di log](https://github.com/STB1019/SkullOfSummer/wiki/Un-esempio-di-utility-di-log);
+15. [Un piccolissimo esempio con CMake](https://github.com/STB1019/SkullOfSummer/wiki/CMake:-un-esempio-piccolissimo);
 16. [Static e dynamic linking: static && shared libraries](https://github.com/STB1019/SkullOfSummer/wiki/Static-e-dynamic-linking:-static-&&-shared-libraries);
 17. [Basi e criteri per ottimizzare semiautomaticamente il codice](https://github.com/STB1019/SkullOfSummer/wiki/Ottimizzazioni);
 
@@ -54,7 +53,7 @@ Indice
 APPROFONDIMENTI
 ***
 
-- [Const](https://github.com/STB1019/SkullOfSummer/wiki/Const);
+- [Comunicazione client-server](https://github.com/STB1019/SkullOfSummer/wiki/Un-esempio-di-client-server);
 - [Basi di debugging con il GDB](https://github.com/STB1019/SkullOfSummer/wiki/Debugging-with-GDB);
 - [I trigraph](https://github.com/STB1019/SkullOfSummer/wiki/Legacy:-I-Trigraph);
 - [Il manuale delle funzioni di C](https://github.com/STB1019/SkullOfSummer/wiki/Il-manuale-delle-funzioni-di-C);
