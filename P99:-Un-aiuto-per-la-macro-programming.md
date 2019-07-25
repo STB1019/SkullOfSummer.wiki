@@ -70,7 +70,7 @@ La macro consente di generare codice sorgente a partire da una sequenza di numer
 
 ```
 #define _REDUCE(NAME, I, REC, RES) REC + RES
-#define _MAP(NAME, X, I) X = X
+#define _MAP(NAME, X, I) X
 P99_FOR(A, 4, _REDUCE, _MAP, 5, 6, 7, 9);
 
 --> 5 + 6 + 7 +9
@@ -89,9 +89,31 @@ P99_FOR(
 );
 ```
 
- - nella prima parte
+ - la prima parte contiene una variabile (in questo caso `A`) che verrà inviata a tutte le chiamate di `_REDUCE` e `_MAP`. Pensa a questa variabile come una sorta di *contesto* accessibile ad ogni chiamata; In questa parte vengono anche dati in ingresso il numero di elemento su cui ciclare;
+ - la seconda parte contiene le 2 macro, `_MAP` e `_REDUCE`: `_MAP` contiene il codice da generate per ogni elemento della lista. Reduce invece è il codice da generare quando si vuole unire quello finora generato con un nuovo elemento di `_MAP`;
+ - la terza parte contiene invece la *sequenza* di elementi su cui ciclare.
 
+Dall'esempio di prima:
 
+```
+#define _REDUCE(NAME, I, REC, RES) REC + RES
+#define _MAP(NAME, X, I) (X)
+P99_FOR(PIPPO, 4, _REDUCE, _MAP, 5, 6, 7, 9);
+```
+Ecco le chiamate di `_MAP`:
+
+|NAME      |X      |I      | _MAP(NAME, X, I)
+|----------|-------|-------|--------------------
+|PIPPO     |5      |0      | (5)
+|PIPPO     |6      |1      | (6)
+|PIPPO     |7      |2      | (7)
+|PIPPO     |8      |3      | (8)
+
+Non vi piace di `P99_FOR` richieda il numero di argomenti? Nessun problema! Usiamo `P99` per risolvere questo piccolo inghippo:
+
+```
+#define FOREACH(CONTEXT, _MAP, _REDUCE, ...) P99_FOR(CONTEXT, P99_NARG(__VA_ARGS__),  _REDUCE, _MAP, ## __VA_ARGS__)
+```
 
 ### `P99_IF_EQ`
 
@@ -112,5 +134,17 @@ Se invece `X` viene espanso in qualcosa d'altro, allora  la macro verrà espansa
 ```
 P99_IF_EQ(0, X)(hello)(world) --> world
 ```
+Cosa può fare un uso spinto di P99?
+===================================
 
+`P99` può essere incredibilmente utile per:
+ - implementare un framework per la reflection in C (notare che di base C non possiede modi per avere la reflection);
+ - simulare deallocazione automatica dei puntatori;
+
+Referenze
+=========
+
+ - [P99 Online documentation](http://p99.gforge.inria.fr/p99-html/)
+ - [Stampa di alcune variabili a cui sei interessato](https://stackoverflow.com/a/56997744/1887602)
+ - [Ottenere i nomi dei campi di una struttura](https://stackoverflow.com/a/55619835/1887602)
 
