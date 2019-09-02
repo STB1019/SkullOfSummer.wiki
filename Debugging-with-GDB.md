@@ -166,9 +166,42 @@ watch l
 
 Il watch vale solo se la modifica viene eseguita nella stessa funzione in cui hai aggiunto il watch.
 
+## Esplorare lo stack di chiamate
+
+Supponi che stai debuggando una funzione `foo` e ti rendi conto che vuoi visitare la funzione che ha chiamato `foo`. Usando:
+
+```
+up 1
+```
+
+puoi risalire alla riga (e al contesto) della chiamata a funzione. Puoi usare `down 1` per scendere nello stacktrace.
+
 ## GDB cheat sheet ##
 
 Una lista di tutte le funzionalità è disponibile in questo [GDB cheat sheet](http://darkdust.net/files/GDB%20Cheat%20Sheet.pdf).
+
+## Usare valgrind insieme a GDB
+
+A volte quando esegui un programma potresti ottenere una segmentation fault talmente criptica che persino l'output di `valgrind` non ti aiuta così tanto. Per debuggare al massimo puoi:
+
+* istruire valgrind a fermarsi appena nota un errore;
+* attivare il `gdb` e collegarlo a `valgrind` in modo da analizzare la situazione in cui `valgrind` ha incontrato un errore;
+
+Per farlo attiva valgrind con la flag `vgdb-error`:
+
+```
+valgrind --vgdb-error=1 ./awesomeProgram
+# il tuo programma verrà eseguito fino a che valgrind non trova un errore. dopo di che si sospenderà
+```
+
+Ora apri un altro terminale, apri il gdb ed esegui l'istruzione:
+
+```
+gdb ./awesomeProgram
+target remote | vgdb
+```
+
+Così facendo entrerai nel `gdb` nell'esatta linea in cui `valgrind` ha riscontrato l'errore!
 
 ## Interfaccia grafica ##
 
@@ -198,5 +231,7 @@ Referenze
 - [slide sul gdb](https://www.cs.umd.edu/~srhuang/teaching/cmsc212/gdb-tutorial-handout.pdf);
 - [GDB cheat sheet](http://darkdust.net/files/GDB%20Cheat%20Sheet.pdf);
 - [Step vs. Next](https://groups.google.com/forum/#!topic/uw.cs.cs246/hHJIr06JRJY);
+- [Visitare lo stack di chiamate](https://sourceware.org/gdb/current/onlinedocs/gdb/Selection.html)
 - [Interfacce grafiche per il GDB (compresa tui)](https://reverseengineering.stackexchange.com/questions/1392/decent-gui-for-gdb);
+- [Usare GDB e Valgrind insieme](http://valgrind.org/docs/manual/manual-core-adv.html#manual-core-adv.gdbserver)
 - [Tutorial di tui](http://davis.lbl.gov/Manuals/GDB/gdb_21.html);
